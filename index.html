@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07131f">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Un calendario de adviento hecho a mano. Una ventana cada día hasta Nochebuena.">
+
+  <title>Para Aroha · 24 días de luz</title>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Para Aroha · 24 días de luz">
+  <meta property="og:description" content="Una ventana cada día hasta Nochebuena.">
+  <meta property="og:locale" content="es_ES">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preload" href="assets/fonts/cormorant-garamond-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+
+  <script src="js/icons.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/content.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#doors">Saltar al calendario</a>
+
+  <div class="scene" aria-hidden="true">
+    <div class="scene__sky"></div>
+    <div class="scene__aurora scene__aurora--teal"></div>
+    <div class="scene__aurora scene__aurora--rose"></div>
+    <div class="scene__stars" id="stars"></div>
+
+    <div class="scene__moon">
+      <div class="scene__moon-core"></div>
+    </div>
+
+    <svg class="scene__ridges" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice" focusable="false">
+      <defs>
+        <linearGradient id="ridgeBack" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#102b35"></stop>
+          <stop offset="1" stop-color="#07151f"></stop>
+        </linearGradient>
+        <linearGradient id="ridgeMid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0b2027"></stop>
+          <stop offset="1" stop-color="#06121a"></stop>
+        </linearGradient>
+        <linearGradient id="ridgeFront" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#081920"></stop>
+          <stop offset="1" stop-color="#040c12"></stop>
+        </linearGradient>
+        <linearGradient id="snowLine" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#cfe6e6" stop-opacity="0"></stop>
+          <stop offset=".5" stop-color="#e8f4ef" stop-opacity=".32"></stop>
+          <stop offset="1" stop-color="#cfe6e6" stop-opacity="0"></stop>
+        </linearGradient>
+      </defs>
+
+      <path fill="url(#ridgeBack)" d="M0 430L95 366L168 396L257 292L322 333L402 280L493 344L584 270L694 331L761 293L837 345L930 268L1012 312L1104 259L1190 330L1270 296L1354 351L1448 303L1548 345L1600 322V560H0Z" opacity=".48"></path>
+      <path fill="none" stroke="url(#snowLine)" stroke-width="2" d="M257 292L270 309L284 302L299 322M584 270L601 294L614 286M930 268L946 289L960 281M1104 259L1122 286L1136 277M1354 303L1368 319L1384 311"></path>
+
+      <path fill="url(#ridgeMid)" d="M0 476L120 420L214 447L310 376L404 421L501 362L592 409L699 354L812 414L914 368L1021 421L1128 370L1232 426L1339 381L1448 431L1600 386V560H0Z" opacity=".7"></path>
+      <path fill="url(#ridgeFront)" d="M0 525L89 482L183 508L278 456L367 493L466 449L555 489L654 448L752 492L846 461L948 506L1046 468L1149 508L1254 471L1358 508L1465 480L1600 516V560H0Z"></path>
+
+      <g fill="#041015" opacity=".75">
+        <path d="M128 525l10-36 10 36zM145 529l13-47 13 47zM112 529l8-28 8 28z"></path>
+        <path d="M1288 526l10-34 10 34zM1307 530l14-49 14 49zM1327 527l9-30 9 30z"></path>
+        <path d="M1000 534l8-26 8 26zM1014 535l11-37 11 37z"></path>
+      </g>
+    </svg>
+
+    <div class="scene__bokeh" id="bokeh"></div>
+    <canvas class="scene__snow scene__snow--back" id="snowBack"></canvas>
+    <div class="scene__haze"></div>
+    <div class="scene__vignette"></div>
+    <div class="scene__grain"></div>
+  </div>
+
+  <canvas class="scene__snow scene__snow--front" id="snowFront" aria-hidden="true"></canvas>
+  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+  <main class="page">
+    <section class="advent" id="calendar" aria-labelledby="pageTitle">
+      <div class="advent__halo" aria-hidden="true"></div>
+
+      <div class="advent__frame">
+        <div class="advent__paper">
+          <svg class="advent__garland" viewBox="0 0 720 92" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path class="advent__wire" d="M6 18C92 72 172 10 260 38S414 84 500 36 630 8 714 34" fill="none"></path>
+            <g class="advent__pins">
+              <circle cx="6" cy="18" r="2.6"></circle>
+              <circle cx="714" cy="34" r="2.6"></circle>
+            </g>
+            <g class="advent__bulbs">
+              <g class="bulb" style="--x:78px;--y:48px"><circle class="bulb__glow" cx="78" cy="48" r="10"></circle><circle class="bulb__core" cx="78" cy="48" r="3.1"></circle><rect class="bulb__cap" x="75.4" y="41" width="5.2" height="4" rx="1"></rect></g>
+              <g class="bulb" style="--x:166px;--y:28px"><circle class="bulb__glow" cx="166" cy="28" r="10"></circle><circle class="bulb__core" cx="166" cy="28" r="3.1"></circle><rect class="bulb__cap" x="163.4" y="21" width="5.2" height="4" rx="1"></rect></g>
+              <g class="bulb" style="--x:253px;--y:37px"><circle class="bulb__glow" cx="253" cy="37" r="10"></circle><circle class="bulb__core" cx="253" cy="37" r="3.1"></circle><rect class="bulb__cap" x="250.4" y="30" width="5.2" height="4" rx="1"></rect></g>
+              <g class="bulb" style="--x:340px;--y:52px"><circle class="bulb__glow" cx="340" cy="52" r="10"></circle><circle class="bulb__core" cx="340" cy="52" r="3.1"></circle><rect class="bulb__cap" x="337.4" y="45" width="5.2" height="4" rx="1"></rect></g>
+              <g class="bulb" style="--x:427px;--y:60px"><circle class="bulb__glow" cx="427" cy="60" r="10"></circle><circle class="bulb__core" cx="427" cy="60" r="3.1"></circle><rect class="bulb__cap" x="424.4" y="53" width="5.2" height="4" rx="1"></rect></g>
+              <g class="bulb" style="--x:514px;--y:44px"><circle class="bulb__glow" cx="514" cy="44" r="10"></circle><circle class="bulb__core" cx="514" cy="44" r="3.1"></circle><rect class="bulb__cap" x="511.4" y="37" width="5.2" height="4" rx="1"></rect></g>
+              <g class="bulb" style="--x:601px;--y:20px"><circle class="bulb__glow" cx="601" cy="20" r="10"></circle><circle class="bulb__core" cx="601" cy="20" r="3.1"></circle><rect class="bulb__cap" x="598.4" y="13" width="5.2" height="4" rx="1"></rect></g>
+              <g class="bulb" style="--x:688px;--y:30px"><circle class="bulb__glow" cx="688" cy="30" r="10"></circle><circle class="bulb__core" cx="688" cy="30" r="3.1"></circle><rect class="bulb__cap" x="685.4" y="23" width="5.2" height="4" rx="1"></rect></g>
+            </g>
+          </svg>
+
+          <span class="advent__flourish advent__flourish--tl" aria-hidden="true"></span>
+          <span class="advent__flourish advent__flourish--tr" aria-hidden="true"></span>
+
+          <div class="advent__inside">
+            <header class="advent__header">
+              <p class="kicker" id="kicker">
+                <span class="kicker__line" aria-hidden="true"></span>
+                <span>Para <strong id="kickerName">Aroha</strong></span>
+                <span class="kicker__line" aria-hidden="true"></span>
+              </p>
+
+              <h1 class="title" id="pageTitle">
+                <span class="title__number" id="titleNumber">24</span>
+                <span class="title__words">
+                  <span class="title__days" id="titleText">días</span>
+                  <em class="title__accent" id="titleAccent">de luz</em>
+                </span>
+              </h1>
+
+              <p class="lede" id="lede">Una ventana cada día hasta Nochebuena. Sin prisa: la luz te espera.</p>
+
+              <div class="ornament" aria-hidden="true">
+                <span></span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"></path></svg>
+                <span></span>
+              </div>
+
+              <p class="date-line" id="dateLine">DICIEMBRE 01 — 24 · 2026</p>
+            </header>
+
+            <div class="doors-wrap">
+              <div class="doors" id="doors" role="group" aria-label="24 ventanas del calendario de adviento">
+                <noscript>
+                  <p class="noscript">Este calendario necesita JavaScript para encender sus ventanas.<br>Actívalo y vuelve a cargar la página.</p>
+                </noscript>
+              </div>
+
+              <div class="progress" id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" aria-valuetext="0 de 24 ventanas abiertas" aria-label="Ventanas abiertas">
+                <span class="progress__label" aria-hidden="true">Abiertas</span>
+                <div class="progress__line" aria-hidden="true"><span class="progress__fill" id="progressFill"></span></div>
+                <div class="progress__dots" id="progressDots" aria-hidden="true"></div>
+                <p class="progress__count" aria-hidden="true"><span id="progressCount">0</span><span class="progress__total">/24</span></p>
+              </div>
+            </div>
+
+            <footer class="advent__footer">
+              <div class="status" id="status">
+                <p class="status__eyebrow" id="statusEyebrow">LA CUENTA ATRÁS</p>
+                <p class="status__message" id="statusMessage" aria-live="polite">La primera ventana está a punto de encenderse.</p>
+                <p class="status__timer" id="statusTimer" role="timer" hidden></p>
+                <button class="status__cta" id="statusCta" type="button" hidden>
+                  <span id="statusCtaText">Abrir la ventana de hoy</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                </button>
+              </div>
+
+              <button class="sound" id="soundToggle" type="button" aria-pressed="false" aria-label="Activar el sonido">
+                <span class="sound__icon" aria-hidden="true">
+                  <svg class="sound__on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M11 5L6 9H3v6h3l5 4z"></path>
+                    <path d="M15.5 8.5a5 5 0 010 7"></path>
+                    <path d="M18.5 5.5a9 9 0 010 13"></path>
+                  </svg>
+                  <svg class="sound__off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M11 5L6 9H3v6h3l5 4z"></path>
+                    <path d="M16 9l5 6M21 9l-5 6"></path>
+                  </svg>
+                </span>
+                <span class="sound__label">Sonido</span>
+              </button>
+            </footer>
+          </div>
+
+          <span class="sr-only" id="progressLive" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <p class="page__note"><span aria-hidden="true">✦</span> Diciembre 2026 · Hecho despacio, con todo el cariño <span aria-hidden="true">✦</span></p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"></path></svg>
+    </span>
+    <div class="toast__copy">
+      <p class="toast__title" id="toastTitle"></p>
+      <p class="toast__text" id="toastText"></p>
+    </div>
+    <button class="toast__close" id="toastClose" type="button" aria-label="Cerrar el aviso">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+  </div>
+
+  <aside class="creator" id="creatorBar" aria-label="Herramientas del creador" hidden>
+    <span class="creator__status" id="creatorStatus"><span class="creator__dot" aria-hidden="true"></span><span id="creatorStatusText">Modo creador</span></span>
+    <span class="creator__sep" aria-hidden="true"></span>
+    <button class="creator__button" id="testWebhook" type="button">Probar Discord</button>
+    <button class="creator__button" id="copyLink" type="button">Copiar enlace</button>
+    <button class="creator__button creator__button--danger" id="resetProgress" type="button">Reiniciar</button>
+    <a class="creator__link" href="./">Salir</a>
+  </aside>
+
+  <dialog class="letter-dialog" id="letterDialog" aria-labelledby="letterTitle" aria-describedby="letterDay" aria-modal="true">
+    <div class="letter-stage" id="letterStage">
+      <div class="letter-confetti" id="letterConfetti" aria-hidden="true"></div>
+
+      <button class="letter-close" id="letterClose" type="button" aria-label="Cerrar la carta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+
+      <article class="letter" id="letterCard">
+        <div class="letter__edge" aria-hidden="true"></div>
+
+        <div class="letter__inside">
+          <header class="letter__header">
+            <p class="letter__eyebrow" id="letterDay">Ventana 01 · 1 de diciembre</p>
+            <span class="letter__mark" aria-hidden="true">✦</span>
+          </header>
+
+          <div class="letter__icon" id="letterIcon" aria-hidden="true"></div>
+          <h2 class="letter__title" id="letterTitle">La primera luz</h2>
+
+          <div class="letter__ornament" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"></path></svg>
+            <span></span>
+          </div>
+
+          <div class="letter__body" id="letterBody"></div>
+
+          <figure class="letter__photo" id="letterPhoto" hidden>
+            <div class="letter__photo-frame">
+              <img id="letterImg" alt="" width="1200" height="900" decoding="async">
+            </div>
+            <figcaption id="letterCaption"></figcaption>
+          </figure>
+
+          <div class="letter__gift" id="letterGift" hidden>
+            <p class="letter__gift-kicker" id="letterGiftKicker">Un regalo para ti</p>
+            <button class="letter__gift-button" id="couponOpen" type="button" aria-haspopup="dialog">
+              <span class="letter__gift-seal" aria-hidden="true">A</span>
+              <span class="letter__gift-copy">
+                <span class="letter__gift-title" id="letterGiftTitle">Abrir mi cupón</span>
+                <span class="letter__gift-hint" id="letterGiftHint">Tres días · con música</span>
+              </span>
+              <span class="letter__gift-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              </span>
+            </button>
+            <p class="letter__gift-note" id="letterGiftNote">Ábrelo cuando quieras. Sin prisa.</p>
+          </div>
+
+          <div class="letter__gift letter__gift--pdf" id="letterPdf" hidden>
+            <p class="letter__gift-kicker" id="letterPdfKicker">La carta</p>
+            <button class="letter__gift-button" id="pdfOpen" type="button" aria-haspopup="dialog">
+              <span class="letter__gift-seal" aria-hidden="true">A</span>
+              <span class="letter__gift-copy">
+                <span class="letter__gift-title" id="letterPdfTitle">Leer la carta</span>
+                <span class="letter__gift-hint" id="letterPdfHint">PDF · para leer despacio</span>
+              </span>
+              <span class="letter__gift-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              </span>
+            </button>
+            <p class="letter__gift-note" id="letterPdfNote">Sin prisa. Ciérrala cuando quieras.</p>
+          </div>
+
+          <footer class="letter__footer">
+            <div class="letter__signature">
+              <p class="letter__sign-script" id="letterSignature">Con cariño</p>
+              <p class="letter__sign-small" id="letterSignSmall">Para Aroha · Diciembre 2026</p>
+            </div>
+            <div class="letter__seal" aria-hidden="true">
+              <span class="letter__seal-letter">A</span>
+              <span class="letter__seal-star">✦</span>
+            </div>
+          </footer>
+
+          <nav class="letter__nav" id="letterNav" aria-label="Navegar entre cartas abiertas" hidden>
+            <button class="letter__nav-btn" id="prevLetter" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg>
+              <span>Anterior</span>
+            </button>
+            <span class="letter__nav-count" id="letterCount">01 / 24</span>
+            <button class="letter__nav-btn" id="nextLetter" type="button">
+              <span>Siguiente</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </button>
+          </nav>
+        </div>
+      </article>
+    </div>
+  </dialog>
+
+  <dialog class="coupon-dialog" id="couponDialog" aria-label="Tu cupón">
+    <div class="coupon-scene" id="couponScene">
+      <div class="coupon-scene__glow" aria-hidden="true"></div>
+      <div class="coupon-scene__rays" aria-hidden="true"></div>
+      <div class="coupon-scene__dust" id="couponDust" aria-hidden="true"></div>
+      <div class="coupon-confetti" id="couponConfetti" aria-hidden="true"></div>
+
+      <p class="sr-only" id="couponStatus" role="status" aria-live="polite"></p>
+
+      <button class="coupon-audio" id="couponAudio" type="button" aria-pressed="true" aria-label="Silenciar la música">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+        <span class="coupon-audio__label">Música</span>
+        <span class="coupon-audio__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+
+      <button class="coupon-close" id="couponClose" type="button" aria-label="Cerrar el cupón">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+
+      <div class="coupon-stage">
+        <div class="coupon-envelope" id="couponEnvelope" aria-hidden="true">
+          <div class="coupon-envelope__shadow"></div>
+          <div class="coupon-envelope__body">
+            <div class="coupon-envelope__texture"></div>
+            <div class="coupon-envelope__address">
+              <span class="coupon-envelope__for">Para</span>
+              <span class="coupon-envelope__name" id="couponEnvelopeName">Aroha</span>
+            </div>
+            <div class="coupon-envelope__flap"></div>
+            <div class="coupon-envelope__seal"><span>A</span></div>
+          </div>
+        </div>
+
+        <div class="coupon-reveal" id="couponReveal">
+          <article class="coupon-card" id="couponCard" tabindex="-1" aria-hidden="true">
+            <div class="coupon-card__grain" aria-hidden="true"></div>
+            <svg class="coupon-card__guilloche" viewBox="0 0 620 380" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <defs>
+                <pattern id="couponGuilloche" width="46" height="46" patternUnits="userSpaceOnUse">
+                  <circle cx="23" cy="23" r="18" fill="none" stroke="currentColor" stroke-width="0.55"></circle>
+                  <circle cx="23" cy="23" r="11" fill="none" stroke="currentColor" stroke-width="0.45"></circle>
+                  <circle cx="0" cy="0" r="18" fill="none" stroke="currentColor" stroke-width="0.45"></circle>
+                  <circle cx="46" cy="46" r="18" fill="none" stroke="currentColor" stroke-width="0.45"></circle>
+                  <path d="M0 23h46M23 0v46" stroke="currentColor" stroke-width="0.3"></path>
+                </pattern>
+              </defs>
+              <rect width="620" height="380" fill="url(#couponGuilloche)"></rect>
+            </svg>
+            <span class="coupon-card__sheen" aria-hidden="true"></span>
+
+            <div class="coupon-card__stub" aria-hidden="true">
+              <span class="coupon-card__stub-label">Resguardo</span>
+              <span class="coupon-card__stub-serial" id="couponStubSerial">Nº 0002</span>
+              <span class="coupon-card__stub-date" id="couponStubDate">DIC 2026</span>
+            </div>
+
+            <div class="coupon-card__main">
+              <header class="coupon-card__top">
+                <span class="coupon-card__brand">Aroha · 24 días de luz</span>
+                <span class="coupon-card__serial" id="couponSerial">Nº 0002</span>
+              </header>
+
+              <div class="coupon-card__center">
+                <p class="coupon-card__kicker" id="couponKicker">Vale por</p>
+                <h2 class="coupon-card__title" id="couponTitle" tabindex="-1">Lo que tú quieras</h2>
+                <p class="coupon-card__days" aria-label="Durante tres días">
+                  <span class="coupon-card__number" id="couponDays">3</span>
+                  <span class="coupon-card__unit" id="couponDaysLabel">días</span>
+                </p>
+                <p class="coupon-card__lead" id="couponLead">Para pedirme lo que quieras durante tres días. Tú decides cuándo empiezan.</p>
+              </div>
+
+              <div class="coupon-card__rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+
+              <footer class="coupon-card__bottom">
+                <div class="coupon-card__to">
+                  <span class="coupon-card__label">Para</span>
+                  <span class="coupon-card__name" id="couponTo">Aroha</span>
+                </div>
+                <div class="coupon-card__sign">
+                  <span class="coupon-card__script" id="couponSignature">Con cariño</span>
+                  <span class="coupon-card__fine" id="couponFine">Sin preguntas. Sin prisa.</span>
+                </div>
+              </footer>
+
+              <p class="coupon-card__foot" id="couponFoot">Nº 0002 · Diciembre 2026</p>
+            </div>
+          </article>
+
+          <div class="coupon-actions" id="couponActions" hidden>
+            <button class="coupon-done" id="couponDone" type="button">Cerrar el cupón</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="pdf-dialog" id="pdfDialog" aria-labelledby="pdfDialogTitle">
+    <div class="pdf-scene" id="pdfScene">
+      <article class="pdf-sheet">
+        <header class="pdf-head">
+          <div class="pdf-head__copy">
+            <p class="pdf-eyebrow" id="pdfEyebrow">Ventana 03 · 3 de diciembre</p>
+            <h2 class="pdf-title" id="pdfDialogTitle">Carta para Aroha</h2>
+          </div>
+          <button class="pdf-close" id="pdfClose" type="button" aria-label="Cerrar la carta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+          </button>
+        </header>
+
+        <div class="pdf-frame">
+          <iframe class="pdf-frame__viewer" id="pdfFrame" title="Carta en PDF" src="about:blank" referrerpolicy="no-referrer"></iframe>
+          <div class="pdf-status pdf-loading" id="pdfLoading" role="status">Abriendo la carta…</div>
+          <div class="pdf-status pdf-missing" id="pdfMissing" role="status" hidden>
+            <span class="pdf-missing__seal" aria-hidden="true">A</span>
+            <p class="pdf-missing__title">La carta aún no está aquí.</p>
+            <p class="pdf-missing__text">Vuelve en un momento.</p>
+          </div>
+        </div>
+
+        <footer class="pdf-foot">
+          <a class="pdf-link" id="pdfDownload" href="cartas/03.pdf" target="_blank" rel="noopener">
+            Abrir en una pestaña
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M9 7h8v8"></path></svg>
+          </a>
+          <button class="pdf-done" id="pdfDone" type="button">Cerrar</button>
+        </footer>
+      </article>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript-overlay">
+      <p>Este calendario necesita JavaScript para encender sus ventanas.</p>
+    </div>
+  </noscript>
+</body>
+</html>

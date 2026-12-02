@@ -1,0 +1,27 @@
+{
+  "name": "aroha-advent-calendar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Calendario de adviento para Aroha · 24 días de luz",
+  "scripts": {
+    "photos": "node scripts/photos.js",
+    "build:css": "tailwindcss -i ./src/app.css -o ./css/app.css --minify",
+    "watch:css": "tailwindcss -i ./src/app.css -o ./css/app.css --watch",
+    "build:dist": "node scripts/dist.js",
+    "build": "npm run photos && npm run build:css && npm run build:dist",
+    "start": "node serve.js",
+    "dev": "npm run build && node serve.js"
+  },
+  "keywords": [
+    "advent-calendar",
+    "christmas",
+    "generative-art"
+  ],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
