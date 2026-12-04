@@ -275,6 +275,29 @@
             <p class="letter__gift-note" id="letterPdfNote">Sin prisa. Ciérrala cuando quieras.</p>
           </div>
 
+          <section class="letter-audio letter__gift" id="letterAudio" aria-labelledby="letterAudioTitle" hidden>
+            <p class="letter__gift-kicker" id="letterAudioKicker">Mi voz para ti</p>
+            <div class="letter-audio__card">
+              <div class="letter-audio__heading">
+                <span class="letter__gift-seal" aria-hidden="true">A</span>
+                <div class="letter__gift-copy">
+                  <h3 class="letter__gift-title" id="letterAudioTitle">Un ratito conmigo</h3>
+                  <p class="letter-audio__hint" id="letterAudioHint">Dale al play, mi vidaa.</p>
+                </div>
+              </div>
+              <audio class="letter-audio__player" id="letterAudioPlayer" controls preload="metadata" aria-labelledby="letterAudioTitle" aria-describedby="letterAudioNote">
+                Tu navegador no permite reproducir este audio. Puedes abrirlo con el enlace de abajo.
+              </audio>
+              <p class="letter-audio__status" id="letterAudioStatus" role="status" hidden></p>
+            </div>
+            <p class="letter__gift-note" id="letterAudioNote">Para escucharlo las veces q quieras.</p>
+            <a class="letter-audio__link" id="letterAudioLink" target="_blank" rel="noopener" aria-label="Abrir o guardar el audio en otra pestaña">Abrir o guardar el audio</a>
+            <details class="letter-audio__transcript" id="letterAudioTranscript" hidden>
+              <summary>Leer la transcripción</summary>
+              <div id="letterAudioText"></div>
+            </details>
+          </section>
+
           <footer class="letter__footer">
             <div class="letter__signature">
               <p class="letter__sign-script" id="letterSignature">Con cariño</p>

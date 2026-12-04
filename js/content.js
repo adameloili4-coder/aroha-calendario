@@ -8,6 +8,7 @@
    - Para quitar la foto de un día: photo: false.
    - Para adjuntar una carta en PDF, añade el campo "pdf" con
      file: "cartas/03.pdf" (ver el día 3).
+   - Para añadir tu voz, usa el campo "audio" (ver el día 4).
    ============================================================ */
 
 window.AROHA_LETTERS = [
@@ -59,11 +60,20 @@ La he dejado aquí, entera, para ti.`,
     }
   },
   {
-    icon: "lamp",
-    title: "Ventanas encendidas",
-    body: `Me gusta pensar que cada persona es una ventana encendida en mitad de la noche. La tuya tiene una luz cálida, de las que hacen que uno quiera quedarse un rato más.
+    icon: "music",
+    title: "Por si hoy necesitas escucharme",
+    body: `Hola, preciosaa.
 
-Gracias por seguir brillando, incluso los días en que cuesta encontrar el interruptor.`
+Hoy no quería escribirte mucho. Quería q me escucharas. Así q te he dejado un ratito de mi voz para cuando te apetezca tenerme un poco más cerca.
+
+Te amooo, mi vidaa.`,
+    audio: {
+      file: "assets/regalos/04/audio.m4a",
+      label: "Mi voz para ti",
+      title: "Un ratito conmigo",
+      hint: "Dale al play, mi vidaa.",
+      note: "Para escucharlo las veces q quieras."
+    }
   },
   {
     icon: "home",

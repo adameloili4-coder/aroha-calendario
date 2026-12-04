@@ -372,6 +372,16 @@
     els.pdfMissing = $("#pdfMissing");
     els.pdfDownload = $("#pdfDownload");
     els.pdfDone = $("#pdfDone");
+    els.letterAudio = $("#letterAudio");
+    els.letterAudioKicker = $("#letterAudioKicker");
+    els.letterAudioTitle = $("#letterAudioTitle");
+    els.letterAudioHint = $("#letterAudioHint");
+    els.letterAudioPlayer = $("#letterAudioPlayer");
+    els.letterAudioNote = $("#letterAudioNote");
+    els.letterAudioLink = $("#letterAudioLink");
+    els.letterAudioStatus = $("#letterAudioStatus");
+    els.letterAudioTranscript = $("#letterAudioTranscript");
+    els.letterAudioText = $("#letterAudioText");
     els.creatorBar = $("#creatorBar");
     els.creatorStatusText = $("#creatorStatusText");
     els.creatorDot = $(".creator__dot");
@@ -1814,6 +1824,54 @@
     image.src = source;
   }
 
+  const LetterAudio = {
+    pause() {
+      if (els.letterAudioPlayer) els.letterAudioPlayer.pause();
+    },
+
+    fill(day, audio) {
+      const player = els.letterAudioPlayer;
+      if (!els.letterAudio || !player) return;
+
+      this.pause();
+      if (player.hasAttribute("src")) {
+        player.removeAttribute("src");
+        player.load();
+      }
+      const available = Boolean(audio && typeof audio.file === "string" && audio.file.trim());
+      els.letterAudio.hidden = !available;
+      els.letterAudioStatus.hidden = true;
+      els.letterAudioStatus.textContent = "";
+      els.letterAudioLink.removeAttribute("href");
+      els.letterAudioTranscript.open = false;
+      els.letterAudioTranscript.hidden = true;
+      els.letterAudioText.textContent = "";
+      if (!available) return;
+
+      els.letterAudioKicker.textContent = audio.label || "Mi voz para ti";
+      els.letterAudioTitle.textContent = audio.title || "Un ratito conmigo";
+      els.letterAudioHint.textContent = audio.hint || "Dale al play, mi vidaa.";
+      els.letterAudioNote.textContent = audio.note || "Para escucharlo las veces q quieras.";
+      player.setAttribute("aria-label", `Audio del ${dateLabel(day)}: ${els.letterAudioTitle.textContent}`);
+      els.letterAudioLink.href = audio.file;
+      if (typeof audio.transcript === "string" && audio.transcript.trim()) {
+        els.letterAudioText.textContent = audio.transcript;
+        els.letterAudioTranscript.hidden = false;
+      }
+
+      player.src = audio.file;
+      player.load();
+    },
+
+    onError() {
+      if (!els.letterAudio || els.letterAudio.hidden) return;
+      if (!els.letterAudioPlayer || !els.letterAudioPlayer.error) return;
+      els.letterAudioStatus.textContent =
+        "No se ha podido reproducir aquí. Prueba con el enlace de abajo para abrir el audio aparte.";
+      els.letterAudioStatus.hidden = false;
+    }
+  };
+
   function fillLetter(day) {
     const letter = LETTERS[day - 1] || {
       icon: "star",
@@ -1867,6 +1925,7 @@
       }
     }
 
+    LetterAudio.fill(day, letter.audio);
     els.letter.classList.toggle("is-finale", day === TOTAL);
 
     applyPhoto(day, letter);
@@ -2262,6 +2321,7 @@
   function closeLetter() {
     if (!els.dialog || !els.dialog.open || closingLetter) return;
     closingLetter = true;
+    LetterAudio.pause();
     if (els.pdfDialog && els.pdfDialog.open) {
       els.pdfDialog.close();
     }
@@ -2277,6 +2337,7 @@
   }
 
   function onDialogClosed() {
+    LetterAudio.pause();
     document.body.classList.remove("is-locked-scroll");
     document.body.style.paddingRight = "";
     els.dialog.classList.remove("is-closing");
@@ -2579,7 +2640,7 @@
         // botón de cerrar en vez de perderse por la barra del navegador.
         if (event.key === "Tab") {
           const focusables = $$(
-            'button:not([disabled]), [href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+            'button:not([disabled]), [href], audio[controls], summary, input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
             els.dialog
           ).filter(
             (el) =>
@@ -2613,6 +2674,8 @@
           return;
         }
 
+        // Las flechas dentro del reproductor controlan el audio, no cambian de carta.
+        if (event.target.closest("audio, input, select, textarea, summary")) return;
         if (els.letterNav.hidden) return;
         if (event.key === "ArrowRight") {
           event.preventDefault();
@@ -2627,6 +2690,10 @@
     if (els.letterClose) els.letterClose.addEventListener("click", closeLetter);
     if (els.prevLetter) els.prevLetter.addEventListener("click", () => navigateLetter(-1));
     if (els.nextLetter) els.nextLetter.addEventListener("click", () => navigateLetter(1));
+
+    if (els.letterAudioPlayer) {
+      els.letterAudioPlayer.addEventListener("error", () => LetterAudio.onError());
+    }
 
     if (els.couponOpen) {
       els.couponOpen.addEventListener("click", () => {
@@ -2772,7 +2839,10 @@
     window.addEventListener("online", () => flushQueue());
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) return;
+      if (document.hidden) {
+        LetterAudio.pause();
+        return;
+      }
       tick();
       if (document.visibilityState === "visible") {
         const cached = store.get(KEYS.clock, null);

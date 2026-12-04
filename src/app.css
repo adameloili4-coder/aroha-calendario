@@ -1947,6 +1947,80 @@ body.is-locked-scroll {
   color: oklch(0.47 0.03 158);
 }
 
+/* ---------- Una nota de voz, sin reproducción automática ---------- */
+.letter-audio__card {
+  padding: clamp(0.9rem, 3vw, 1.25rem);
+  border: 1px solid oklch(0.62 0.07 80 / 0.7);
+  border-radius: 3px;
+  background:
+    radial-gradient(120% 140% at 18% 0%, oklch(0.38 0.055 162), transparent 58%),
+    linear-gradient(155deg, oklch(0.3 0.045 163), oklch(0.22 0.035 166));
+  color: var(--paper);
+  box-shadow:
+    0 1px 0 oklch(0.82 0.06 82 / 0.28) inset,
+    0 12px 22px -14px oklch(0.12 0.03 165 / 0.8);
+}
+.letter-audio__heading {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+  text-align: left;
+}
+.letter-audio__heading h3 { margin: 0; }
+.letter-audio__hint {
+  margin: 0.2rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: oklch(0.88 0.035 86);
+}
+.letter-audio__player {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 54px;
+  border-radius: 999px;
+  color-scheme: light;
+}
+.letter-audio__player:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 4px;
+}
+.letter-audio__status {
+  margin: 0.8rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+.letter-audio__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.letter-audio__transcript {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid oklch(0.62 0.05 76 / 0.3);
+  color: var(--ink);
+  text-align: left;
+}
+.letter-audio__transcript summary {
+  min-height: 2.75rem;
+  padding: 0.7rem 0;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.letter-audio__transcript div {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
 .letter__footer {
   display: flex;
   align-items: flex-end;

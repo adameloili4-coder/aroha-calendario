@@ -76,6 +76,10 @@ fs.writeFileSync(
     "  Content-Type: application/pdf",
     "  Content-Disposition: inline",
     "  Cache-Control: public, max-age=3600",
+    "",
+    "/assets/regalos/04/audio.m4a",
+    "  Content-Type: audio/mp4",
+    "  Cache-Control: public, max-age=3600",
     ""
   ].join("\n"),
   "utf8"
