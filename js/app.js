@@ -1877,7 +1877,7 @@
     }
   };
 
-  function fillNotes(notes) {
+  function fillNotes(day, notes, title) {
     if (!els.letterNotes) return;
     const items = notes && Array.isArray(notes.items)
       ? notes.items.filter((item) => item && typeof item.title === "string" && typeof item.body === "string")
@@ -1887,7 +1887,7 @@
     els.letterNotesList.replaceChildren();
     els.letterNotesClosing.textContent = "";
     els.letterNotesList.hidden = false;
-    if (window.AROHA_NOTES_GIFT) window.AROHA_NOTES_GIFT.configure(notes);
+    if (window.AROHA_NOTES_GIFT) window.AROHA_NOTES_GIFT.configure(notes, day, title);
     if (!items.length) return;
 
     els.letterNotesTitle.textContent = notes.label || "Notas para ti";
@@ -1954,7 +1954,7 @@
     els.letterBody.innerHTML =
       paragraphs || "<p>Hoy solo quería desearte un día amable.</p>";
 
-    fillNotes(letter.notes);
+    fillNotes(day, letter.notes, letter.title);
 
     const opening = els.letterBody.querySelector("p");
     els.letterBody.classList.toggle(

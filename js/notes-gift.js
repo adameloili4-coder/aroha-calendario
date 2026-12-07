@@ -1,4 +1,4 @@
-/* Cinco notas en un sobre. Sin red, sin persistencia y sin avisos extra. */
+/* Cartas y notas en un sobre. Sin persistencia ni avisos extra. */
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
@@ -97,8 +97,8 @@
       tab.setAttribute("aria-selected", String(i === index));
       tab.tabIndex = i === index ? 0 : -1;
     });
-    panel.setAttribute("aria-labelledby", `notes-tab-${index}`);
-    $("notesGiftNumber").textContent = `Nota ${pad(index + 1)} de ${pad(items.length)}`;
+    panel.setAttribute("aria-labelledby", items.length === 1 ? "notesGiftNoteTitle" : `notes-tab-${index}`);
+    $("notesGiftNumber").textContent = items.length === 1 ? "Una carta solo para ti" : `Nota ${pad(index + 1)} de ${pad(items.length)}`;
     $("notesGiftNoteTitle").textContent = item.title;
     body.replaceChildren();
     item.body.split(/\n\s*\n/).forEach((text) => {
@@ -109,7 +109,7 @@
     const ending = $("notesGiftEnding");
     ending.textContent = notes.closing || "";
     ending.hidden = index !== items.length - 1 || !notes.closing;
-    $("notesGiftPosition").textContent = `${pad(index + 1)} / ${pad(items.length)}`;
+    $("notesGiftPosition").textContent = items.length === 1 ? "Con cariño" : `${pad(index + 1)} / ${pad(items.length)}`;
     prev.disabled = index === 0;
     next.disabled = index === items.length - 1;
     scroll.scrollTop = 0;
@@ -132,7 +132,9 @@
     reader.hidden = false;
     reader.inert = false;
     dialog.classList.add("is-reading");
-    status.textContent = "Tu sobre está abierto. Puedes leer tus cinco notas en el orden q quieras.";
+    status.textContent = items.length === 1
+      ? "Tu sobre está abierto. Ya puedes leer tu carta y guardarla en PDF."
+      : `Tu sobre está abierto. Puedes leer tus ${items.length} notas en el orden q quieras.`;
     if (!document.hidden) panel.focus({ preventScroll: true });
   }
 
@@ -176,7 +178,7 @@
   }
 
   window.AROHA_NOTES_GIFT = {
-    configure(value) {
+    configure(value, day = 5, title = "Cinco cosas q me encantan de ti") {
       if (dialog.open) close(false);
       notes = value || null;
       items = notes && Array.isArray(notes.items)
@@ -184,6 +186,41 @@
         : [];
       trigger.hidden = !items.length;
       tabs.replaceChildren();
+      const presentation = notes && notes.presentation || {};
+      const single = items.length === 1;
+      const launchTitle = presentation.launchTitle || "Abrir mis cinco notas";
+      dialog.dataset.theme = ["letter", "december"].includes(presentation.theme) ? presentation.theme : "classic";
+      trigger.dataset.theme = dialog.dataset.theme;
+      $("notesLaunchTitle").textContent = launchTitle;
+      $("notesLaunchHint").textContent = presentation.launchHint || "Un sobre. Mucho q decirte.";
+      $("notesGiftEyebrow").textContent = `Ventana ${pad(day)} · Solo para ti`;
+      $("notesGiftTitle").textContent = title;
+      closeButton.setAttribute("aria-label", single ? "Cerrar mi carta" : "Cerrar mis notas");
+      unseal.setAttribute("aria-label", single ? "Abrir el sobre de mi carta" : "Abrir el sobre de mis notas");
+      $("notesGiftIntro").textContent = presentation.intro || "Hay cosas q merecen";
+      $("notesGiftAccent").textContent = presentation.accent || "su propio sobre.";
+      $("notesGiftAddress").textContent = presentation.address || "Mi princesa";
+      $("notesGiftEnvelopeHint").textContent = presentation.envelopeHint || "Cinco notas. Todo mi cariño.";
+      $("notesGiftPaperLead").textContent = presentation.paperLead || "Hay mucho de ti";
+      $("notesGiftPaperAccent").textContent = presentation.paperAccent || "q me encanta.";
+      $("notesGiftPaperCount").textContent = single ? `Carta ${pad(day)}` : `01 — ${pad(items.length)}`;
+      tabs.hidden = single;
+      panel.setAttribute("role", single ? "region" : "tabpanel");
+      tabs.setAttribute("aria-label", `Elige una de tus ${items.length} notas`);
+      tabs.style.setProperty("--note-count", Math.max(1, items.length));
+      tabs.style.setProperty("--note-middle", (items.length - 1) / 2);
+      $("notesGiftNav").hidden = single;
+      $("notesGiftDone").textContent = single ? "Volver al calendario" : "Guardar mis notas y volver";
+      const download = $("notesGiftDownload");
+      const file = notes && typeof notes.download === "string" && /^cartas\/\d{2}\.pdf$/.test(notes.download) ? notes.download : "";
+      download.hidden = !file;
+      download.removeAttribute("href");
+      if (file) {
+        download.href = file;
+        download.setAttribute("download", file.split("/").pop());
+        download.textContent = single ? "Guardar mi carta en PDF" : "Guardar todas mis notas en PDF";
+        download.setAttribute("aria-label", `${download.textContent} (se abre o descarga aparte)`);
+      }
       items.forEach((item, index) => {
         const tab = document.createElement("button");
         tab.type = "button";
@@ -231,7 +268,7 @@
       event.preventDefault(); event.stopPropagation(); close(); return;
     }
     if (event.key !== "Tab" || event.altKey || event.ctrlKey || event.metaKey) return;
-    const controls = [...dialog.querySelectorAll('button:not(:disabled), [tabindex="0"]')]
+    const controls = [...dialog.querySelectorAll('button:not(:disabled), a[href], [tabindex="0"]')]
       .filter((el) => !el.closest("[hidden], [inert]") && el.getClientRects().length);
     const first = controls[0];
     const last = controls[controls.length - 1];

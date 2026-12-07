@@ -121,18 +121,98 @@ Tengo muchas ganas de poder estar contigo. De tenerte cerca de verdad, no solo a
     }
   },
   {
-    icon: "moon-star",
-    title: "Promesa de diciembre",
-    body: `Diciembre tiene algo de promesa: la luz se hace más escasa, pero la buscamos con más ganas.
+    icon: "mail",
+    title: "Si estuvieras aquí",
+    body: `Mi princesa, hoy te escribiría menos y te abrazaría más.
 
-Hoy quiero recordarte que no hace falta ser fuerte todo el tiempo. A veces basta con encender una vela y esperar a que pase la tormenta.`
+Como todavía no puedo dártela en la mano, te he dejado una carta. Es tuya, preciosaa. Para leerla y guardarla.`,
+    notes: {
+      label: "Una carta para mi vidaa",
+      hint: "Toca el sobre. Dentro estoy pensando en ti.",
+      download: "cartas/06.pdf",
+      presentation: {
+        theme: "letter",
+        launchTitle: "Abrir tu carta",
+        launchHint: "Si estuvieras aquí, mi vidaa…",
+        intro: "Hoy te escribiría menos.",
+        accent: "Te abrazaría más.",
+        address: "Mi vidaa",
+        envelopeHint: "Una carta. Todas mis ganas de verte.",
+        paperLead: "Ojalá tenerte",
+        paperAccent: "cerquita."
+      },
+      items: [
+        {
+          title: "Si estuvieras aquí",
+          body: `Mi vidaa,
+
+Si estuvieras aquí, lo primero q haría sería dejar el móvil. Porque ya no tendría q buscarte dentro de él. Te tendría delante, preciosaa, y joder, q ganas tengo de eso.
+
+Te daría un abrazo largo, te miraría la carita y seguramente te diría lo guapa q eres unas cuantas veces. Luego me daría la risa, porque habría pensado mil cosas para decirte y se me olvidarían casi todas.
+
+No necesitaríamos hacer un plan enorme. Me bastaría con sentarme contigo, escuchar cómo te ha ido el día y poder darte un beso cuando me apeteciera, en vez de escribirte q te lo daría.
+
+Me gustaría tener esos ratitos normales contigo, mi amor. Enseñarte una tontería sin tener q mandarte una foto. Escucharte reír al lado. Mirarte y pensar q por fin estás aquí.
+
+En vez de mandarte un «te amooo», te lo diría cerquita. Bajito, mirándote, y con un beso después.
+
+Hasta q pueda hacerlo, te dejo esta carta. Para q un día cualquiera la abras y te acuerdes de lo muchoo q te quiero y de las ganas q tengo de estar contigo.
+
+Ojalá pudiera terminar de escribir esto, levantar la cabeza y verte a mi lado, mi princesa.`
+        }
+      ],
+      closing: "Te amooo, mi vidaa. El abrazo de esta carta te lo doy cuando te vea."
+    }
   },
   {
-    icon: "sparkles",
-    title: "Los detalles",
-    body: `Hay personas que recuerdan cómo tomas el café, qué canción te hace subir el volumen y en qué silencios necesitas compañía. Siempre admiré esa forma tuya de fijarte en los detalles.
+    icon: "moon-star",
+    title: "Un ratito para nosotros",
+    body: `Hoy he estado con mis primos y al final no he podido pasar tiempo contigo, mi amor.
 
-Hoy te devuelvo el gesto: este pequeño calendario es todo detalle.`
+Me he quedado con ganas de ti. Así q te he dejado tres sobres con algo q quería decirte, mi preciosaa.`,
+    notes: {
+      label: "Nuestro diciembre, mi vidaa",
+      hint: "Aquel diciembre. Hoy. Lo q me gustaría contigo.",
+      download: "cartas/07.pdf",
+      presentation: {
+        theme: "december",
+        launchTitle: "Abrir nuestros tres sobres",
+        launchHint: "Hay ratitos contigo q echo muchoo de menos.",
+        intro: "Me hace falta",
+        accent: "un ratito contigo.",
+        address: "Mi princesa",
+        envelopeHint: "Tres sobres. Las mismas ganas de ti.",
+        paperLead: "Como aquel",
+        paperAccent: "diciembre."
+      },
+      items: [
+        {
+          title: "Aquel diciembre",
+          body: `Mi preciosaa, me acuerdo de cómo pasábamos tiempo juntos en diciembre del año pasado. De esos ratitos hablando, haciéndonos compañía y buscando cualquier excusa para seguir un poquito más.
+
+No necesitábamos hacer nada enorme. Estábamos a gusto juntos y yo echo muchoo de menos eso.
+
+Echo de menos contarte cualquier tontería, escucharte y notar q tenemos un rato q es nuestro, mi amor. De esos q se pasan rápido porque no estás pendiente de la hora.`
+        },
+        {
+          title: "Cómo estamos ahora",
+          body: `Hoy he estado con mis primos y no he podido pasar tiempo contigo. Y me he quedado con ganas de hablarte más, de escucharte y de estar un ratito a tu lado, aunque sea desde aquí.
+
+A veces pienso q nuestros yos del diciembre pasado no estarían contentos de vernos así, pasando tan poquito tiempo juntos. A mí me da pena, preciosaa, porque sé lo bonito q era compartir esos ratitos contigo.
+
+No quiero q esto te suene a un reproche. Hoy tampoco he podido estar como me habría gustado. Solo quería decirte q te echo de menos, mi vidaa.`
+        },
+        {
+          title: "Lo q me gustaría",
+          body: `Me gustaría q de aquí en adelante pasáramos más tiempo juntos, como lo solíamos hacer el diciembre pasado. Buscar ratitos q nos vengan bien a los dos, mi amor.
+
+No hace falta hablar todo el día ni dejar de hacer nuestras cosas. Me haría feliz q pudiéramos contarnos cómo nos ha ido, reírnos con cualquier tontería y volver a estar a gusto juntos.
+
+Yo también quiero poner de mi parte, mi princesa. Me encanta compartir tiempo contigo y tengo ganas de q cuidemos esos ratitos nuestros.`
+        }
+      ],
+      closing: "Te quiero muchoo, preciosaa. Ojalá un ratito contigo ahora. Te amooo, mi vidaa."
+    }
   },
   {
     icon: "cloud-snow",

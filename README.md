@@ -61,7 +61,7 @@ Todo lo editable está en `js/config.js`:
   `dateLabel`.
 
 Las cartas viven en `js/content.js`. Cada entrada admite `title`, `body`, `icon`, `photo`,
-`caption`, `photoAlt` y `pdf`.
+`caption`, `photoAlt`, `pdf`, `audio` y `notes`.
 
 ### Fotos opcionales
 
@@ -101,8 +101,27 @@ pdf: {
 }
 ```
 
-Los PDF se incluyen en el repositorio privado para q Netlify pueda publicarlos al actualizar
-el calendario. No hagas público el repositorio: contiene las cartas y la configuración privada.
+Los PDF se incluyen en el repositorio para q Netlify pueda publicarlos al actualizar el
+calendario. Si el repositorio es público, también se pueden consultar allí: contienen las
+cartas personales, igual q el sitio publicado.
+
+### Cartas y sobres de los días 5–7
+
+El campo `notes` contiene los textos completos de cada experiencia. El día 5 tiene cinco
+notas; el 6, una carta; y el 7, tres sobres. `presentation` personaliza la portada, el color
+y el nombre del botón sin duplicar la lógica de apertura.
+
+Los días 6 y 7 también se pueden guardar como PDF. Si cambias sus textos, regenera los PDF
+en este ordenador con Chrome antes del build:
+
+```bash
+node scripts/print-letters.js 6 7
+npm run build
+```
+
+El generador toma los mismos textos de `js/content.js`, incrusta las fuentes locales y
+comprueba q cada carta tenga una sola página. No necesita servicios externos. La generación
+es local: Netlify publica los PDF preparados, no ejecuta Chrome durante el despliegue.
 
 ## Modo creador
 
