@@ -1955,6 +1955,7 @@
       paragraphs || "<p>Hoy solo quería desearte un día amable.</p>";
 
     fillNotes(day, letter.notes, letter.title);
+    if (window.AROHA_POCKET_OS) window.AROHA_POCKET_OS.configure(day, letter.computer);
 
     const opening = els.letterBody.querySelector("p");
     els.letterBody.classList.toggle(
@@ -2386,6 +2387,7 @@
     closingLetter = true;
     LetterAudio.pause();
     if (window.AROHA_NOTES_GIFT) window.AROHA_NOTES_GIFT.close(false);
+    if (window.AROHA_POCKET_OS) window.AROHA_POCKET_OS.close(false);
     if (els.pdfDialog && els.pdfDialog.open) {
       els.pdfDialog.close();
     }
@@ -2403,6 +2405,7 @@
   function onDialogClosed() {
     LetterAudio.pause();
     if (window.AROHA_NOTES_GIFT) window.AROHA_NOTES_GIFT.close(false);
+    if (window.AROHA_POCKET_OS) window.AROHA_POCKET_OS.close(false);
     document.body.classList.remove("is-locked-scroll");
     document.body.style.paddingRight = "";
     els.dialog.classList.remove("is-closing");
@@ -2693,6 +2696,7 @@
         // Si el visor PDF está encima, Escape cierra solo el visor.
         if (els.pdfDialog && els.pdfDialog.open) return;
         if (window.AROHA_NOTES_GIFT && window.AROHA_NOTES_GIFT.isOpen()) return;
+        if (window.AROHA_POCKET_OS && window.AROHA_POCKET_OS.isOpen()) return;
         closeLetter();
       });
       els.dialog.addEventListener("click", (event) => {

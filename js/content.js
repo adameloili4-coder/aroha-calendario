@@ -215,11 +215,26 @@ Yo también quiero poner de mi parte, mi princesa. Me encanta compartir tiempo c
     }
   },
   {
-    icon: "cloud-snow",
-    title: "Si nieva",
-    body: `La nieve tarda en cuajar porque cada copo es distinto. Con las personas pasa un poco lo mismo: nos vamos encontrando, cayendo, formando algo que no existía antes.
+    icon: "sparkles",
+    title: "Tu propio ordenador, mi princesa",
+    body: `Preciosaa, hoy quería hacerte algo q pudieras usar, no solo leer.
 
-Si esta Navidad nieva, piensa en mí un segundo. Si no, inventemos la nieve.`
+Así q te he programado tu propio ordenador. Puedes jugar con cosas nuestras, dibujar con el dedo, escribir tus notas y encontrar unos cuantos secretos.
+
+No tienes q instalar nada, mi vidaa. Dale al botón. Este rinconcito es tuyo. Te amooo.`,
+    computer: {
+      name: "PreciosaaOS",
+      greeting: "Hola, preciosaa.",
+      message: "Te he hecho un rinconcito donde jugar, crear y guardar cosas bonitas. Ojalá pudiera estar sentado a tu lado viéndote probarlo, mi princesa.",
+      photo: "fotos/01.jpg",
+      quiz: [
+        { question: "¿Qué celebrábamos en la primera ventana?", options: ["Once meses", "La primera nevada", "El final del calendario"], answer: 0, note: "Nuestros once meses, mi amor. El principio de este calendario." },
+        { question: "De las cinco cosas q te escribí, ¿qué es lo q más amo de ti?", options: ["Tu forma de vestir", "Tu corazón", "Tu fondo de pantalla"], answer: 1, note: "Tu corazón, preciosaa. Te lo dije y te lo vuelvo a decir." },
+        { question: "¿Qué ratitos echo de menos del diciembre pasado?", options: ["Los de hacer la compra", "Los de ordenar archivos", "Los nuestros, hablando y haciéndonos compañía"], answer: 2, note: "Los nuestros, mi vidaa. Tengo ganas de seguir cuidándolos contigo." },
+        { question: "Si estuvieras aquí, ¿qué haría primero con el móvil?", options: ["Dejarlo para abrazarte", "Actualizar las aplicaciones", "Cambiarle la funda"], answer: 0, note: "Dejarlo. Porque ya no tendría q buscarte dentro de él, mi princesa." },
+        { question: "¿Qué te he preparado hoy?", options: ["Una contraseña imposible", "Un ordenador solo para ti", "Deberes de informática"], answer: 1, note: "Esto es tuyo, preciosaa. Sin deberes y sin tener q demostrarme nada. Te amooo." }
+      ]
+    }
   },
   {
     icon: "music",

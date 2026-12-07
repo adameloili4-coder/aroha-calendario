@@ -25,6 +25,7 @@
   <script src="js/config.js" defer></script>
   <script src="js/content.js" defer></script>
   <script src="js/notes-gift.js" defer></script>
+  <script src="js/pocket-os.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
 <body>
@@ -311,6 +312,16 @@
             </details>
           </section>
 
+          <section class="letter-computer letter__gift" id="letterComputer" aria-label="Tu ordenador de bolsillo" hidden>
+            <p class="letter__gift-kicker">Hecho para mi princesa</p>
+            <button class="computer-launch" id="computerOpen" type="button" aria-haspopup="dialog">
+              <span class="computer-launch__screen" aria-hidden="true"><span>p<span>OS</span></span><i></i></span>
+              <span class="computer-launch__copy"><span class="computer-launch__eyebrow">Tu ordenador de bolsillo</span><strong>Encender PreciosaaOS</strong><span>Juegos nuestros, Paint y unos cuantos secretos.</span></span>
+              <span class="computer-launch__arrow" aria-hidden="true">↗</span>
+            </button>
+            <p class="letter__gift-note">Sin instalar nada. Para volver siempre q quieras.</p>
+          </section>
+
           <footer class="letter__footer">
             <div class="letter__signature">
               <p class="letter__sign-script" id="letterSignature">Con cariño</p>
@@ -521,6 +532,27 @@
         </div>
       </div>
       <p class="sr-only" id="notesGiftStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </dialog>
+
+  <dialog class="pocket-os" id="pocketOS" aria-labelledby="osTitle">
+    <div class="pos-shell" id="osShell" data-wallpaper="pine">
+      <div class="pos-landscape" aria-hidden="true"><span class="pos-moon"></span><span class="pos-ridge pos-ridge--back"></span><span class="pos-ridge pos-ridge--front"></span></div>
+      <header class="pos-topbar"><h2 id="osTitle">Preciosaa<span>OS</span></h2><span class="pos-topbar__edition">Edición para mi princesa</span><button class="pos-exit" id="osExit" type="button" aria-label="Cerrar PreciosaaOS y volver al calendario">✕</button></header>
+      <section class="pos-boot" id="osBoot" aria-label="Encendiendo tu ordenador" hidden>
+        <div class="pos-boot__logo" aria-hidden="true">p<span>OS</span></div><h3>Un rinconcito solo para ti.</h3><p>Hecho con muchoo cariño.</p><div class="pos-boot__line" aria-hidden="true"><i></i></div><button class="pos-text-button" id="osSkipBoot" type="button">Entrar ya</button>
+      </section>
+      <main class="pos-desktop" id="osDesktop" hidden inert>
+        <div class="pos-welcome"><p class="pos-kicker">08 de diciembre · Un regalo programado para ti</p><h3 id="osGreeting" tabindex="-1">Hola, preciosaa.</h3><p id="osWelcomeMessage"></p><span class="pos-welcome__signature">Con todo mi amor</span></div>
+        <div class="pos-apps" id="osApps" role="list" aria-label="Aplicaciones de tu ordenador"></div>
+        <p class="pos-desktop__hint">Toca una app. Aquí las ventanas caben en tus manos.</p>
+      </main>
+      <section class="pos-window" id="osWindow" aria-labelledby="osAppTitle" hidden inert>
+        <header class="pos-window__bar"><button class="pos-home" id="osAppBack" type="button" aria-label="Cerrar la aplicación y volver al escritorio">← Escritorio</button><h3 id="osAppTitle" tabindex="-1"></h3><span class="pos-window__dot" aria-hidden="true"></span></header>
+        <div class="pos-window__body" id="osAppBody"></div>
+      </section>
+      <footer class="pos-taskbar" id="osTaskbar" hidden inert><button class="pos-start" id="osStart" type="button">⌂ Inicio</button><span>Solo para Aroha <span aria-hidden="true">♡</span></span><time id="osClock"></time></footer>
+      <p class="pos-announcement sr-only" id="osAnnouncement" role="status" aria-live="polite" aria-atomic="true"></p>
     </div>
   </dialog>
 

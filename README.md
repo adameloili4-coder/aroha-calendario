@@ -61,7 +61,7 @@ Todo lo editable está en `js/config.js`:
   `dateLabel`.
 
 Las cartas viven en `js/content.js`. Cada entrada admite `title`, `body`, `icon`, `photo`,
-`caption`, `photoAlt`, `pdf`, `audio` y `notes`.
+`caption`, `photoAlt`, `pdf`, `audio`, `notes` y `computer`.
 
 ### Fotos opcionales
 
@@ -122,6 +122,29 @@ npm run build
 El generador toma los mismos textos de `js/content.js`, incrusta las fuentes locales y
 comprueba q cada carta tenga una sola página. No necesita servicios externos. La generación
 es local: Netlify publica los PDF preparados, no ejecuta Chrome durante el despliegue.
+
+### Día 8 · PreciosaaOS
+
+El campo `computer` del día 8 activa un ordenador de bolsillo, sin instalación ni cuentas.
+La implementación está en `js/pocket-os.js` y `src/pocket-os.css`.
+
+- **Juegos nuestros:** Parejitas (seis parejas), Nuestra foto (puzle resoluble con ayuda) y
+  Lo nuestro (cinco preguntas basadas en las cartas, sin examen ni puntuación afectiva).
+- **Paint:** dedo, ratón o teclado; colores, tamaño del trazo, deshacer, borrar y guardar PNG.
+- **Lo nuestro:** foto, PDF reales y notas de texto descargables. No hay app de voz.
+- **Mis notas:** escritura y descarga `.txt`.
+- **Terminal:** comandos de juguete; nunca ejecuta código ni accede al dispositivo.
+- **A mi gusto:** tres fondos y movimiento tranquilo.
+
+Las notas, el dibujo, las preferencias y el mejor resultado de Parejitas se guardan solo
+en este navegador, en la nueva clave `aroha.preciosaaOS.v1`. No hay sincronización entre
+móviles ni se envían a Discord. Las claves de progreso del calendario no cambian. Si se
+borran los datos del navegador, se pierden esos datos: los botones PNG/TXT permiten guardar
+copias. El resto del sitio sigue siendo estático; no se instala un sistema operativo real.
+
+El día 8 conserva el desbloqueo por fecha normal. Dentro del ordenador, Escape vuelve
+primero al escritorio y después al calendario. Las ventanas se adaptan al móvil y los PDF
+se abren aparte. No se utiliza service worker ni se promete funcionamiento sin conexión.
 
 ## Modo creador
 
