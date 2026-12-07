@@ -167,7 +167,7 @@ Ojalá pudiera terminar de escribir esto, levantar la cabeza y verte a mi lado, 
   {
     icon: "moon-star",
     title: "Un ratito para nosotros",
-    body: `Hoy he estado con mis primos y al final no he podido pasar tiempo contigo, mi amor.
+    body: `Hoy has estado con tus primos y primas y al final no hemos podido pasar tiempo juntos, mi amor.
 
 Me he quedado con ganas de ti. Así q te he dejado tres sobres con algo q quería decirte, mi preciosaa.`,
     notes: {
@@ -196,11 +196,11 @@ Echo de menos contarte cualquier tontería, escucharte y notar q tenemos un rato
         },
         {
           title: "Cómo estamos ahora",
-          body: `Hoy he estado con mis primos y no he podido pasar tiempo contigo. Y me he quedado con ganas de hablarte más, de escucharte y de estar un ratito a tu lado, aunque sea desde aquí.
+          body: `Hoy has estado con tus primos y primas y no hemos podido pasar tiempo juntos. Y yo me he quedado con ganas de hablarte más, de escucharte y de estar un ratito a tu lado, aunque sea desde aquí.
 
 A veces pienso q nuestros yos del diciembre pasado no estarían contentos de vernos así, pasando tan poquito tiempo juntos. A mí me da pena, preciosaa, porque sé lo bonito q era compartir esos ratitos contigo.
 
-No quiero q esto te suene a un reproche. Hoy tampoco he podido estar como me habría gustado. Solo quería decirte q te echo de menos, mi vidaa.`
+No quiero q esto te suene a un reproche. Me alegro de q hayas podido estar con tu familia. Solo quería decirte q te echo de menos, mi vidaa.`
         },
         {
           title: "Lo q me gustaría",

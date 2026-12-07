@@ -7,7 +7,7 @@ en iPhone/Android físico ni con un lector de pantalla real.
 
 - Día 6: «Si estuvieras aquí», carta completa en un sobre de tonos cálidos.
 - Día 7: «Un ratito para nosotros», tres notas sobre aquel diciembre, el presente y el
-  deseo de compartir más tiempo. El narrador dice q ha estado con sus primos; la comparación
+  deseo de compartir más tiempo. Ella ha estado con sus primos y primas; él la echa de menos. La comparación
   con el diciembre pasado expresa lo q echa de menos, sin culpar ni exigir una respuesta.
 - Textos completos, sin campos pendientes, con «q», «preciosaa», «mi vidaa» y «te amooo».
 - Días 1–5 y 8–24 sin cambios de contenido (comparación automatizada contra el commit previo).
