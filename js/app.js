@@ -314,6 +314,11 @@
     els.letterIcon = $("#letterIcon");
     els.letterTitle = $("#letterTitle");
     els.letterBody = $("#letterBody");
+    els.letterNotes = $("#letterNotes");
+    els.letterNotesTitle = $("#letterNotesTitle");
+    els.letterNotesHint = $("#letterNotesHint");
+    els.letterNotesList = $("#letterNotesList");
+    els.letterNotesClosing = $("#letterNotesClosing");
     els.letterPhoto = $("#letterPhoto");
     els.letterImg = $("#letterImg");
     els.letterCaption = $("#letterCaption");
@@ -1872,6 +1877,62 @@
     }
   };
 
+  function fillNotes(notes) {
+    if (!els.letterNotes) return;
+    const items = notes && Array.isArray(notes.items)
+      ? notes.items.filter((item) => item && typeof item.title === "string" && typeof item.body === "string")
+      : [];
+
+    els.letterNotes.hidden = !items.length;
+    els.letterNotesList.replaceChildren();
+    els.letterNotesClosing.textContent = "";
+    els.letterNotesList.hidden = false;
+    if (window.AROHA_NOTES_GIFT) window.AROHA_NOTES_GIFT.configure(notes);
+    if (!items.length) return;
+
+    els.letterNotesTitle.textContent = notes.label || "Notas para ti";
+    els.letterNotesHint.textContent = notes.hint || "Abre la q quieras. Son todas tuyas.";
+    const fragment = document.createDocumentFragment();
+
+    items.forEach((item, index) => {
+      const entry = document.createElement("li");
+      const note = document.createElement("details");
+      note.className = "letter-notes__note";
+      const summary = document.createElement("summary");
+      const number = document.createElement("span");
+      number.className = "letter-notes__number";
+      number.setAttribute("aria-hidden", "true");
+      number.textContent = pad2(index + 1);
+      const title = document.createElement("span");
+      title.className = "letter-notes__title";
+      title.textContent = item.title;
+      const mark = document.createElement("span");
+      mark.className = "letter-notes__mark";
+      mark.setAttribute("aria-hidden", "true");
+      mark.textContent = "+";
+      summary.append(number, title, mark);
+
+      const body = document.createElement("div");
+      body.className = "letter-notes__body";
+      item.body.split(/\n\s*\n/).forEach((text) => {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = text;
+        body.append(paragraph);
+      });
+      note.append(summary, body);
+      entry.append(note);
+      fragment.append(entry);
+    });
+
+    els.letterNotesList.append(fragment);
+    els.letterNotesClosing.textContent = notes.closing || "";
+    els.letterNotesClosing.hidden = !notes.closing;
+    if (window.AROHA_NOTES_GIFT) {
+      els.letterNotesList.hidden = true;
+      els.letterNotesClosing.hidden = true;
+    }
+  }
+
   function fillLetter(day) {
     const letter = LETTERS[day - 1] || {
       icon: "star",
@@ -1892,6 +1953,8 @@
       .join("");
     els.letterBody.innerHTML =
       paragraphs || "<p>Hoy solo quería desearte un día amable.</p>";
+
+    fillNotes(letter.notes);
 
     const opening = els.letterBody.querySelector("p");
     els.letterBody.classList.toggle(
@@ -2322,6 +2385,7 @@
     if (!els.dialog || !els.dialog.open || closingLetter) return;
     closingLetter = true;
     LetterAudio.pause();
+    if (window.AROHA_NOTES_GIFT) window.AROHA_NOTES_GIFT.close(false);
     if (els.pdfDialog && els.pdfDialog.open) {
       els.pdfDialog.close();
     }
@@ -2338,6 +2402,7 @@
 
   function onDialogClosed() {
     LetterAudio.pause();
+    if (window.AROHA_NOTES_GIFT) window.AROHA_NOTES_GIFT.close(false);
     document.body.classList.remove("is-locked-scroll");
     document.body.style.paddingRight = "";
     els.dialog.classList.remove("is-closing");
@@ -2627,6 +2692,7 @@
         event.preventDefault();
         // Si el visor PDF está encima, Escape cierra solo el visor.
         if (els.pdfDialog && els.pdfDialog.open) return;
+        if (window.AROHA_NOTES_GIFT && window.AROHA_NOTES_GIFT.isOpen()) return;
         closeLetter();
       });
       els.dialog.addEventListener("click", (event) => {

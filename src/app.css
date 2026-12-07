@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./notes-gift.css";
 
 /* ============================================================
    AROHA · 24 DÍAS DE LUZ
@@ -1822,6 +1823,94 @@ body.is-locked-scroll {
   font-size: 1.15rem;
   text-align: center;
   color: oklch(0.44 0.05 70);
+}
+
+/* ---------- Pequeñas notas de papel ---------- */
+.letter-notes {
+  margin-top: clamp(1.5rem, 3.4vw, 2.1rem);
+}
+.letter-notes__hint {
+  margin: 0 0 1rem;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: oklch(0.42 0.03 158);
+  text-align: center;
+}
+.letter-notes__list {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.letter-notes__note {
+  border: 1px solid oklch(0.62 0.055 76 / 0.6);
+  border-radius: 2px;
+  background: oklch(0.985 0.012 90 / 0.6);
+  box-shadow: 0 5px 12px -10px oklch(0.35 0.04 70 / 0.4);
+}
+.letter-notes__note summary {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3.5rem;
+  padding: 0.75rem clamp(0.75rem, 2vw, 1rem);
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+.letter-notes__note summary::-webkit-details-marker { display: none; }
+.letter-notes__note summary:hover { background: oklch(0.92 0.025 85 / 0.4); }
+.letter-notes__note summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.letter-notes__number {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: oklch(0.45 0.06 72);
+}
+.letter-notes__title {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 3vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.letter-notes__mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid oklch(0.55 0.05 76 / 0.6);
+  border-radius: 50%;
+  font-size: 1rem;
+  line-height: 1;
+}
+.letter-notes__note[open] .letter-notes__mark { transform: rotate(45deg); }
+.letter-notes__body {
+  margin: 0 clamp(0.75rem, 2vw, 1rem);
+  padding: 0.85rem 0 1rem;
+  border-top: 1px solid oklch(0.62 0.05 76 / 0.3);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.4vw, 1.25rem);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.letter-notes__body p { margin: 0 0 0.8rem; }
+.letter-notes__body p:last-child { margin-bottom: 0; }
+.letter-notes__closing {
+  margin: 1.3rem 0 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.6;
+  text-align: center;
 }
 
 /* ---------- El regalo del día 2 ---------- */

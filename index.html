@@ -24,6 +24,7 @@
   <script src="js/icons.js" defer></script>
   <script src="js/config.js" defer></script>
   <script src="js/content.js" defer></script>
+  <script src="js/notes-gift.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
 <body>
@@ -237,6 +238,18 @@
           </div>
 
           <div class="letter__body" id="letterBody"></div>
+
+          <section class="letter-notes" id="letterNotes" aria-labelledby="letterNotesTitle" hidden>
+            <h3 class="letter__gift-kicker" id="letterNotesTitle">Cinco notas para ti</h3>
+            <p class="letter-notes__hint" id="letterNotesHint">Abre la q quieras. Son todas tuyas.</p>
+            <button class="notes-launch" id="notesOpen" type="button" aria-haspopup="dialog" hidden>
+              <span class="notes-launch__stack" aria-hidden="true"><i></i><i></i><i></i><b>A</b></span>
+              <span class="notes-launch__copy"><span class="notes-launch__eyebrow">Hecho solo para ti</span><span class="notes-launch__title">Abrir mis cinco notas</span><span class="notes-launch__hint">Un sobre. Mucho q decirte.</span></span>
+              <span class="notes-launch__arrow" aria-hidden="true">↗</span>
+            </button>
+            <ol class="letter-notes__list" id="letterNotesList"></ol>
+            <p class="letter-notes__closing" id="letterNotesClosing"></p>
+          </section>
 
           <figure class="letter__photo" id="letterPhoto" hidden>
             <div class="letter__photo-frame">
@@ -453,6 +466,58 @@
           <button class="pdf-done" id="pdfDone" type="button">Cerrar</button>
         </footer>
       </article>
+    </div>
+  </dialog>
+
+  <dialog class="notes-gift" id="notesGiftDialog" aria-labelledby="notesGiftTitle">
+    <div class="notes-gift__scene" id="notesGiftScene">
+      <div class="notes-gift__halo" aria-hidden="true"></div>
+      <canvas class="notes-gift__dust" id="notesGiftDust" aria-hidden="true"></canvas>
+      <header class="notes-gift__top">
+        <div><p class="notes-gift__eyebrow">Ventana 05 · Solo para ti</p><h2 id="notesGiftTitle">Cinco cosas q me encantan de ti</h2></div>
+        <button class="notes-gift__close" id="notesGiftClose" type="button" aria-label="Cerrar mis cinco notas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </header>
+
+      <div class="notes-gift__stage" id="notesGiftStage">
+        <div class="notes-cover" id="notesGiftCover">
+          <p class="notes-cover__intro">Hay cosas q merecen<br><em>su propio sobre.</em></p>
+          <button class="notes-envelope" id="notesGiftUnseal" type="button" aria-label="Abrir el sobre de mis cinco notas">
+            <span class="notes-envelope__shadow" aria-hidden="true"></span>
+            <span class="notes-envelope__back" aria-hidden="true"></span>
+            <span class="notes-envelope__paper" aria-hidden="true"><span>Hay mucho de ti</span><em>q me encanta.</em><i>01 — 05</i></span>
+            <span class="notes-envelope__pocket" aria-hidden="true"></span>
+            <span class="notes-envelope__address" aria-hidden="true"><small>Para</small><span>Mi princesa</span><i>Cinco notas. Todo mi cariño.</i></span>
+            <span class="notes-envelope__flap" aria-hidden="true"></span>
+            <span class="notes-envelope__seal" aria-hidden="true"><span>A</span><i>✦</i></span>
+          </button>
+          <p class="notes-cover__hint">Toca el lacre para abrirlo</p>
+          <button class="notes-cover__skip" id="notesGiftSkip" type="button">Leer sin animación</button>
+        </div>
+
+        <div class="notes-reader" id="notesGiftReader" hidden inert>
+          <div class="notes-tabs" id="notesGiftTabs" role="tablist" aria-label="Elige una de tus cinco notas"></div>
+          <article class="notes-paper" id="notesGiftPanel" role="tabpanel" tabindex="0">
+            <div class="notes-paper__scroll" id="notesGiftScroll">
+              <p class="notes-paper__eyebrow" id="notesGiftNumber">Nota 01 de 05</p>
+              <h3 class="notes-paper__title" id="notesGiftNoteTitle"></h3>
+              <div class="notes-paper__rule" aria-hidden="true"><span></span>♡<span></span></div>
+              <div class="notes-paper__body" id="notesGiftBody"></div>
+              <p class="notes-paper__ending" id="notesGiftEnding" hidden></p>
+              <p class="notes-paper__signature">Con todo mi amor</p>
+            </div>
+            <footer class="notes-paper__foot"><span>Para mi princesa</span><span class="notes-paper__seal" aria-hidden="true">A</span><span id="notesGiftPosition">01 / 05</span></footer>
+          </article>
+          <nav class="notes-reader__nav" aria-label="Pasar entre tus notas">
+            <button class="notes-reader__nav-button" id="notesGiftPrev" type="button">← Anterior</button>
+            <span class="notes-reader__keepsake">Para leer y volver a leer</span>
+            <button class="notes-reader__nav-button" id="notesGiftNext" type="button">Siguiente →</button>
+          </nav>
+          <button class="notes-reader__done" id="notesGiftDone" type="button">Guardar mis notas y volver</button>
+        </div>
+      </div>
+      <p class="sr-only" id="notesGiftStatus" role="status" aria-live="polite" aria-atomic="true"></p>
     </div>
   </dialog>
 

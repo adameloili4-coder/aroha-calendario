@@ -9,6 +9,7 @@
    - Para adjuntar una carta en PDF, añade el campo "pdf" con
      file: "cartas/03.pdf" (ver el día 3).
    - Para añadir tu voz, usa el campo "audio" (ver el día 4).
+   - Para añadir notas desplegables, usa "notes" (ver el día 5).
    ============================================================ */
 
 window.AROHA_LETTERS = [
@@ -76,11 +77,48 @@ Te amooo, mi vidaa.`,
     }
   },
   {
-    icon: "home",
-    title: "Un lugar seguro",
-    body: `Si este calendario pudiera regalarte algo, sería un lugar donde no tengas que explicarte. Donde puedas llegar cansada, con el pelo revuelto y el corazón a medio ordenar, y aun así sientas que estás bien.
+    icon: "heart",
+    title: "Cinco cosas q me encantan de ti",
+    body: `Mi amor, no he tenido tiempo de actualizar la página, pero prefiero tarde q nunca.
 
-Ojalá lo encuentres. Y ojalá sepa cuidarte.`
+Aquí van cinco cosas q me encantan de ti, mi preciosaa.`,
+    notes: {
+      label: "Cinco notas para mi princesa",
+      hint: "Abre la q quieras. Son todas tuyas.",
+      items: [
+        {
+          title: "Tu manera de ser",
+          body: `Me encanta cómo eres tú y esa manera tuya de alegrarme cuando no tengo ganas de nada.
+
+Sé q a veces cometes errores, pero eso no te hace mala persona, mi amor. Equivocarse es humano y todos tenemos cosas q aprender. No tienes q ser perfecta para q yo te quiera, preciosaa.`
+        },
+        {
+          title: "Cómo me miras",
+          body: `Amo la manera en la q me miras y cómo me haces feliz. Me alegra poder confiar en ti y estar a gusto contigo.
+
+Y si alguna vez me entra una duda, aprecio mucho q podamos hablarlo y q me la aclares con sinceridad. Esas cosas también las valoro muchísimo, mi amor.`
+        },
+        {
+          title: "Lo preciosaa q eres",
+          body: `También amo tu físico, aunque no sea lo q más amo de ti, btw. Amo tu carita, tu cuerpo… lo adoro todo. Me encanta, me flipa y me vuelve loco.
+
+Ojalá pudiera tenerte cerquita, mi amor. Es de las cosas q más deseo, y tengo muchísimas ganas de q llegue ese momento.`
+        },
+        {
+          title: "Tu forma de amar",
+          body: `También amo tu forma de amar. Es muy bonita y la adoro, mi amor.
+
+Me hace muchísima ilusión sentir ese cariño tuyo y poder seguir compartiéndolo contigo, mi preciosa. Te quiero muchoo.`
+        },
+        {
+          title: "Tu corazón",
+          body: `Y lo q más amo de ti es tu corazón, preciosaa. Me has demostrado q el amor sí es bonito con la persona indicada, y eso lo aprecio muchísimo, guapa.
+
+Tengo muchas ganas de poder estar contigo. De tenerte cerca de verdad, no solo al otro lado de una pantalla. Eso es lo q deseo y lo q más quiero, mi princesa.`
+        }
+      ],
+      closing: "Son cinco cosas, pero me quedan muchísimas por decirte. Te amooo, mi vidaa."
+    }
   },
   {
     icon: "moon-star",
