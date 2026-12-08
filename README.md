@@ -146,6 +146,18 @@ El día 8 conserva el desbloqueo por fecha normal. Dentro del ordenador, Escape 
 primero al escritorio y después al calendario. Las ventanas se adaptan al móvil y los PDF
 se abren aparte. No se utiliza service worker ni se promete funcionamiento sin conexión.
 
+### Día 9 · La frecuencia de Aroha
+
+Cada entrada de `radio.stations` define una frecuencia, un tema y un mensaje.
+Mueve el dial para descubrir las emisoras. `track.file` permite enlazar un
+archivo de audio autorizado de `assets/`, `track.start` fija el inicio en segundos y
+`track.cover` es la portada que aparece al sintonizar. La pantalla de la emisora controla
+la reproducción directamente. El audio se detiene
+al cambiar de emisora o cerrar la radio.
+
+Guarda los tres mensajes en cualquier orden para revelar la foto y la dedicatoria.
+El progreso se guarda localmente en `aroha.radio.v1`.
+
 ## Modo creador
 
 ```

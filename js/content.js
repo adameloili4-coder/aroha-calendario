@@ -238,10 +238,39 @@ No tienes q instalar nada, mi vidaa. Dale al botón. Este rinconcito es tuyo. Te
   },
   {
     icon: "music",
-    title: "Una canción",
-    body: `Hay canciones que no suenan igual después de cierta persona. No diré cuál, porque estoy seguro de que la reconocerías antes de que termine el primer acorde.
+    title: "Si me recibes, preciosaa",
+    body: `Mi vidaa, a veces estás al otro lado de una pantalla y aun así consigues q sienta q estás aquí conmigo.
 
-Hoy ponla si te apetece. Y si te sonríes, ya habrá valido la pena este día.`
+Hoy te he programado una radio. Mueve el dial y vas a oír algunas de esas canciones q me llevan a ti en cuanto empiezan. En cada emisora te dejé también un mensaje.
+
+Ponte cómoda, mi princesa. A ver si me encuentras. Te amooo.`,
+    radio: {
+      photo: "fotos/01.jpg",
+      stations: [
+        {
+          frequency: 917,
+          track: { title: "Freestyle", artist: "Beny Jr", file: "assets/regalos/09/freestyle.mp3", cover: "assets/regalos/09/freestyle.png", start: 0 },
+          tone: 60,
+          title: "El principio",
+          message: "Empecé este calendario contando once meses. Si pudiera guardar algo de ese tiempo en un sonido, guardaría las ganas de hablar contigo un ratito más."
+        },
+        {
+          frequency: 984,
+          track: { title: "Committed", artist: "Rauw Alejandro y Pharrell Williams", file: "assets/regalos/09/committed.mp3", cover: "assets/regalos/09/committed.png", start: 38.2 },
+          tone: 64,
+          title: "Al otro lado",
+          message: "Echo de menos hacernos compañía en diciembre. Me gusta acordarme de lo fácil q es quedarme contigo, incluso cuando lo único q podemos compartir es una pantalla."
+        },
+        {
+          frequency: 1046,
+          track: { title: "neo roneo", artist: "rusowsky y LATIN MAFIA", file: "assets/regalos/09/neo-roneo.mp3", cover: "assets/regalos/09/neo-roneo.png", start: 110.3 },
+          tone: 67,
+          title: "Si estuvieras aquí",
+          message: "Lo primero q haría sería dejar el móvil. Después te abrazaría un rato largo, de esos en los q ya no hace falta buscar nada q decir."
+        }
+      ],
+      finale: "Qué bien se está contigo."
+    }
   },
   {
     icon: "heart",

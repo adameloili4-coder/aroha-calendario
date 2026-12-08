@@ -1956,6 +1956,7 @@
 
     fillNotes(day, letter.notes, letter.title);
     if (window.AROHA_POCKET_OS) window.AROHA_POCKET_OS.configure(day, letter.computer);
+    if (window.AROHA_RADIO_GIFT) window.AROHA_RADIO_GIFT.configure(letter.radio, state.preview);
 
     const opening = els.letterBody.querySelector("p");
     els.letterBody.classList.toggle(
@@ -2388,6 +2389,7 @@
     LetterAudio.pause();
     if (window.AROHA_NOTES_GIFT) window.AROHA_NOTES_GIFT.close(false);
     if (window.AROHA_POCKET_OS) window.AROHA_POCKET_OS.close(false);
+    if (window.AROHA_RADIO_GIFT) window.AROHA_RADIO_GIFT.close(false);
     if (els.pdfDialog && els.pdfDialog.open) {
       els.pdfDialog.close();
     }
@@ -2406,6 +2408,7 @@
     LetterAudio.pause();
     if (window.AROHA_NOTES_GIFT) window.AROHA_NOTES_GIFT.close(false);
     if (window.AROHA_POCKET_OS) window.AROHA_POCKET_OS.close(false);
+    if (window.AROHA_RADIO_GIFT) window.AROHA_RADIO_GIFT.close(false);
     document.body.classList.remove("is-locked-scroll");
     document.body.style.paddingRight = "";
     els.dialog.classList.remove("is-closing");
@@ -2697,6 +2700,7 @@
         if (els.pdfDialog && els.pdfDialog.open) return;
         if (window.AROHA_NOTES_GIFT && window.AROHA_NOTES_GIFT.isOpen()) return;
         if (window.AROHA_POCKET_OS && window.AROHA_POCKET_OS.isOpen()) return;
+        if (window.AROHA_RADIO_GIFT && window.AROHA_RADIO_GIFT.isOpen()) return;
         closeLetter();
       });
       els.dialog.addEventListener("click", (event) => {

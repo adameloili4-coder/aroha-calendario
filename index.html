@@ -20,12 +20,14 @@
   <link rel="preload" href="assets/fonts/cormorant-garamond-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/radio-gift.css">
 
   <script src="js/icons.js" defer></script>
   <script src="js/config.js" defer></script>
   <script src="js/content.js" defer></script>
   <script src="js/notes-gift.js" defer></script>
   <script src="js/pocket-os.js" defer></script>
+  <script src="js/radio-gift.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
 <body>
@@ -322,6 +324,14 @@
             <p class="letter__gift-note">Sin instalar nada. Para volver siempre q quieras.</p>
           </section>
 
+          <section class="letter-radio" id="letterRadio" aria-label="La frecuencia de Aroha" hidden>
+            <button type="button" class="radio-launch" id="radioLaunch" aria-haspopup="dialog">
+              <span class="radio-launch__light" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <span><strong>Encender la radio</strong><small>La frecuencia de Aroha</small></span>
+              <span class="radio-launch__arrow" aria-hidden="true">↗</span>
+            </button>
+          </section>
+
           <footer class="letter__footer">
             <div class="letter__signature">
               <p class="letter__sign-script" id="letterSignature">Con cariño</p>
@@ -553,6 +563,72 @@
       </section>
       <footer class="pos-taskbar" id="osTaskbar" hidden inert><button class="pos-start" id="osStart" type="button">⌂ Inicio</button><span>Solo para Aroha <span aria-hidden="true">♡</span></span><time id="osClock"></time></footer>
       <p class="pos-announcement sr-only" id="osAnnouncement" role="status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </dialog>
+
+  <dialog class="radio-gift" id="radioGift" aria-labelledby="radioTitle">
+    <div class="radio-shell">
+      <header class="radio-header">
+        <div>
+          <p class="radio-kicker">Ventana 09 · 9 de diciembre</p>
+          <h2 id="radioTitle" tabindex="-1">La frecuencia <em>de Aroha</em></h2>
+        </div>
+        <button type="button" class="radio-close" id="radioClose" aria-label="Cerrar la radio">×</button>
+      </header>
+
+      <div class="radio-layout">
+        <section class="radio-machine" aria-label="Receptor de radio">
+          <div class="radio-panel-label">
+            <span>Receptor FM <span class="radio-badge" aria-hidden="true">A + A <i>♥</i></span></span>
+            <span class="radio-power">Encendido</span>
+          </div>
+          <div class="radio-screen" id="radioScreen">
+            <div class="radio-readout">
+              <div><output id="radioFrequency" for="radioDial">88.0</output><span> MHz</span></div>
+              <div class="radio-readout__signal">
+                <span id="radioSignal">Buscando señal</span>
+                <span class="radio-meter" id="radioMeter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              </div>
+            </div>
+            <canvas class="radio-wave" id="radioWave" width="640" height="135" aria-hidden="true"></canvas>
+            <div class="radio-on-air" id="radioOnAir" hidden>
+              <img class="radio-on-air__cover" id="radioSongCover" alt="" width="56" height="56" hidden>
+              <p><strong id="radioSongTitle"></strong><span id="radioSongArtist"></span></p>
+              <button type="button" class="radio-on-air__toggle" id="radioTrackToggle" hidden>Reproducir</button>
+            </div>
+          </div>
+
+          <div class="radio-controls">
+            <label for="radioDial">Dial de sintonía</label>
+            <div class="radio-dial-row">
+              <button type="button" id="radioDown" aria-label="Bajar 0,1 megahercios">−</button>
+              <input id="radioDial" type="range" min="880" max="1080" step="1" value="880" aria-describedby="radioHint">
+              <button type="button" id="radioUp" aria-label="Subir 0,1 megahercios">+</button>
+            </div>
+            <div class="radio-dial-scale" aria-hidden="true"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div>
+            <p class="radio-hint" id="radioHint"></p>
+            <div class="radio-actions">
+              <button type="button" class="radio-button radio-button--primary" id="radioDecode" disabled>Guardar señal</button>
+              <button type="button" class="radio-button radio-button--quiet" id="radioMonitor" aria-pressed="false">Oír la estática</button>
+            </div>
+            <p class="radio-hint" id="radioMonitorError" role="status" hidden></p>
+          </div>
+
+          <audio id="radioStationAudio" preload="none" hidden></audio>
+        </section>
+
+        <section class="radio-log" aria-labelledby="radioLogTitle">
+          <p class="radio-log__hand" aria-hidden="true">para mi princesa ♡</p>
+          <h3 id="radioLogTitle">Señales recibidas</h3>
+          <p class="radio-log__intro" id="radioIntro">Cada emisora trae una canción y un mensaje. Guarda los tres para descubrir lo que hay al final.</p>
+          <ol class="radio-stations" id="radioStations"></ol>
+          <figure class="radio-keepsake" id="radioFinale" tabindex="-1" hidden>
+            <img id="radioFinaleImage" alt="Aroha y yo" decoding="async">
+            <figcaption id="radioFinaleMessage"></figcaption>
+          </figure>
+          <p class="sr-only" id="radioStatus" role="status" aria-atomic="true"></p>
+        </section>
+      </div>
     </div>
   </dialog>
 
