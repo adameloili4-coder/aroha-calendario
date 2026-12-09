@@ -662,14 +662,76 @@
 }
 
 @media (max-width: 680px) {
-  .radio-gift { width: calc(100% - 18px); }
-  .radio-layout { grid-template-columns: minmax(0, 1fr); }
-  .radio-log { margin-bottom: .2rem; }
-}
+  .radio-gift {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    scroll-padding-top: calc(5.5rem + env(safe-area-inset-top));
+  }
 
-@media (max-width: 360px) {
-  .radio-gift { width: calc(100% - 10px); }
-  .radio-shell { padding-inline: .7rem; }
+  .radio-shell {
+    --radio-side: clamp(.72rem, 3.4vw, 1.25rem);
+    --radio-left: max(var(--radio-side), env(safe-area-inset-left));
+    --radio-right: max(var(--radio-side), env(safe-area-inset-right));
+    min-height: 100%;
+    padding: 0 var(--radio-right) max(1.1rem, env(safe-area-inset-bottom)) var(--radio-left);
+  }
+
+  .radio-header {
+    position: sticky;
+    z-index: 3;
+    top: 0;
+    align-items: center;
+    margin: 0 calc(-1 * var(--radio-right)) .72rem calc(-1 * var(--radio-left));
+    padding: calc(.68rem + env(safe-area-inset-top)) var(--radio-right) .62rem var(--radio-left);
+    border-bottom: 1px solid #bb9c6a;
+    background: linear-gradient(115deg, #fff1d2, #ead7ad);
+    box-shadow: 0 .22rem .7rem #58452a21;
+  }
+
+  .radio-header h2 { font-size: clamp(1.95rem, 7.2vw, 3rem); }
+
+  .radio-layout { grid-template-columns: minmax(0, 1fr); }
+
+  .radio-close {
+    flex-basis: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .radio-screen { padding-inline: .55rem; }
+
+  .radio-on-air {
+    gap: .45rem;
+    padding: .48rem .08rem .14rem;
+  }
+
+  .radio-on-air__toggle {
+    flex-shrink: 0;
+    min-height: 2.75rem;
+  }
+
+  .radio-dial-row {
+    grid-template-columns: 2.9rem minmax(0, 1fr) 2.9rem;
+    gap: .48rem;
+  }
+
+  .radio-dial-row :is(button, input) { height: 2.9rem; }
+  .radio-dial-row input { touch-action: pan-y; }
+  .radio-dial-row input:focus-visible { outline-offset: -2px; border-radius: .28rem; }
+  .radio-dial-scale { margin-inline: 3.38rem; }
+
+  .radio-machine .radio-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .radio-machine .radio-button { min-height: 2.75rem; }
+  .radio-log { margin: .15rem 0 .2rem; }
+  .radio-keepsake { width: min(94%, 16rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {

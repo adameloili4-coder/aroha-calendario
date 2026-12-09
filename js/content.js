@@ -239,11 +239,11 @@ No tienes q instalar nada, mi vidaa. Dale al botón. Este rinconcito es tuyo. Te
   {
     icon: "music",
     title: "Si me recibes, preciosaa",
-    body: `Mi vidaa, a veces estás al otro lado de una pantalla y aun así consigues q sienta q estás aquí conmigo.
+    body: `Preciosaa, te hice una radio con tres canciones que me recuerdan a ti.
 
-Hoy te he programado una radio. Mueve el dial y vas a oír algunas de esas canciones q me llevan a ti en cuanto empiezan. En cada emisora te dejé también un mensaje.
+Mueve el dial para encontrarlas. Cada emisora tiene un mensaje. Guarda los tres para ver la sorpresa.
 
-Ponte cómoda, mi princesa. A ver si me encuentras. Te amooo.`,
+Te quiero muchoo.`,
     radio: {
       photo: "fotos/01.jpg",
       stations: [
