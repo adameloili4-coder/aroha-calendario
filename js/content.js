@@ -282,16 +282,16 @@ Dales la vuelta. Al final hay algo que quería decirte.`,
       photo: "fotos/01.jpg",
       plans: [
         {
-          title: "Un café y ponernos al día",
-          message: "Me gustaría sentarme contigo, dejar los móviles en la mesa y que me contaras cómo te va. Echo de menos hablar de todo un poco contigo y que se nos haga tarde."
+          title: "Ir a comer algo juntos",
+          message: "Me encantaría que pudiéramos ir a comer algo juntos. Esta vez sí, que en mayo no pudimos ir ni al McDonald’s AJAJAJAJA."
         },
         {
-          title: "Un paseo con nuestra lista",
-          message: "Salimos a andar y ponemos la lista de los dos. Si suena Freestyle, te cuento por qué fue la primera canción que puse en tu radio."
+          title: "Música y un TikTok",
+          message: "También me encantaría escuchar música contigo y grabar algún TikTok que te guste. Por cierto, la foto que ves aquí es mi favorita de las nuestras."
         },
         {
-          title: "Otra foto de los dos",
-          message: "Nos hacemos un par de fotos con las dos uves, como en esta. Seguro que luego acabamos guardando las dos."
+          title: "Más fotos juntitos",
+          message: "Ojalá podamos hacernos muchas más fotos juntitos, porque te amo."
         }
       ],
       message: "Ojalá algún día volvamos, Aroha. Si a los dos nos apetece, me gustaría que lo intentáramos con calma y que hiciéramos alguno de estos planes. Te quiero muchoo."
