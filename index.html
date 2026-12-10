@@ -21,6 +21,7 @@
   <link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/radio-gift.css">
+  <link rel="stylesheet" href="css/postcards-gift.css">
 
   <script src="js/icons.js" defer></script>
   <script src="js/config.js" defer></script>
@@ -28,6 +29,7 @@
   <script src="js/notes-gift.js" defer></script>
   <script src="js/pocket-os.js" defer></script>
   <script src="js/radio-gift.js" defer></script>
+  <script src="js/postcards-gift.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
 <body>
@@ -332,6 +334,14 @@
             </button>
           </section>
 
+          <div class="letter-postcards" id="letterPostcards" hidden>
+            <button type="button" class="postcards-launch" id="postcardsLaunch" aria-haspopup="dialog">
+              <span class="postcards-launch__stamp" aria-hidden="true">♥</span>
+              <span>Abrir las postales</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+
           <footer class="letter__footer">
             <div class="letter__signature">
               <p class="letter__sign-script" id="letterSignature">Con cariño</p>
@@ -628,6 +638,33 @@
           </figure>
           <p class="sr-only" id="radioStatus" role="status" aria-atomic="true"></p>
         </section>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="postcards-gift" id="postcardsGift" aria-labelledby="postcardsTitle">
+    <div class="postcards-desk">
+      <header class="postcards-header">
+        <div>
+          <p>10 de diciembre</p>
+          <h2 id="postcardsTitle" tabindex="-1">Si algún día <em>volvemos</em></h2>
+        </div>
+        <button type="button" class="postcards-close" id="postcardsClose" aria-label="Cerrar las postales">×</button>
+      </header>
+      <div class="postcards-layout">
+        <figure class="postcards-photo" id="postcardsPhoto">
+          <img id="postcardsImage" alt="Aroha y yo haciendo uves con las manos" width="1600" height="1200" decoding="async">
+          <figcaption>A + A <span aria-hidden="true">♥</span></figcaption>
+        </figure>
+        <div class="postcards-plans">
+          <p class="postcards-hint" id="postcardsHint">Dale la vuelta a las tres postales.</p>
+          <div class="postcards-list" id="postcardsList"></div>
+          <div class="postcards-last" id="postcardsLast" hidden>
+            <button type="button" class="postcards-last__button" id="postcardsReadLast">Leer lo que quería decirte</button>
+            <p class="postcards-note" id="postcardsNote" tabindex="-1" hidden></p>
+          </div>
+          <p class="sr-only" id="postcardsStatus" role="status"></p>
+        </div>
       </div>
     </div>
   </dialog>

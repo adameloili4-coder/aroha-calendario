@@ -274,10 +274,28 @@ Te quiero muchoo.`,
   },
   {
     icon: "heart",
-    title: "La forma de la memoria",
-    body: `La nostalgia no siempre es tristeza. A veces es la forma que tiene la memoria de decir «esto importó».
+    title: "Si algún día volvemos",
+    body: `Preciosaa, me gustaría volver a hacer planes contigo. Te dejé tres postales con cosas que me haría ilusión hacer juntos.
 
-Hoy quiero quedarme con esa parte: con lo que fuimos sin reprocharnos nada, con lo que aprendimos, con lo que aún me hace sonreír cuando lo recuerdo.`
+Dales la vuelta. Al final hay algo que quería decirte.`,
+    postcards: {
+      photo: "fotos/01.jpg",
+      plans: [
+        {
+          title: "Un café y ponernos al día",
+          message: "Me gustaría sentarme contigo, dejar los móviles en la mesa y que me contaras cómo te va. Echo de menos hablar de todo un poco contigo y que se nos haga tarde."
+        },
+        {
+          title: "Un paseo con nuestra lista",
+          message: "Salimos a andar y ponemos la lista de los dos. Si suena Freestyle, te cuento por qué fue la primera canción que puse en tu radio."
+        },
+        {
+          title: "Otra foto de los dos",
+          message: "Nos hacemos un par de fotos con las dos uves, como en esta. Seguro que luego acabamos guardando las dos."
+        }
+      ],
+      message: "Ojalá algún día volvamos, Aroha. Si a los dos nos apetece, me gustaría que lo intentáramos con calma y que hiciéramos alguno de estos planes. Te quiero muchoo."
+    }
   },
   {
     icon: "heart-handshake",
