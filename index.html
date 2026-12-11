@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/radio-gift.css">
   <link rel="stylesheet" href="css/postcards-gift.css">
+  <link rel="stylesheet" href="css/hug-gift.css">
 
   <script src="js/icons.js" defer></script>
   <script src="js/config.js" defer></script>
@@ -30,9 +31,17 @@
   <script src="js/pocket-os.js" defer></script>
   <script src="js/radio-gift.js" defer></script>
   <script src="js/postcards-gift.js" defer></script>
+  <script src="js/hug-gift.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
 <body>
+  <dialog class="calendar-update" id="calendarUpdate" aria-labelledby="calendarUpdateTitle" open>
+    <form class="calendar-update__panel" method="dialog">
+      <h2 id="calendarUpdateTitle">Día 11 <em>actualizado</em></h2>
+      <button type="submit" class="calendar-update__enter" id="calendarEnter" autofocus>Entrar al calendario <span aria-hidden="true">→</span></button>
+    </form>
+  </dialog>
+
   <a class="skip-link" href="#doors">Saltar al calendario</a>
 
   <div class="scene" aria-hidden="true">
@@ -338,6 +347,14 @@
             <button type="button" class="postcards-launch" id="postcardsLaunch" aria-haspopup="dialog">
               <span class="postcards-launch__stamp" aria-hidden="true">♥</span>
               <span>Abrir las postales</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+
+          <div class="letter-hug" id="letterHug" hidden>
+            <button type="button" class="hug-launch" id="hugLaunch" aria-haspopup="dialog">
+              <span class="hug-launch__mark" aria-hidden="true">♥</span>
+              <span>Abrir tu abrazo</span>
               <span aria-hidden="true">↗</span>
             </button>
           </div>
@@ -664,6 +681,28 @@
             <p class="postcards-note" id="postcardsNote" tabindex="-1" hidden></p>
           </div>
           <p class="sr-only" id="postcardsStatus" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="hug-gift" id="hugGift" aria-labelledby="hugTitle">
+    <div class="hug-scene">
+      <header class="hug-header">
+        <h2 id="hugTitle" tabindex="-1">Un abrazo <em>a distancia</em></h2>
+        <button type="button" class="hug-close" id="hugClose" aria-label="Cerrar el abrazo">×</button>
+      </header>
+      <div class="hug-stage">
+        <div class="hug-stage__halo" aria-hidden="true"></div>
+        <button type="button" class="hug-heart" id="hugHeart" aria-label="Tocar el corazón" aria-describedby="hugHint">
+          <span class="hug-heart__shape" aria-hidden="true"></span>
+        </button>
+        <p id="hugHint" class="hug-hint">Toca el corazón tres veces.</p>
+        <div class="hug-progress" id="hugProgress" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="sr-only" id="hugStatus" role="status"></p>
+        <div class="hug-reveal" id="hugReveal" hidden>
+          <p id="hugMessage" tabindex="-1"></p>
+          <button type="button" class="hug-replay" id="hugReplay">Volver a abrir el abrazo</button>
         </div>
       </div>
     </div>

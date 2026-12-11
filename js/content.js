@@ -299,10 +299,13 @@ Dales la vuelta. Al final hay algo que quería decirte.`,
   },
   {
     icon: "heart-handshake",
-    title: "Abrazos a tiempo",
-    body: `Un abrazo a tiempo puede arreglar más que mil explicaciones. Si hoy alguien te abraza, déjate abrazar de verdad.
+    title: "Un abrazo a distancia",
+    body: `Preciosaa, hoy me dieron ganas de abrazarte. Te dejé un abrazo aquí para cuando te haga falta.
 
-Y si no, guarda este mensaje como un abrazo de esos que llegan por correo y se abren despacio.`
+Abre el regalo y toca el corazón.`,
+    hug: {
+      message: "Si estuvieras aquí, te abrazaría un buen rato y te preguntaría cómo estás. Te echo de menos, preciosaa. Ojalá algún día te pueda dar este abrazo en persona."
+    }
   },
   {
     icon: "mail",

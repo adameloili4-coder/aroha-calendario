@@ -1958,6 +1958,7 @@
     if (window.AROHA_POCKET_OS) window.AROHA_POCKET_OS.configure(day, letter.computer);
     if (window.AROHA_RADIO_GIFT) window.AROHA_RADIO_GIFT.configure(letter.radio, state.preview);
     if (window.AROHA_POSTCARDS_GIFT) window.AROHA_POSTCARDS_GIFT.configure(letter.postcards, state.preview);
+    if (window.AROHA_HUG_GIFT) window.AROHA_HUG_GIFT.configure(letter.hug);
 
     const opening = els.letterBody.querySelector("p");
     els.letterBody.classList.toggle(
@@ -2392,6 +2393,7 @@
     if (window.AROHA_POCKET_OS) window.AROHA_POCKET_OS.close(false);
     if (window.AROHA_RADIO_GIFT) window.AROHA_RADIO_GIFT.close(false);
     if (window.AROHA_POSTCARDS_GIFT) window.AROHA_POSTCARDS_GIFT.close(false);
+    if (window.AROHA_HUG_GIFT) window.AROHA_HUG_GIFT.close(false);
     if (els.pdfDialog && els.pdfDialog.open) {
       els.pdfDialog.close();
     }
@@ -2412,6 +2414,7 @@
     if (window.AROHA_POCKET_OS) window.AROHA_POCKET_OS.close(false);
     if (window.AROHA_RADIO_GIFT) window.AROHA_RADIO_GIFT.close(false);
     if (window.AROHA_POSTCARDS_GIFT) window.AROHA_POSTCARDS_GIFT.close(false);
+    if (window.AROHA_HUG_GIFT) window.AROHA_HUG_GIFT.close(false);
     document.body.classList.remove("is-locked-scroll");
     document.body.style.paddingRight = "";
     els.dialog.classList.remove("is-closing");
@@ -2705,6 +2708,7 @@
         if (window.AROHA_POCKET_OS && window.AROHA_POCKET_OS.isOpen()) return;
         if (window.AROHA_RADIO_GIFT && window.AROHA_RADIO_GIFT.isOpen()) return;
         if (window.AROHA_POSTCARDS_GIFT && window.AROHA_POSTCARDS_GIFT.isOpen()) return;
+        if (window.AROHA_HUG_GIFT && window.AROHA_HUG_GIFT.isOpen()) return;
         closeLetter();
       });
       els.dialog.addEventListener("click", (event) => {
@@ -2951,13 +2955,26 @@
      Arranque
      ---------------------------------------------------------- */
   async function init() {
-    cacheElements();
-    applyConfig();
-
     const params = new URLSearchParams(window.location.search);
     const previewKey = params.get("preview");
     state.preview = Boolean(previewKey && String(CONFIG.previewKey || "") === previewKey);
 
+    const update = $("#calendarUpdate");
+    if (update?.open) update.close();
+    if (update && !state.preview) {
+      update.showModal();
+      update.addEventListener("cancel", (event) => event.preventDefault());
+      await new Promise((resolve) => {
+        update.addEventListener("submit", (event) => {
+          event.preventDefault();
+          update.close();
+          resolve();
+        }, { once: true });
+      });
+    }
+
+    cacheElements();
+    applyConfig();
     loadState();
     buildSky();
     buildDoors();
@@ -2972,6 +2989,12 @@
 
     setupEvents();
     setupCreatorBar();
+
+    if (update && !state.preview) {
+      const title = $("#pageTitle");
+      title?.setAttribute("tabindex", "-1");
+      title?.focus({ preventScroll: true });
+    }
 
     state.lastDateKey = dateKeyOf(zonedParts(now()));
 
