@@ -2960,18 +2960,21 @@
     state.preview = Boolean(previewKey && String(CONFIG.previewKey || "") === previewKey);
 
     const update = $("#calendarUpdate");
-    if (update?.open) update.close();
-    if (update && !state.preview) {
+    const updateKey = update ? `aroha.update.${update.dataset.day}` : "";
+    const showUpdate = update && !state.preview && !store.get(updateKey, false);
+    if (showUpdate) {
       update.showModal();
       update.addEventListener("cancel", (event) => event.preventDefault());
       await new Promise((resolve) => {
         update.addEventListener("submit", (event) => {
           event.preventDefault();
+          store.set(updateKey, true);
           update.close();
           resolve();
         }, { once: true });
       });
     }
+    update?.remove();
 
     cacheElements();
     applyConfig();
@@ -2990,7 +2993,7 @@
     setupEvents();
     setupCreatorBar();
 
-    if (update && !state.preview) {
+    if (showUpdate) {
       const title = $("#pageTitle");
       title?.setAttribute("tabindex", "-1");
       title?.focus({ preventScroll: true });

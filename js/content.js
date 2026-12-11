@@ -300,9 +300,7 @@ Dales la vuelta. Al final hay algo que quería decirte.`,
   {
     icon: "heart-handshake",
     title: "Un abrazo a distancia",
-    body: `Preciosaa, hoy me dieron ganas de abrazarte. Te dejé un abrazo aquí para cuando te haga falta.
-
-Abre el regalo y toca el corazón.`,
+    body: "Preciosaa, hoy me dieron ganas de abrazarte. Te dejé un abrazo aquí para cuando te haga falta.",
     hug: {
       message: "Si estuvieras aquí, te abrazaría un buen rato y te preguntaría cómo estás. Te echo de menos, preciosaa. Ojalá algún día te pueda dar este abrazo en persona."
     }
