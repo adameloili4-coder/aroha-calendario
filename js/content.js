@@ -306,18 +306,28 @@ Dales la vuelta. Al final hay algo que quería decirte.`,
     }
   },
   {
-    icon: "mail",
-    title: "Lo que se dice bajito",
-    body: `Hay cosas que se dicen mejor en voz baja, o en una carta, o a través de una ventana de adviento.
-
-Esta es mi manera de decirte que te pienso más de lo que a veces sé expresar. No espero respuesta; solo quería que lo supieras.`
+    icon: "heart",
+    title: "Mira esta foto, preciosaa",
+    body: "Hoy volví a ver esta foto y me salió una sonrisa. Te escribí algo detrás.",
+    photo: false,
+    photoNote: {
+      file: "fotos/01.jpg",
+      alt: "Los dos sonriendo y haciendo uves con las manos",
+      caption: "Tú y yo",
+      message: "Míranos haciendo el tonto AJAJAJAJA. Me lo pasé tan bien contigo ese día. Ojalá pueda volver a verte y hacerme otra foto así contigo. Te quiero muchoo, preciosaa."
+    }
   },
   {
-    icon: "sunrise",
-    title: "Café y amanecer",
-    body: `Ojalá tengas un amanecer lento esta semana: café caliente, luz entrando por la ventana y ningún sitio al que correr.
-
-El mundo puede esperar cinco minutos más. Y tú también puedes esperarte.`
+    icon: "star",
+    title: "Una peli juntitos",
+    body: "Preciosaa, si algún día nos vemos, me encantaría ver una peli juntitos. Tú eliges y yo pongo las palomitas.",
+    movieNight: {
+      choices: [
+        { label: "De risa", reply: "Me gusta. Echo de menos reírme contigo por cualquier tontería." },
+        { label: "De miedo", reply: "Si me asusto, me voy a pegar a ti AJAJAJAJA." },
+        { label: "Elige tú", reply: "Va, elijo yo. Si es malísima, cambiamos. Yo lo q quiero es verla contigo." }
+      ]
+    }
   },
   {
     icon: "laugh",

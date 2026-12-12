@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="css/radio-gift.css">
   <link rel="stylesheet" href="css/postcards-gift.css">
   <link rel="stylesheet" href="css/hug-gift.css">
+  <link rel="stylesheet" href="css/keepsakes.css">
 
   <script src="js/icons.js" defer></script>
   <script src="js/config.js" defer></script>
@@ -32,6 +33,7 @@
   <script src="js/radio-gift.js" defer></script>
   <script src="js/postcards-gift.js" defer></script>
   <script src="js/hug-gift.js" defer></script>
+  <script src="js/keepsakes.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
 <body>
@@ -357,6 +359,31 @@
               <span>Ver tu regalo</span>
               <span aria-hidden="true">↗</span>
             </button>
+          </div>
+
+          <div class="photo-note" id="photoNote" hidden>
+            <figure class="photo-note__face photo-note__front" id="photoNoteFront">
+              <img id="photoNoteImage" alt="" width="1600" height="1200" decoding="async">
+              <figcaption id="photoNoteCaption"></figcaption>
+            </figure>
+            <div class="photo-note__face photo-note__back" id="photoNoteBack" hidden>
+              <p id="photoNoteMessage" tabindex="0"></p>
+            </div>
+            <button type="button" class="keepsake-button photo-note__flip" id="photoNoteFlip" aria-controls="photoNoteBack" aria-expanded="false">Dale la vuelta</button>
+          </div>
+
+          <div class="movie-night" id="movieNight" hidden>
+            <div class="movie-night__stub">
+              <span>Entrada para dos</span>
+              <span aria-hidden="true">A + A</span>
+            </div>
+            <div class="movie-night__main">
+              <fieldset class="movie-night__choices">
+                <legend>¿Qué peli ponemos?</legend>
+                <div class="movie-night__options" id="movieNightOptions"></div>
+              </fieldset>
+              <p class="movie-night__reply" id="movieNightReply" role="status"></p>
+            </div>
           </div>
 
           <footer class="letter__footer">
