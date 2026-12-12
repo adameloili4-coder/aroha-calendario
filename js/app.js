@@ -1959,7 +1959,7 @@
     if (window.AROHA_RADIO_GIFT) window.AROHA_RADIO_GIFT.configure(letter.radio, state.preview);
     if (window.AROHA_POSTCARDS_GIFT) window.AROHA_POSTCARDS_GIFT.configure(letter.postcards, state.preview);
     if (window.AROHA_HUG_GIFT) window.AROHA_HUG_GIFT.configure(letter.hug);
-    if (window.AROHA_KEEPSAKES) window.AROHA_KEEPSAKES.configure(letter.photoNote, letter.movieNight);
+    if (window.AROHA_KEEPSAKES) window.AROHA_KEEPSAKES.configure(letter.messagePuzzle, letter.movieNight);
 
     const opening = els.letterBody.querySelector("p");
     els.letterBody.classList.toggle(

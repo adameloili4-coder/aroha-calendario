@@ -1,38 +1,61 @@
 (() => {
-  const photo = document.getElementById("photoNote");
-  const flip = document.getElementById("photoNoteFlip");
-  const front = document.getElementById("photoNoteFront");
-  const back = document.getElementById("photoNoteBack");
-  const image = document.getElementById("photoNoteImage");
-  const caption = document.getElementById("photoNoteCaption");
-  const message = document.getElementById("photoNoteMessage");
+  const puzzle = document.getElementById("messagePuzzle");
+  const hint = document.getElementById("messagePuzzleHint");
+  const line = document.getElementById("messagePuzzleLine");
+  const pieces = document.getElementById("messagePuzzlePieces");
+  const status = document.getElementById("messagePuzzleStatus");
+  const note = document.getElementById("messagePuzzleNote");
   const movie = document.getElementById("movieNight");
   const options = document.getElementById("movieNightOptions");
   const reply = document.getElementById("movieNightReply");
 
-  function showBack(open) {
-    front.hidden = open;
-    back.hidden = !open;
-    flip.textContent = open ? "Volver a la foto" : "Dale la vuelta";
-    flip.setAttribute("aria-expanded", String(open));
+  function preparePuzzle(gift) {
+    puzzle.hidden = !gift;
+    pieces.replaceChildren();
+    if (!gift) return;
+
+    hint.textContent = "Toca los trozos en orden.";
+    line.textContent = "";
+    status.textContent = "";
+    note.textContent = gift.note;
+    note.hidden = true;
+    pieces.hidden = false;
+    let next = 0;
+
+    gift.order.forEach((index) => {
+      const piece = document.createElement("button");
+      piece.type = "button";
+      piece.className = "message-puzzle__piece";
+      piece.textContent = gift.pieces[index];
+      piece.addEventListener("click", () => {
+        if (index !== next) {
+          status.textContent = "Ese trozo va más adelante.";
+          return;
+        }
+
+        next += 1;
+        status.textContent = "";
+        line.textContent = gift.pieces.slice(0, next).join(" ");
+        const hadFocus = document.activeElement === piece;
+        piece.disabled = true;
+        const remaining = pieces.querySelector("button:not(:disabled)");
+        if (remaining) {
+          if (hadFocus) remaining.focus({ preventScroll: true });
+          return;
+        }
+
+        hint.textContent = "Para ti, preciosaa.";
+        pieces.hidden = true;
+        note.hidden = false;
+        note.focus();
+      });
+      pieces.append(piece);
+    });
   }
 
-  flip.addEventListener("click", () => {
-    const open = back.hidden;
-    showBack(open);
-    if (open) message.focus();
-  });
-
   window.AROHA_KEEPSAKES = {
-    configure(photoNote, movieNight) {
-      photo.hidden = !photoNote;
-      if (photoNote) {
-        image.src = photoNote.file;
-        image.alt = photoNote.alt;
-        caption.textContent = photoNote.caption;
-        message.textContent = photoNote.message;
-        showBack(false);
-      }
+    configure(messagePuzzle, movieNight) {
+      preparePuzzle(messagePuzzle);
 
       movie.hidden = !movieNight;
       options.replaceChildren();

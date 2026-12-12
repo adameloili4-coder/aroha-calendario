@@ -306,15 +306,14 @@ Dales la vuelta. Al final hay algo que quería decirte.`,
     }
   },
   {
-    icon: "heart",
-    title: "Mira esta foto, preciosaa",
-    body: "Hoy volví a ver esta foto y me salió una sonrisa. Te escribí algo detrás.",
+    icon: "mail",
+    title: "Un mensaje a trocitos",
+    body: "Preciosaa, te dejé un mensaje. Lo corté en cuatro para q lo montes tú.",
     photo: false,
-    photoNote: {
-      file: "fotos/01.jpg",
-      alt: "Los dos sonriendo y haciendo uves con las manos",
-      caption: "Tú y yo",
-      message: "Míranos haciendo el tonto AJAJAJAJA. Me lo pasé tan bien contigo ese día. Ojalá pueda volver a verte y hacerme otra foto así contigo. Te quiero muchoo, preciosaa."
+    messagePuzzle: {
+      pieces: ["Ojalá pudiera", "volver a quedarme", "hablando contigo", "hasta las tantas."],
+      order: [2, 0, 3, 1],
+      note: "Echo de menos esos ratitos de diciembre contigo. Siempre me quedaba con ganas de hablar un poquito más. Te quiero muchoo, preciosaa."
     }
   },
   {

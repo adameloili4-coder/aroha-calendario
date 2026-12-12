@@ -1,60 +1,77 @@
-.photo-note {
-  width: min(100%, 22rem);
-  margin: 1.7rem auto 0;
-  text-align: center;
-}
-
-.photo-note__face {
+.message-puzzle {
   position: relative;
-  margin: 0 .25rem;
-  border: 1px solid #bba78d;
-  background: #fffaf0;
-  box-shadow: .2rem .35rem .85rem #55391c29;
+  width: min(100%, 29rem);
+  margin: 1.7rem auto 0;
+  padding: clamp(.85rem, 4vw, 1.4rem);
+  border: 1px solid #b4aa91;
+  background:
+    repeating-linear-gradient(0deg, #66746f22 0 1px, transparent 1px 1.6rem),
+    #fffaf0;
+  color: #284847;
+  box-shadow: .18rem .29rem .7rem #55391c23;
 }
 
-.photo-note__face::before {
+.message-puzzle::before {
   content: "";
   position: absolute;
-  z-index: 1;
   top: -.55rem;
   left: 50%;
   width: 5.5rem;
   height: 1.32rem;
   transform: translateX(-50%) rotate(-5deg);
-  background: repeating-linear-gradient(5deg, #ab725915 0 1px, transparent 1px 5px), #e5bcb0d6;
+  background: repeating-linear-gradient(5deg, #6e897215 0 1px, transparent 1px 5px), #c5d3b6;
   clip-path: polygon(3% 0, 100% 2%, 97% 29%, 100% 61%, 97% 100%, 0 98%, 2% 72%, 0 38%);
   pointer-events: none;
 }
 
-.photo-note__front {
-  padding: .65rem .65rem .2rem;
-  rotate: -1deg;
+.message-puzzle__hint {
+  margin: .2rem 0 .45rem;
+  font: 700 clamp(1.35rem, 4.7vw, 1.8rem)/1.05 var(--font-display, Georgia);
 }
 
-.photo-note__front img { width: 100%; height: auto; }
-
-.photo-note__front figcaption {
-  padding: .14rem 0;
-  color: #633d38;
-  font: 400 1.8rem/1.1 var(--font-script, cursive);
+.message-puzzle__line {
+  min-height: 2rem;
+  margin: 0 0 .9rem;
+  border-bottom: 1px dashed #92a19b;
+  font: 650 clamp(1.4rem, 4.7vw, 1.9rem)/1.15 var(--font-display, Georgia);
 }
 
-.photo-note__back:not([hidden]) {
-  display: grid;
-  min-height: 14rem;
-  aspect-ratio: 1.18;
-  align-items: center;
-  padding: clamp(1rem, 5vw, 2rem);
-  background:
-    repeating-linear-gradient(0deg, #9e766c29 0 1px, transparent 1px 1.65rem),
-    #fffaf0;
-  color: #57302f;
-  rotate: 1deg;
+.message-puzzle__pieces:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
 }
 
-.photo-note__back p {
-  margin: 0;
-  font: 650 clamp(1.34rem, 4vw, 1.65rem)/1.28 var(--font-display, Georgia);
+.message-puzzle__piece {
+  min-height: 2.75rem;
+  padding: .4rem .7rem;
+  border: 1px solid #879e90;
+  border-radius: .2rem;
+  background: #eef0dd;
+  box-shadow: .12rem .16rem #8d8a713c;
+  color: inherit;
+  font: 600 .91rem/1.15 var(--font-sans, system-ui);
+  cursor: pointer;
+}
+
+.message-puzzle__piece:nth-child(even) { rotate: -1deg; }
+.message-puzzle__piece:hover:not(:disabled) { background: #dce5d2; }
+.message-puzzle__piece:disabled { visibility: hidden; }
+
+.message-puzzle__piece:focus-visible,
+.message-puzzle__note:focus-visible {
+  outline: 2px solid #41645b;
+  outline-offset: 3px;
+}
+
+.message-puzzle__status:not(:empty) {
+  margin: .7rem 0 0;
+  font: 500 .9rem/1.2 var(--font-sans, system-ui);
+}
+
+.message-puzzle__note {
+  margin: .6rem 0 0;
+  font: 600 1.25rem/1.2 var(--font-display, Georgia);
 }
 
 .keepsake-button {
@@ -74,13 +91,10 @@
 .keepsake-button:hover { background: #f3ddd1; }
 
 .keepsake-button:focus-visible,
-.keepsake-button:has(input:focus-visible),
-.photo-note__back p:focus-visible {
+.keepsake-button:has(input:focus-visible) {
   outline: 2px solid #723d43;
   outline-offset: 3px;
 }
-
-.photo-note__flip { margin-top: 1.05rem; }
 
 .movie-night {
   --ticket-edge: #a87f6d;
@@ -122,12 +136,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .photo-note__back:not([hidden]) {
-    animation: photo-note-turn .32s ease-out both;
+  .message-puzzle__note:not([hidden]) {
+    animation: message-puzzle-reveal .3s ease-out both;
   }
 }
 
-@keyframes photo-note-turn {
-  from { opacity: .35; transform: perspective(35rem) rotateY(-27deg); }
+@keyframes message-puzzle-reveal {
+  from { opacity: 0; transform: translateY(.25rem); }
   to { opacity: 1; transform: none; }
 }

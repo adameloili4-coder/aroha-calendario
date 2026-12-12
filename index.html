@@ -361,16 +361,13 @@
             </button>
           </div>
 
-          <div class="photo-note" id="photoNote" hidden>
-            <figure class="photo-note__face photo-note__front" id="photoNoteFront">
-              <img id="photoNoteImage" alt="" width="1600" height="1200" decoding="async">
-              <figcaption id="photoNoteCaption"></figcaption>
-            </figure>
-            <div class="photo-note__face photo-note__back" id="photoNoteBack" hidden>
-              <p id="photoNoteMessage" tabindex="0"></p>
-            </div>
-            <button type="button" class="keepsake-button photo-note__flip" id="photoNoteFlip" aria-controls="photoNoteBack" aria-expanded="false">Dale la vuelta</button>
-          </div>
+          <section class="message-puzzle" id="messagePuzzle" aria-labelledby="messagePuzzleHint" hidden>
+            <h3 class="message-puzzle__hint" id="messagePuzzleHint">Toca los trozos en orden.</h3>
+            <p class="message-puzzle__line" id="messagePuzzleLine" aria-live="polite"></p>
+            <div class="message-puzzle__pieces" id="messagePuzzlePieces"></div>
+            <p class="message-puzzle__status" id="messagePuzzleStatus" role="status"></p>
+            <p class="message-puzzle__note" id="messagePuzzleNote" tabindex="0" hidden></p>
+          </section>
 
           <div class="movie-night" id="movieNight" hidden>
             <div class="movie-night__stub">
