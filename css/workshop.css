@@ -1,0 +1,136 @@
+.workshop {
+  width: min(100%, 28rem);
+  margin: 1.35rem auto 0;
+  --accent: #763846;
+}
+
+.workshop__art {
+  position: relative;
+  isolation: isolate;
+  border-radius: .45rem;
+  box-shadow: 0 0 0 1px #76532975, 0 6px 14px #5a412621;
+}
+
+.workshop__art canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+.workshop__art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #fce6be66;
+  border-radius: inherit;
+  background: var(--paper-grain);
+  opacity: .14;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.workshop__message:not(:empty) {
+  margin: 1rem auto 0;
+  font: 600 clamp(1.16rem, 4vw, 1.36rem)/1.26 var(--font-display);
+  text-align: center;
+  text-wrap: pretty;
+  color: var(--ink);
+}
+
+.workshop__buttons {
+  display: flex;
+  justify-content: center;
+  gap: .6rem;
+  margin: .9rem auto 0;
+}
+
+.workshop__buttons button {
+  min-height: 2.85rem;
+  flex: 1;
+  padding: .45rem .3rem;
+  border: 1px solid var(--accent);
+  border-radius: .35rem;
+  box-shadow: 0 2px 0 #42192e33;
+  color: var(--paper);
+  background: var(--accent);
+  font: 550 clamp(.84rem, 3.5vw, .96rem)/1.12 var(--font-sans);
+  cursor: pointer;
+}
+
+.workshop__buttons button:active { transform: translateY(1px); }
+.workshop__buttons button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.workshop__art button {
+  cursor: pointer;
+  background: transparent;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.workshop__art button:focus-visible {
+  outline: 2px solid #fff7d3;
+  box-shadow: 0 0 0 4px #2d3e5a;
+}
+
+#garden .workshop__art { border-radius: 7rem 7rem .48rem .48rem / 4rem 4rem .48rem .48rem; }
+.garden-seeds {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 56%;
+  height: 25%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  touch-action: none;
+  user-select: none;
+}
+.garden-seeds button[aria-pressed="true"] { cursor: default; }
+#bracelet { --accent: #394767; }
+.bracelet-beads button {
+  position: absolute;
+  width: 9.6%;
+  min-width: 24px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  touch-action: manipulation;
+}
+#mixBeads, #clawLeft, #clawRight {
+  color: var(--accent);
+  background: #fffbef;
+}
+#clawLeft, #clawRight {
+  max-width: 4rem;
+  min-width: 2.9rem;
+  font: 600 1.55rem/1 var(--font-sans);
+}
+#clawGrab { flex: 2.8; }
+#arcade .workshop__buttons button:disabled { opacity: .5; cursor: default; }
+#arcade:has(#clawControls:not([hidden])) .workshop__art { cursor: pointer; }
+#catName {
+  display: block;
+  width: min(100%, 16rem);
+  min-height: 2.8rem;
+  margin: .9rem auto 0;
+  border: 1px solid #966554;
+  border-radius: .35rem;
+  background: #fff9ef;
+  color: var(--ink);
+  font: 1rem var(--font-sans);
+  text-align: center;
+}
+#catName:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .workshop__message:not(:empty) { animation: workshop-show .45s ease-out both; }
+  .workshop__buttons button { transition: transform .15s ease, box-shadow .2s ease; }
+  .workshop__buttons button:enabled:hover { box-shadow: 0 3px 8px #4d212e38; }
+}
+@keyframes workshop-show {
+  from { opacity: 0; transform: translateY(.4rem); }
+  to { opacity: 1; transform: none; }
+}

@@ -329,25 +329,40 @@ Dales la vuelta. Al final hay algo que quería decirte.`,
     }
   },
   {
-    icon: "laugh",
-    title: "Tu risa",
-    body: `Si pudiera guardar un sonido en este calendario, creo que elegiría tu risa. Es de esas que no piden permiso y se meten en la habitación sin llamar.
-
-Espero que este diciembre te la devuelva muchas veces, incluso cuando no haya nadie mirando.`
-  },
-  {
-    icon: "compass",
-    title: "Caminos que se cruzan",
-    body: `Los caminos se tuercen, vuelven a empezar y a veces se cruzan otra vez. No sé qué forma tendrá el nuestro, pero me gusta saber que existes y que el mundo tiene un lugar donde estás tú.
-
-Eso, para mí, ya lo cambia todo.`
-  },
-  {
     icon: "flower-2",
-    title: "Días amables",
-    body: `No te quiero valiente, perfecta ni con todo resuelto. Te quiero bien: descansada, ilusionada, con ganas de cosas pequeñas.
-
-Si hoy no es uno de esos días, que mañana sea un poco más amable contigo.`
+    title: "A ver qué sale",
+    body: "Hoy me ha dado por hacer de jardinero AJAJAJAJA. Pasa el dedo por las cinco semillas o tócalas una a una.",
+    photo: false,
+    workshop: {
+      kind: "garden",
+      message: "Son para ti, guapaa. Las próximas me gustaría dártelas en persona y ver la cara q pones."
+    }
+  },
+  {
+    icon: "sparkles",
+    title: "Una pulsera a tu gusto",
+    body: "Le he puesto tu nombre y el corazón azul de nuestra playlist. Toca cada bolita para cambiarle el color.",
+    photo: false,
+    workshop: {
+      kind: "bracelet",
+      name: "AROHA",
+      initials: "A + A"
+    }
+  },
+  {
+    icon: "award",
+    title: "Te llevo a la feria",
+    body: "Ya he puesto yo las monedas. Usa las flechas para mover la pinza y prueba suerte.",
+    photo: false,
+    workshop: {
+      kind: "arcade",
+      prizes: [
+        { name: "Conejito", message: "Fíjate en la orejita. Le he bordado tu inicial." },
+        { name: "Osito", message: "¿Has visto al oso con mis gafas? Soy yo en chiquitito." },
+        { name: "Gatito", message: "Este me lo iba a quedar yo… Bueno va, te lo regalo. ¿Cómo le llamamos?" }
+      ],
+      finale: "Iba a ganarte un peluche y al final has vaciado tú la máquina. Te amo, Aroha."
+    }
   },
   {
     icon: "sparkle",

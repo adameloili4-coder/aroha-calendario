@@ -1960,6 +1960,7 @@
     if (window.AROHA_POSTCARDS_GIFT) window.AROHA_POSTCARDS_GIFT.configure(letter.postcards, state.preview);
     if (window.AROHA_HUG_GIFT) window.AROHA_HUG_GIFT.configure(letter.hug);
     if (window.AROHA_KEEPSAKES) window.AROHA_KEEPSAKES.configure(letter.messagePuzzle, letter.movieNight);
+    window.AROHA_WORKSHOP?.configure(letter.workshop, { store, sound: Sound, preview: state.preview });
 
     const opening = els.letterBody.querySelector("p");
     els.letterBody.classList.toggle(
@@ -2410,6 +2411,7 @@
   }
 
   function onDialogClosed() {
+    window.AROHA_WORKSHOP?.close();
     LetterAudio.pause();
     if (window.AROHA_NOTES_GIFT) window.AROHA_NOTES_GIFT.close(false);
     if (window.AROHA_POCKET_OS) window.AROHA_POCKET_OS.close(false);
