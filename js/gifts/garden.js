@@ -1,11 +1,13 @@
 import { ease, glow, layer, oval, reduced, shade, shape, spark, surface } from "./art.js";
 
+const ivory = ["#fffdf9", "#fff4e0", "#fcd88f", "#aebd51"];
+const pink = ["#fff4ec", "#ffb4c3", "#ea527a", "#f7c060"];
 const flowers = [
-  { height: 92, lean: -15, petals: 12, size: 27, colors: ["#fffbeb", "#fbc58b", "#b04c36"] },
-  { height: 149, lean: -18, petals: 6, size: 36, colors: ["#ffb2a0", "#d95560", "#74214a"] },
-  { height: 112, lean: 2, petals: 9, size: 40, colors: ["#fff3cf", "#ffa765", "#b14034"] },
-  { height: 159, lean: 14, petals: 13, size: 29, colors: ["#fffbee", "#ffdcac", "#bc512c"] },
-  { height: 89, lean: 12, petals: 6, size: 34, colors: ["#ffb9b0", "#e36773", "#85274d"] }
+  { height: 96, lean: -18, size: 39, colors: ivory },
+  { height: 150, lean: -17, size: 45, colors: pink },
+  { height: 103, lean: 2, size: 48, colors: ivory },
+  { height: 153, lean: 12, size: 44, colors: ivory },
+  { height: 94, lean: 16, size: 41, colors: pink }
 ];
 
 function sunset() {
@@ -59,8 +61,39 @@ function leaf(ctx, x, y, side, size) {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(side * size, size);
-  shape(ctx, "M0 0 Q4 -34 42 -34 Q37 -3 0 0", shade(ctx, -34, 0, "#abc587", "#47826b", "#235854"));
-  shape(ctx, "M0 0 Q9 -15 33 -28", null, "#d9df9e88", 1.4);
+  shape(ctx, "M0 0 C5 -29 24 -43 42 -47 C24 -33 25 -12 0 0", shade(ctx, -47, 0, "#bfd588", "#468264", "#174d43"));
+  shape(ctx, "M0 0 Q13 -27 35 -42", null, "#e3ed9688", 1.2);
+  ctx.restore();
+}
+
+function lily(ctx, colors, open) {
+  // Los tres pétalos exteriores se despliegan antes que los interiores.
+  for (const inner of [false, true]) {
+    const spread = ease((open - (inner ? .12 : 0)) / .88);
+    for (let i = 0; i < 3; i++) {
+      ctx.save();
+      const angle = (2 * i + (inner ? 1 : 0)) * Math.PI / 3;
+      ctx.rotate(Math.atan2(Math.sin(angle), Math.cos(angle)) * spread);
+      ctx.scale((inner ? 1.15 : .88) * (.42 + .58 * spread), inner ? .93 : 1);
+      shape(ctx, "M0 1 C-6 -7 -17 -21 -7 -32 Q-1 -37 1 -43 Q3 -37 8 -32 C18 -20 6 -7 0 1",
+        shade(ctx, -42, 0, ...colors), "#85455c55", .8);
+      shape(ctx, "M0 0 Q-6 -24 1 -42 Q8 -24 0 0", "#a830501e");
+      shape(ctx, "M0 -3 Q-2 -25 1 -41 M-5 -12 Q-11 -22 -7 -30", null, "#fffef3b5", 1);
+      shape(ctx, "M-8 -31 Q-2 -39 1 -43 Q-1 -34 5 -31 Q-2 -35 -8 -31", "#fffefaaf");
+      for (const [x, y] of [[-4, -17], [3, -12], [5, -21], [-2, -23], [-6, -25], [2, -18]]) {
+        oval(ctx, x, y, .8, 1.2, "#9d254597", x / 12);
+      }
+      ctx.restore();
+    }
+  }
+  ctx.save();
+  ctx.scale(open, open);
+  for (const [x, y] of [[-16, -6], [-12, -15], [-5, -19], [6, -17], [14, -10], [12, -1]]) {
+    shape(ctx, `M0 3 Q${x / 3} ${y - 1} ${x} ${y}`, null, "#fff4a3", 1.6);
+    oval(ctx, x, y, 3.4, 1.65, "#9d4021", x / 20);
+  }
+  shape(ctx, "M0 2 Q-3 -2 0 -12", null, "#afaf43", 2);
+  oval(ctx, 0, -12, 2.4, 2, "#e8c446");
   ctx.restore();
 }
 
@@ -78,26 +111,10 @@ function bloom(ctx, flower, amount) {
   if (!open) return;
   ctx.save();
   ctx.translate(x, -height);
-  ctx.rotate(tilt + x / 80);
-  const scale = flower.size / 32 * (open + .09 * Math.sin(open * Math.PI));
+  ctx.rotate(tilt + x / 53);
+  const scale = flower.size / 43 * Math.sqrt(open);
   ctx.scale(scale, scale);
-  for (let i = 0; i < flower.petals; i++) {
-    ctx.rotate(Math.PI * 2 / flower.petals);
-    const width = 57 / flower.petals;
-    ctx.save();
-    ctx.scale(width / 6.4, 1 + .055 * Math.sin(i * 8));
-    shape(ctx, "M0 2 C-6 -3 -12 -35 -3 -32 Q0 -34 4 -32 C13 -33 5 -3 0 2",
-      shade(ctx, -33, 0, ...flower.colors), "#71223938", .6);
-    shape(ctx, "M0 -7 Q-2 -11 0 -26 M2 -9 L4 -19", null, "#fff0cb6b", .8);
-    ctx.restore();
-  }
-  oval(ctx, 0, 0, 10, 10, "#6a372f");
-  oval(ctx, 0, 0, 7, 7, "#f6af3d");
-  for (let i = 0; i < 12; i++) {
-    ctx.rotate(Math.PI / 6);
-    oval(ctx, 0, -9, 1.5, 1.6, "#ffdf84");
-    oval(ctx, 1, -4, 1, 1, "#bd4d25");
-  }
+  lily(ctx, flower.colors, open);
   ctx.restore();
 }
 
@@ -110,6 +127,7 @@ export function plantGarden(section, gift, { signal, sound }) {
   let frame = 0;
   let lastSeed = null;
   row.replaceChildren();
+  ctx.canvas.setAttribute("aria-label", "Una jardinera al atardecer");
   message.textContent = "";
 
   function paint(now) {
@@ -135,6 +153,7 @@ export function plantGarden(section, gift, { signal, sound }) {
     });
     if (growing) frame = requestAnimationFrame(paint);
     else if (complete) {
+      ctx.canvas.setAttribute("aria-label", "Cinco lirios blancos y rosas en la jardinera de Aroha");
       for (const [x, y] of [[30, 90], [80, 68], [193, 49], [354, 94], [420, 107]]) spark(ctx, x, y, 8, "#fff5b6");
       message.textContent = gift.message;
       section.scrollIntoView({ block: "nearest" });

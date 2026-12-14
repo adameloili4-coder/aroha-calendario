@@ -335,7 +335,7 @@ Dales la vuelta. Al final hay algo que quería decirte.`,
     photo: false,
     workshop: {
       kind: "garden",
-      message: "Son para ti, guapaa. Las próximas me gustaría dártelas en persona y ver la cara q pones."
+      message: "Son para ti, guapaa. Me encantaría darte un ramo de lirios en persona y ver la cara q pones."
     }
   },
   {
