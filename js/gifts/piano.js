@@ -1,88 +1,105 @@
-// Freestyle · Beny Jr. Cada tecla abre el siguiente compás del mismo MP3.
-// La primera incluye la entrada de la melodía, antes de que entre el bajo.
-const phrases = [
-  { at: 6.92, key: "Mi bemol" },
-  { at: 9.89, key: "Si bemol" },
-  { at: 11.84, key: "Re" },
-  { at: 13.79, key: "Si bemol" },
-  { at: 15.74, key: "Fa" },
-  { at: 17.69, key: "Sol" },
-  { at: 19.64, key: "Do" },
-  { at: 21.59, key: "Mi bemol" },
-  { at: 23.54, key: "Fa" },
-  { at: 25.49, key: "Sol" },
-  { at: 27.44, key: "Do" },
-  { at: 29.39, key: "Mi bemol" }
+// Entradas de la melodía en el recorte del MP3 original de Freestyle.
+// Los tiempos son relativos al recorte, no a la canción de la radio.
+const notes = [
+  { at: .62, key: "Mi bemol" },
+  { at: 1.20, key: "Do" },
+  { at: 1.43, key: "Mi bemol" },
+  { at: 1.72, key: "Re" },
+  { at: 2.05, key: "Fa" },
+  { at: 2.41, key: "Mi bemol" },
+  { at: 2.89, key: "Si bemol" },
+  { at: 3.37, key: "Do" },
+  { at: 3.76, key: "Si bemol" },
+  { at: 4.11, key: "Do" },
+  { at: 4.30, key: "Re" },
+  { at: 4.82, key: "Mi bemol" },
+  { at: 5.32, key: "Do" },
+  { at: 5.67, key: "Re" },
+  { at: 6.04, key: "Do" },
+  { at: 6.28, key: "Re" },
+  { at: 6.80, key: "Sol agudo" },
+  { at: 7.27, key: "Si bemol" },
+  { at: 7.96, key: "Mi bemol" },
+  { at: 8.19, key: "Sol agudo" }
 ];
+const introEnd = 8.63;
 const naturals = ["Sol", "La", "Si", "Do", "Re", "Mi", "Fa", "Sol agudo"];
 
-export function playPiano(section, { track }, { signal }) {
+export function playPiano(section, { intro, title }, { signal }) {
   const keyboard = section.querySelector(".duet__keys");
   const lamps = section.querySelector(".duet__lights");
   const cue = section.querySelector("#pianoCue");
   const message = section.querySelector(".workshop__message");
-  const toggle = section.querySelector("#pianoSong");
-  const fromStart = section.querySelector("#pianoPlay");
+  const replay = section.querySelector("#pianoPlay");
   const reset = section.querySelector("#pianoReset");
-  const song = new Audio();
   const keys = new Map();
-  let url;
+  let context;
+  let buffer;
+  let active;
+  let frame;
   let position = 0;
-  let timer;
-  let waiting = false;
 
-  function guide() {
-    const next = phrases[position]?.key;
+  function guide(index) {
+    const next = notes[index]?.key;
     for (const [name, key] of keys) {
       key.classList.toggle("is-lit", name === next);
-      key.setAttribute("aria-label", name + (name === next ? ", toca aquí" : ""));
+      key.setAttribute("aria-label", name + (name === next && position < notes.length ? ", toca aquí" : ""));
     }
-    Array.from(lamps.children).forEach((lamp, i) => lamp.classList.toggle("is-on", i < position));
-    cue.textContent = next || "";
-    fromStart.hidden = Boolean(next);
-    message.textContent = next ? "" : track.title + " · " + track.artist;
+    Array.from(lamps.children).forEach((lamp, i) => lamp.classList.toggle("is-on", i < index));
+    cue.textContent = position < notes.length ? next : "";
   }
 
-  function controls() {
-    toggle.hidden = !position || waiting;
-    toggle.textContent = song.ended ? "Reproducir" : song.paused ? "Seguir" : "Pausar";
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = null;
+    if (active) {
+      active.onended = null;
+      active.stop();
+      active.disconnect();
+      active = null;
+    }
+    replay.textContent = "Escuchar la intro";
   }
 
-  // Al acertar a tiempo solo cambia el límite. No reiniciamos el audio,
-  // no saltamos a otra posición y no mezclamos notas sobre la grabación.
-  function checkLimit() {
-    clearTimeout(timer);
-    if (song.paused || !phrases[position]) return;
-    const left = phrases[position].at - song.currentTime;
-    if (left > .01) {
-      timer = setTimeout(checkLimit, left * 1000);
-    } else {
-      waiting = true;
-      song.pause();
-    }
-  }
-
-  function resume() {
-    waiting = false;
-    if (song.paused) {
-      song.play().catch(error => {
-        if (signal.aborted || error.name === "AbortError" || song.error) return;
-        controls();
-        message.textContent = "Pulsa Seguir para activar el sonido.";
-      });
-    }
-    controls();
-    checkLimit();
+  // Un solo sonido a la vez. El propio reloj de audio fija el final de cada
+  // toque, incluso si el navegador retrasa los temporizadores de la página.
+  function sound(start, length) {
+    stop();
+    if (context.state !== "running") context.resume().catch(() => {
+      if (!signal.aborted) message.textContent = "Activa el sonido para escuchar el piano.";
+    });
+    const now = context.currentTime;
+    const source = context.createBufferSource();
+    const volume = context.createGain();
+    source.buffer = buffer;
+    volume.gain.setValueAtTime(0, now);
+    volume.gain.linearRampToValueAtTime(1, now + .008);
+    volume.gain.setValueAtTime(1, now + length - Math.min(.13, length * .35));
+    volume.gain.linearRampToValueAtTime(0, now + length);
+    source.connect(volume).connect(context.destination);
+    source.onended = () => {
+      if (active !== source) return;
+      stop();
+      guide(position);
+    };
+    active = source;
+    source.start(now, start, length);
+    return now;
   }
 
   function press(name, key) {
     key.getAnimations().forEach(animation => animation.cancel());
     key.animate([{ filter: "brightness(.72)" }, { filter: "brightness(1)" }], 190);
-    if (phrases[position]?.key !== name) return;
-    position++;
-    guide();
-    resume();
-    if (position === phrases.length) section.scrollIntoView({ block: "nearest" });
+    const note = notes[position];
+    if (note?.key !== name) return;
+    const end = notes[position + 1]?.at ?? introEnd;
+    sound(note.at, Math.min(.4, end - note.at));
+    guide(++position);
+    if (position === notes.length) {
+      message.textContent = title;
+      replay.hidden = false;
+      section.scrollIntoView({ block: "nearest" });
+    }
   }
 
   function addKey(name) {
@@ -97,7 +114,7 @@ export function playPiano(section, { track }, { signal }) {
 
   keyboard.replaceChildren();
   lamps.replaceChildren();
-  phrases.forEach(() => lamps.append(document.createElement("i")));
+  notes.forEach(() => lamps.append(document.createElement("i")));
   naturals.forEach((name, i) => {
     addKey(name).textContent = name.split(" ")[0];
     if (i + 1 < naturals.length && name !== "Si" && name !== "Mi") {
@@ -108,80 +125,67 @@ export function playPiano(section, { track }, { signal }) {
   });
 
   function restart() {
-    clearTimeout(timer);
-    song.pause();
-    song.currentTime = phrases[0].at;
+    stop();
     position = 0;
-    waiting = false;
-    guide();
-    controls();
+    replay.hidden = true;
+    message.textContent = "";
+    guide(position);
   }
 
-  function failed() {
-    clearTimeout(timer);
+  async function loadIntro() {
     keyboard.inert = true;
-    toggle.hidden = fromStart.hidden = true;
-    reset.disabled = false;
-    reset.textContent = "Reintentar";
-    message.textContent = "No se ha podido cargar la canción.";
-  }
-
-  async function loadSong() {
-    keyboard.inert = true;
-    toggle.hidden = fromStart.hidden = true;
+    replay.hidden = true;
     reset.disabled = true;
     reset.textContent = "Cargando…";
     cue.textContent = message.textContent = "";
     try {
-      // Algunos servidores no permiten buscar por segundos. Usar el archivo
-      // local completo también permite pausar y seguir sin pedirlo otra vez.
-      const response = await fetch(track.file, { signal });
+      context ??= new (window.AudioContext || window.webkitAudioContext)();
+      const response = await fetch(intro, { signal });
       if (!response.ok) throw new Error("Audio " + response.status);
-      const data = await response.blob();
+      buffer = await context.decodeAudioData(await response.arrayBuffer());
       if (signal.aborted) return;
-      if (url) URL.revokeObjectURL(url);
-      url = URL.createObjectURL(data.slice(0, data.size, "audio/mpeg"));
-      song.src = url;
       restart();
       keyboard.inert = false;
       reset.textContent = "Reiniciar";
-      reset.disabled = false;
     } catch {
-      if (!signal.aborted) failed();
+      if (signal.aborted) return;
+      reset.textContent = "Reintentar";
+      message.textContent = "No se ha podido cargar el piano.";
     }
+    reset.disabled = false;
   }
 
-  toggle.addEventListener("click", () => {
-    if (song.paused) resume();
-    else song.pause();
+  replay.addEventListener("click", () => {
+    if (frame != null) {
+      stop();
+      guide(position);
+      return;
+    }
+    const start = notes[0].at;
+    const now = sound(start, introEnd - start);
+    replay.textContent = "Parar";
+    let index = -1;
+    function follow() {
+      const time = start + context.currentTime - now;
+      while (notes[index + 1]?.at <= time) guide(++index);
+      frame = requestAnimationFrame(follow);
+    }
+    follow();
   }, { signal });
-  fromStart.addEventListener("click", () => {
-    song.currentTime = 0;
-    resume();
-  }, { signal });
+
   reset.addEventListener("click", () => {
-    if (keyboard.inert) loadSong();
+    if (keyboard.inert) loadIntro();
     else restart();
   }, { signal });
-  song.addEventListener("playing", () => {
-    controls();
-    checkLimit();
-  }, { signal });
-  song.addEventListener("pause", () => {
-    clearTimeout(timer);
-    controls();
-  }, { signal });
-  song.addEventListener("ended", controls, { signal });
-  song.addEventListener("error", failed, { signal });
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) song.pause();
+    if (document.hidden) {
+      stop();
+      guide(position);
+    }
   }, { signal });
   signal.addEventListener("abort", () => {
-    clearTimeout(timer);
-    song.pause();
-    song.removeAttribute("src");
-    song.load();
-    if (url) URL.revokeObjectURL(url);
+    stop();
+    context?.close().catch(() => {});
   });
-  loadSong();
+  loadIntro();
 }

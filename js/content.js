@@ -396,7 +396,8 @@ Dales la vuelta. Al final hay algo que quería decirte.`,
     photo: false,
     workshop: {
       kind: "piano",
-      track: freestyleTrack
+      intro: "assets/regalos/19/freestyle-intro.mp3",
+      title: freestyleTrack.title + " · " + freestyleTrack.artist
     }
   },
   {
