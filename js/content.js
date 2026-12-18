@@ -12,6 +12,11 @@
    - Para añadir notas desplegables, usa "notes" (ver el día 5).
    ============================================================ */
 
+const freestyleTrack = {
+  title: "Freestyle", artist: "Beny Jr", file: "assets/regalos/09/freestyle.mp3",
+  cover: "assets/regalos/09/freestyle.png", start: 0
+};
+
 window.AROHA_LETTERS = [
   {
     icon: "star",
@@ -249,7 +254,7 @@ Te quiero muchoo.`,
       stations: [
         {
           frequency: 917,
-          track: { title: "Freestyle", artist: "Beny Jr", file: "assets/regalos/09/freestyle.mp3", cover: "assets/regalos/09/freestyle.png", start: 0 },
+          track: freestyleTrack,
           tone: 60,
           title: "El principio",
           message: "Empecé este calendario contando once meses. Si pudiera guardar algo de ese tiempo en un sonido, guardaría las ganas de hablar contigo un ratito más."
@@ -387,11 +392,11 @@ Dales la vuelta. Al final hay algo que quería decirte.`,
   {
     icon: "music",
     title: "Al piano",
-    body: "Yo pongo los acordes. Tú sigue las teclas que se encienden.",
+    body: "Sigue las teclas que se iluminan. A ver si reconoces la canción.",
     photo: false,
     workshop: {
       kind: "piano",
-      message: "Me gusta cómo sonamos juntos."
+      track: freestyleTrack
     }
   },
   {

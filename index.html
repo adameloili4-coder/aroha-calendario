@@ -453,18 +453,19 @@
             <p class="workshop__message" role="status"></p>
           </section>
 
-          <section class="workshop" id="piano" aria-label="Piano para dos" hidden>
+          <section class="workshop" id="piano" aria-label="Piano de Aroha" hidden>
             <div class="duet">
               <div class="duet__name">Aroha</div>
               <div class="duet__lights" aria-hidden="true"></div>
               <div class="duet__keys" role="group" aria-label="Teclas del piano"></div>
               <span class="sr-only" id="pianoCue" role="status"></span>
             </div>
-            <div class="workshop__buttons">
-              <button type="button" id="pianoPlay">Escuchar el dúo</button>
-              <button type="button" id="pianoReset">Empezar de nuevo</button>
-            </div>
             <p class="workshop__message" role="status"></p>
+            <div class="workshop__buttons">
+              <button type="button" id="pianoSong" hidden>Canción</button>
+              <button type="button" id="pianoPlay" hidden>Solo piano</button>
+              <button type="button" id="pianoReset">Reiniciar</button>
+            </div>
           </section>
 
           <section class="workshop" id="train" aria-label="Viaje en tren" hidden>

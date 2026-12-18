@@ -81,11 +81,11 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: clamp(.28rem, 1.35vw, .52rem);
+  gap: min(1.45%, .5rem);
   margin: .25rem 0 .9rem;
 }
 .duet__lights i {
-  width: .46rem;
+  width: min(2.6%, .46rem);
   aspect-ratio: 1;
   border-radius: 50%;
   background: #271211;
@@ -122,7 +122,7 @@
   position: absolute;
   z-index: 1;
   transform: translateX(-50%);
-  width: 7.5%;
+  width: 8.7%;
   height: 58%;
   background: linear-gradient(90deg, #120e10, #403a39 22%, #171315 90%);
   border-color: #100b0d;
