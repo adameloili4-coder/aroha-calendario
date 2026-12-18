@@ -365,39 +365,54 @@ Dales la vuelta. Al final hay algo que quería decirte.`,
     }
   },
   {
-    icon: "sparkle",
-    title: "Luz que no compite",
-    body: `Anoche pensé que las estrellas no compiten por brillar: cada una alumbra lo que puede.
-
-Tú también tienes una luz que no necesita compararse con nada. No la apagues para que otros se sientan cómodos.`
+    icon: "cloud-snow",
+    title: "Mira el cristal",
+    body: "Se ha empañado la ventana y he aprovechado para dejarte algo escrito. Pasa el dedo por el cristal.",
+    photo: false,
+    workshop: {
+      kind: "windowPane",
+      message: "El 1 de enero nos dijimos q nos queríamos. ¿Tú te crees q ya ha pasado casi un año? A mí todavía me sale una sonrisa cuando me acuerdo."
+    }
   },
   {
-    icon: "soup",
-    title: "Tiempo para ti",
-    body: `El invierno no es solo frío: también es hogar, mantas, sopa caliente y tardes sin prisa.
-
-Ojalá esta Navidad te sobre tiempo para lo que de verdad importa. Y ojalá entre esas cosas haya un ratito para ti.`
+    icon: "coffee",
+    title: "Hoy invito yo",
+    body: "En mayo nos quedamos con las ganas de ir a comer algo. Hoy te he pedido chocolate con churros. Ponle lo q quieras y pide la cuenta.",
+    photo: false,
+    workshop: {
+      kind: "chocolate",
+      message: "Y el último churro te lo dejo a ti. Eso sí, voy a hacer como q lo quiero yo para picarte un poco AJAJAJAJA."
+    }
   },
   {
-    icon: "candy-cane",
-    title: "Luces de Navidad",
-    body: `Hay recuerdos que son como luces de Navidad: no hacen ruido, pero iluminan toda la habitación.
-
-Gracias por los que compartimos. Me quedo con ellos, con sus colores, y con la suerte de haberlos vivido a tu lado.`
+    icon: "music",
+    title: "A cuatro manos",
+    body: "Esta vez tú tocas la melodía y yo te acompaño. Sigue las teclas q se iluminan, a tu ritmo.",
+    photo: false,
+    workshop: {
+      kind: "piano",
+      message: "Ya tenemos una canción hecha entre los dos. A ver dónde metemos esta en nuestra playlist, eh."
+    }
   },
   {
-    icon: "infinity",
-    title: "Lo que queda",
-    body: `No me arrepiento de haberte querido. Incluso cuando las cosas se complicaron, hubo algo verdadero que merece respeto.
-
-Hoy no quiero hablar de lo que faltó, sino de lo que sigue estando: el cariño y las ganas de que seas feliz.`
+    icon: "compass",
+    title: "Te guardé la ventanilla",
+    body: "Tengo muchas ganas de hacer un viaje en tren contigo. Te he cogido el sitio de la ventana y yo voy al lado.",
+    photo: false,
+    workshop: {
+      kind: "train",
+      message: "Me imagino a los dos con un auricular cada uno, cantando Committed bajito para q no nos echen del vagón."
+    }
   },
   {
-    icon: "bell",
-    title: "Tres deseos",
-    body: `Pido tres deseos para ti: uno que puedas cumplir tú, otro que te sorprenda y otro que no te atrevas a pedir en voz alta.
-
-Si alguno se cumple esta Navidad, hazme un favor: disfrútalo sin culpa.`
+    icon: "sparkles",
+    title: "En primera fila",
+    body: "Toca el cielo para lanzar tres fuegos artificiales. Cuando salga el tercero, espera un poquito, q ahí viene lo bueno.",
+    photo: false,
+    workshop: {
+      kind: "fireworks",
+      message: "Si estuvieras aquí, te cogería de la mano y te daría un beso justo ahora. Te amooo, preciosaa."
+    }
   },
   {
     icon: "send",

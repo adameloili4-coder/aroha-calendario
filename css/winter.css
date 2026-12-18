@@ -1,0 +1,204 @@
+#windowPane, #fireworks { --accent: #273e59; }
+
+#windowPane .workshop__art,
+#chocolate .workshop__art,
+#fireworks .workshop__art {
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+}
+
+#windowPane .workshop__art {
+  background-color: #283242;
+  background-image: url("../assets/regalos/invierno/street.jpg");
+}
+
+#windowPane canvas {
+  position: relative;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+
+#windowPane canvas:active { cursor: grabbing; }
+#windowPane canvas.is-clear { opacity: 0; pointer-events: none; }
+
+.window-writing {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  background: radial-gradient(ellipse, #201a26ac, #0c193124 74%);
+  color: #fff7da;
+  text-shadow: 0 1px 7px #3e1408, 0 0 14px #ffcd71;
+  font: 400 clamp(3.4rem, 14vw, 5.5rem)/1 var(--font-script);
+}
+
+.window-writing span { transform: rotate(-6deg); }
+
+.window-writing small {
+  margin-top: .55rem;
+  letter-spacing: .14em;
+  font: 600 clamp(.85rem, 3vw, 1.08rem) var(--font-sans);
+}
+
+#chocolate .workshop__art {
+  background-color: #612b19;
+  background-image: url("../assets/regalos/invierno/cocoa.jpg");
+}
+
+.toppings button[aria-pressed="false"], #pianoReset {
+  background: #fffaec;
+  color: var(--accent);
+}
+
+.toppings button[aria-pressed="true"]::before { content: "✓ "; }
+
+.cafe-receipt {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  display: grid;
+  gap: clamp(.28rem, 1.4vw, .65rem);
+  padding: .9em 1em 1.1em;
+  width: min(71%, 16rem);
+  background: linear-gradient(112deg, #eee2cc, #fff9ec 45%, #f6eddd 76%);
+  box-shadow: .15rem .4rem 1.1rem #30140dba;
+  font: 500 clamp(.68rem, 2.55vw, .83rem)/1.28 "Courier New", monospace;
+  text-align: center;
+  color: #4c3226;
+}
+
+.cafe-receipt strong { font: 700 1.46em/1 var(--font-display); }
+.cafe-receipt p {
+  white-space: pre-line;
+  border-block: 1px dashed #86695d;
+  padding-block: .6em;
+  text-align: left;
+}
+.cafe-receipt b { text-transform: uppercase; letter-spacing: .05em; }
+
+#piano { --accent: #4c2e2d; }
+.duet {
+  padding: .8rem .7rem 1rem;
+  border-radius: 1rem 1rem .42rem .42rem;
+  border: 1px solid #321918;
+  background:
+    repeating-linear-gradient(176deg, #26100714 0 1px, transparent 2px 5px),
+    repeating-linear-gradient(3deg, #c9894814 1px, transparent 5px 13px),
+    linear-gradient(90deg, #42221f, #743d2a 23%, #4f2821 64%, #65362a 94%, #3c1917);
+  box-shadow: inset 0 3px 2px #f4c08e70, inset 0 -7px 3px #220f0e80, 0 .4rem .8rem #4c31252e;
+}
+.duet__name {
+  text-align: center;
+  font: 400 2.3rem/1.2 var(--font-script);
+  color: #ffdda0;
+  text-shadow: 0 2px 1px #271419;
+}
+.duet__lights {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(.28rem, 1.35vw, .52rem);
+  margin: .25rem 0 .9rem;
+}
+.duet__lights i {
+  width: .46rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #271211;
+  box-shadow: 0 1px #f7bd735e, inset 0 2px #160a0a;
+}
+.duet__lights i.is-on { background: #ffd491; box-shadow: 0 0 7px #ffc36b; }
+.duet__keys {
+  display: flex;
+  position: relative;
+  height: clamp(8rem, 33vw, 11rem);
+  background: #211516;
+  border-top: 5px solid #8c2632;
+  border-bottom: 3px solid #331518;
+  box-shadow: 0 1px #c99857, 0 -3px 0 #2f1510;
+}
+.duet__keys button {
+  position: relative;
+  width: 12.5%;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(#b9a990, #f8efda 14%, #fffcf1 85%, #eee4d0);
+  color: #634c45;
+  box-shadow: inset 0 -5px 0 #baa68f, inset 0 -7px 2px #e7dfc9;
+  border: 1px solid #4d3830;
+  border-radius: 0 0 .27rem .27rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: .76rem;
+  font: 550 clamp(.73rem, 2.5vw, .87rem) var(--font-sans);
+}
+.duet__keys button.duet__black {
+  position: absolute;
+  z-index: 1;
+  transform: translateX(-50%);
+  width: 7.5%;
+  height: 58%;
+  background: linear-gradient(90deg, #120e10, #403a39 22%, #171315 90%);
+  border-color: #100b0d;
+  box-shadow: inset 0 -7px #080708, inset 0 -9px 2px #726057, 2px 3px 3px #2812096b;
+}
+.duet__keys button.is-lit {
+  background: linear-gradient(#9c5b2c, #ffb948 21%, #ffe18f 66%, #ffc95f);
+  color: #4b2418;
+  box-shadow: 0 0 16px #ffc44590, inset 0 -5px #ad672e;
+}
+.duet__keys button:active { filter: brightness(.8); }
+.duet__keys button:focus-visible { outline: 3px solid #6acaff; outline-offset: -4px; }
+#train { --accent: #21504c; }
+.train-window.workshop__art {
+  border-radius: 2.4rem;
+  overflow: hidden;
+  border: .48rem solid #34343b;
+  box-shadow: 0 0 0 2px #ad8961, 0 0 0 5px #dfd3bc, 0 5px 13px #3014005c;
+}
+.train-window.workshop__art::after {
+  border: 0;
+  background: linear-gradient(117deg, #fffcdd1f 22%, transparent 23% 25%, #ffebcb19 26% 30%, transparent 31%);
+  box-shadow: inset 0 5px 16px #051322ab;
+  opacity: 1;
+  mix-blend-mode: normal;
+}
+.train-seat {
+  display: flex;
+  justify-content: space-between;
+  margin: 1rem 0 0;
+  color: var(--accent);
+  font: 600 1.15rem var(--font-display);
+}
+#trainTrack {
+  display: block;
+  margin: 0;
+  width: 100%;
+  height: 2.3rem;
+  accent-color: var(--accent);
+  cursor: grab;
+}
+#train .workshop__buttons { margin-top: .12rem; }
+
+#fireworks .workshop__art {
+  background-color: #080f27;
+  background-image: url("../assets/regalos/invierno/bay.jpg");
+  cursor: crosshair;
+}
+#fireworks canvas { touch-action: manipulation; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #windowPane canvas.is-clear { transition: opacity .68s; }
+  .window-writing:not([hidden]) { animation: workshop-show .9s ease-out both; }
+  .cafe-receipt:not([hidden]) { animation: serve-bill .5s ease-out both; }
+}
+@keyframes serve-bill {
+  from { transform: translate(-50%, -135%) rotate(6deg); opacity: 0; }
+  to { transform: translate(-50%, -50%) rotate(-3deg); opacity: 1; }
+}

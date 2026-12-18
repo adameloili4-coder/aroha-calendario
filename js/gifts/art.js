@@ -1,4 +1,4 @@
-// Los tres dibujos usan un ancho de 450 unidades, a doble resolución.
+// Los dibujos usan un ancho de 450 unidades, a doble resolución.
 export function surface(canvas) {
   const ctx = canvas.getContext("2d");
   const scale = canvas.width / 450;

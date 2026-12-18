@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="css/hug-gift.css">
   <link rel="stylesheet" href="css/keepsakes.css">
   <link rel="stylesheet" href="css/workshop.css">
+  <link rel="stylesheet" href="css/winter.css">
 
   <script src="js/icons.js" defer></script>
   <script src="js/config.js" defer></script>
@@ -419,6 +420,72 @@
             <div class="workshop__buttons" id="prizeControls" hidden>
               <button type="button" id="clawNext">A por otro</button>
             </div>
+          </section>
+
+          <section class="workshop" id="windowPane" aria-label="La ventana empañada" hidden>
+            <div class="workshop__art">
+              <div class="window-writing" hidden>
+                <span>A + A</span>
+                <small>01 / 01 / 26</small>
+              </div>
+              <canvas width="900" height="600" aria-hidden="true"></canvas>
+            </div>
+            <div class="workshop__buttons">
+              <button type="button">Pasar la manga</button>
+            </div>
+            <p class="workshop__message" role="status"></p>
+          </section>
+
+          <section class="workshop" id="chocolate" aria-label="Chocolatería de Aroha" hidden>
+            <div class="workshop__art">
+              <canvas width="900" height="600" role="img" aria-label="Taza de chocolate caliente con churros"></canvas>
+              <div class="cafe-receipt" hidden>
+                <strong>Chocolatería A + A</strong>
+                <span>18 dic · Mesa para dos</span>
+                <p id="cafeOrder"></p>
+                <b>Total &nbsp; Invito yo</b>
+              </div>
+            </div>
+            <div class="workshop__buttons toppings" role="group" aria-label="Extras para tu taza">
+              <button type="button" aria-pressed="false">Nata</button>
+              <button type="button" aria-pressed="false">Nubes</button>
+              <button type="button" aria-pressed="false">Canela</button>
+            </div>
+            <div class="workshop__buttons">
+              <button type="button" id="cafeBill">Pedir la cuenta</button>
+            </div>
+            <p class="workshop__message" role="status"></p>
+          </section>
+
+          <section class="workshop" id="piano" aria-label="Piano para dos" hidden>
+            <div class="duet">
+              <div class="duet__name">Aroha</div>
+              <div class="duet__lights" aria-hidden="true"></div>
+              <div class="duet__keys" role="group" aria-label="Teclas del piano"></div>
+            </div>
+            <div class="workshop__buttons">
+              <button type="button" id="pianoPlay">Escuchar el dúo</button>
+              <button type="button" id="pianoReset">Empezar de nuevo</button>
+            </div>
+            <p class="workshop__message" role="status"></p>
+          </section>
+
+          <section class="workshop" id="train" aria-label="Viaje en tren" hidden>
+            <div class="train-window workshop__art">
+              <canvas width="900" height="540" role="img" aria-label="Paisaje de montañas visto desde el tren"></canvas>
+            </div>
+            <div class="train-seat"><span>Aroha · 20 A</span><span>Yo · 20 B</span></div>
+            <input type="range" min="0" max="1000" value="0" aria-label="Recorrido del tren" id="trainTrack">
+            <div class="workshop__buttons"><button type="button" id="trainGo">Salir de viaje</button></div>
+            <p class="workshop__message" role="status"></p>
+          </section>
+
+          <section class="workshop" id="fireworks" aria-label="Fuegos artificiales para Aroha" hidden>
+            <div class="workshop__art">
+              <canvas width="900" height="600" role="img" aria-label="Una bahía de noche"></canvas>
+            </div>
+            <div class="workshop__buttons"><button type="button">Lanzar el primero</button></div>
+            <p class="workshop__message" role="status"></p>
           </section>
 
           <footer class="letter__footer">
