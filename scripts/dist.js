@@ -53,7 +53,7 @@ const csp =
   "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; " +
   "img-src 'self' data: blob:; font-src 'self'; connect-src 'self' " +
   "https://discord.com https://*.discord.com https://discordapp.com " +
-  "https://www.cloudflare.com; media-src 'self'; object-src 'none'; " +
+  "https://www.cloudflare.com; media-src 'self' blob:; object-src 'none'; " +
   "base-uri 'self'; form-action 'none'; frame-ancestors 'self'";
 
 fs.writeFileSync(

@@ -1,238 +1,187 @@
-const naturals = ["Sol", "La", "Si", "Do", "Re", "Mi", "Fa", "Sol agudo"];
-const pitches = [67, 69, 71, 72, 74, 76, 77, 79];
-
-// Freestyle · Beny Jr. Reducción de la entrada para una octava.
-// Segundos del MP3, nota MIDI de la mano derecha y acompañamiento.
-const melody = [
-  { at: 7.02, note: 75, chord: [55, 68] },
-  { at: 7.57, note: 72 },
-  { at: 7.71, note: 74 },
-  { at: 7.84, note: 75, chord: [68] },
-  { at: 8.05, note: 74, chord: [41, 53, 60] },
-  { at: 8.26, note: 75, chord: [68] },
-  { at: 8.43, note: 77 },
-  { at: 8.72, note: 75, chord: [60, 65] },
-  { at: 9.22, note: 70, chord: [53, 63] },
-  { at: 9.73, note: 72, chord: [56, 65] },
-  { at: 10.10, note: 70, chord: [43, 50, 62] },
-  { at: 10.36, note: 75 },
-  { at: 10.48, note: 72 },
-  { at: 10.65, note: 74, chord: [55, 67] },
-  { at: 11.19, note: 75, chord: [43, 58, 67] },
-  { at: 11.69, note: 72, chord: [62] },
-  { at: 12.03, note: 74, chord: [48, 55, 58] },
-  { at: 12.27, note: 75 },
-  { at: 12.40, note: 72 },
-  { at: 12.62, note: 74, chord: [58, 67] },
-  { at: 13.17, note: 79, chord: [48, 60, 74] },
-  { at: 13.62, note: 70, chord: [55, 63] },
-  { at: 14.28, note: 75, chord: [39, 51, 58] },
-  { at: 14.54, note: 79, chord: [55, 63, 74] }
+// Freestyle · Beny Jr. Cada tecla abre el siguiente compás del mismo MP3.
+// La primera incluye la entrada de la melodía, antes de que entre el bajo.
+const phrases = [
+  { at: 6.92, key: "Mi bemol" },
+  { at: 9.89, key: "Si bemol" },
+  { at: 11.84, key: "Re" },
+  { at: 13.79, key: "Si bemol" },
+  { at: 15.74, key: "Fa" },
+  { at: 17.69, key: "Sol" },
+  { at: 19.64, key: "Do" },
+  { at: 21.59, key: "Mi bemol" },
+  { at: 23.54, key: "Fa" },
+  { at: 25.49, key: "Sol" },
+  { at: 27.44, key: "Do" },
+  { at: 29.39, key: "Mi bemol" }
 ];
-const phraseEnd = 15.55;
+const naturals = ["Sol", "La", "Si", "Do", "Re", "Mi", "Fa", "Sol agudo"];
 
-// Los armónicos altos se apagan antes que la fundamental.
-function strike(ctx, midi, volume) {
-  const frequency = 440 * 2 ** ((midi - 69) / 12);
-  const start = ctx.currentTime;
-  [1, .43, .18, .08].forEach((weight, i) => {
-    const wave = ctx.createOscillator();
-    const gain = ctx.createGain();
-    const end = start + 1.85 / (1 + i * .6);
-    wave.frequency.value = frequency * (i + 1) * (1 + .0007 * i * i);
-    gain.gain.setValueAtTime(.0001, start);
-    gain.gain.exponentialRampToValueAtTime(volume * weight, start + .009);
-    gain.gain.exponentialRampToValueAtTime(.0001, end);
-    wave.connect(gain).connect(ctx.destination);
-    wave.start(start);
-    wave.stop(end);
-  });
-}
-
-export function playPiano(section, gift, { signal }) {
+export function playPiano(section, { track }, { signal }) {
   const keyboard = section.querySelector(".duet__keys");
   const lamps = section.querySelector(".duet__lights");
   const cue = section.querySelector("#pianoCue");
   const message = section.querySelector(".workshop__message");
-  const play = section.querySelector("#pianoPlay");
-  const songButton = section.querySelector("#pianoSong");
+  const toggle = section.querySelector("#pianoSong");
+  const fromStart = section.querySelector("#pianoPlay");
   const reset = section.querySelector("#pianoReset");
   const song = new Audio();
-  song.preload = "none";
-  song.src = gift.track.file;
-  const title = gift.track.title + " · " + gift.track.artist;
   const keys = new Map();
-  let audio;
+  let url;
   let position = 0;
-  let soloStart = null;
-  let frame;
-  let highlighted = -1;
+  let timer;
+  let waiting = false;
 
-  keyboard.replaceChildren();
-  lamps.replaceChildren();
-  melody.forEach(() => lamps.append(document.createElement("i")));
-
-  function guide(index) {
-    highlighted = index;
-    const target = melody[index]?.note;
-    for (const [pitch, key] of keys) {
-      const lit = pitch === target;
-      key.classList.toggle("is-lit", lit);
-      key.setAttribute("aria-label", key.dataset.name + (lit ? ", toca aquí" : ""));
+  function guide() {
+    const next = phrases[position]?.key;
+    for (const [name, key] of keys) {
+      key.classList.toggle("is-lit", name === next);
+      key.setAttribute("aria-label", name + (name === next ? ", toca aquí" : ""));
     }
-    Array.from(lamps.children).forEach((light, i) => light.classList.toggle("is-on", i < index));
+    Array.from(lamps.children).forEach((lamp, i) => lamp.classList.toggle("is-on", i < position));
+    cue.textContent = next || "";
+    fromStart.hidden = Boolean(next);
+    message.textContent = next ? "" : track.title + " · " + track.artist;
   }
 
-  function startAudio() {
-    try {
-      audio ??= new (window.AudioContext || window.webkitAudioContext)();
-      if (audio.state === "suspended" || audio.state === "interrupted") {
-        audio.resume().catch(() => {
-          if (!signal.aborted) message.textContent = "Activa el sonido para escuchar el piano.";
-        });
-      }
-    } catch {
-      message.textContent = "Puedes seguir las luces para descubrir la canción.";
+  function controls() {
+    toggle.hidden = !position || waiting;
+    toggle.textContent = song.ended ? "Reproducir" : song.paused ? "Seguir" : "Pausar";
+  }
+
+  // Al acertar a tiempo solo cambia el límite. No reiniciamos el audio,
+  // no saltamos a otra posición y no mezclamos notas sobre la grabación.
+  function checkLimit() {
+    clearTimeout(timer);
+    if (song.paused || !phrases[position]) return;
+    const left = phrases[position].at - song.currentTime;
+    if (left > .01) {
+      timer = setTimeout(checkLimit, left * 1000);
+    } else {
+      waiting = true;
+      song.pause();
     }
   }
 
-  function playNote(note, chord = []) {
-    const key = keys.get(note);
+  function resume() {
+    waiting = false;
+    if (song.paused) {
+      song.play().catch(error => {
+        if (signal.aborted || error.name === "AbortError" || song.error) return;
+        controls();
+        message.textContent = "Pulsa Seguir para activar el sonido.";
+      });
+    }
+    controls();
+    checkLimit();
+  }
+
+  function press(name, key) {
     key.getAnimations().forEach(animation => animation.cancel());
-    key.animate([{ filter: "brightness(.74)" }, { filter: "brightness(1)" }], 230);
-    if (!audio) return;
-    strike(audio, note, .135);
-    chord.forEach((pitch, i) => strike(audio, pitch, i === 0 ? .085 : .048));
+    key.animate([{ filter: "brightness(.72)" }, { filter: "brightness(1)" }], 190);
+    if (phrases[position]?.key !== name) return;
+    position++;
+    guide();
+    resume();
+    if (position === phrases.length) section.scrollIntoView({ block: "nearest" });
   }
 
-  function press(pitch) {
-    if (soloStart !== null) return;
-    startAudio();
-    const step = melody[position];
-    const correct = pitch === step?.note;
-    playNote(pitch, correct ? step.chord : []);
-    if (!correct) return;
-    guide(++position);
-    cue.textContent = keys.get(melody[position]?.note)?.dataset.name || "";
-    if (position === melody.length) {
-      play.hidden = false;
-      songButton.hidden = false;
-      playSong();
-      section.scrollIntoView({ block: "nearest" });
-    }
-  }
-
-  function addKey(pitch, label) {
+  function addKey(name) {
     const key = document.createElement("button");
     key.type = "button";
-    key.dataset.name = label;
-    key.addEventListener("click", () => press(pitch), { signal });
-    keys.set(pitch, key);
+    key.setAttribute("aria-label", name);
+    key.addEventListener("click", () => press(name, key), { signal });
+    keys.set(name, key);
     keyboard.append(key);
     return key;
   }
 
-  naturals.forEach((name, index) => {
-    const pitch = pitches[index];
-    const key = addKey(pitch, name);
-    key.textContent = name.split(" ")[0];
-    if (pitches[index + 1] - pitch === 2) {
-      const black = addKey(pitch + 1, name + " sostenido");
+  keyboard.replaceChildren();
+  lamps.replaceChildren();
+  phrases.forEach(() => lamps.append(document.createElement("i")));
+  naturals.forEach((name, i) => {
+    addKey(name).textContent = name.split(" ")[0];
+    if (i + 1 < naturals.length && name !== "Si" && name !== "Mi") {
+      const black = addKey(naturals[i + 1].split(" ")[0] + " bemol");
       black.className = "duet__black";
-      black.style.left = (index + 1) * 12.5 + "%";
+      black.style.left = (i + 1) * 12.5 + "%";
     }
   });
 
-  function stopPlayback() {
-    cancelAnimationFrame(frame);
-    song.pause();
-    if (soloStart !== null) {
-      soloStart = null;
-      for (const key of keys.values()) key.disabled = false;
-    }
-    songButton.textContent = "Canción";
-    play.textContent = "Solo piano";
-    guide(position);
-  }
-
-  // La grabación manda sobre las luces, incluso si la descarga se detiene.
-  // En modo piano usamos los mismos tiempos, sin los segundos previos.
-  function followPhrase() {
-    const solo = soloStart !== null;
-    const time = solo ? audio.currentTime - soloStart + melody[0].at : song.currentTime;
-    if (time >= phraseEnd) {
-      if (solo) stopPlayback();
-      else guide(position);
-      return;
-    }
-    const index = melody.findLastIndex(step => step.at <= time);
-    if (index >= 0 && index !== highlighted) {
-      guide(index);
-      const { note, chord } = melody[index];
-      if (solo) playNote(note, chord);
-    }
-    frame = requestAnimationFrame(followPhrase);
-  }
-
-  function playSong() {
-    stopPlayback();
-    message.textContent = title;
-    songButton.textContent = "Pausar";
-    song.play().catch(error => {
-      if (signal.aborted || error.name === "AbortError") return;
-      stopPlayback();
-      message.textContent = error.name === "NotAllowedError"
-        ? title + " · Pulsa Canción para escucharla."
-        : "No se pudo cargar " + title + ".";
-    });
-  }
-
-  song.addEventListener("playing", () => {
-    cancelAnimationFrame(frame);
-    followPhrase();
-  }, { signal });
-  song.addEventListener("ended", stopPlayback, { signal });
-  songButton.addEventListener("click", () => {
-    if (song.paused) playSong();
-    else stopPlayback();
-  }, { signal });
-
-  play.addEventListener("click", () => {
-    const wasPlaying = soloStart !== null;
-    stopPlayback();
-    if (wasPlaying) return;
-    startAudio();
-    if (!audio) return;
-    message.textContent = title;
-    play.textContent = "Parar";
-    for (const key of keys.values()) key.disabled = true;
-    soloStart = audio.currentTime;
-    followPhrase();
-  }, { signal });
-
   function restart() {
+    clearTimeout(timer);
+    song.pause();
+    song.currentTime = phrases[0].at;
     position = 0;
-    stopPlayback();
-    song.currentTime = 0;
-    play.hidden = true;
-    songButton.hidden = true;
-    cue.textContent = "";
-    message.textContent = "";
+    waiting = false;
+    guide();
+    controls();
   }
 
-  reset.addEventListener("click", restart, { signal });
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      stopPlayback();
-      audio?.suspend().catch(() => {});
+  function failed() {
+    clearTimeout(timer);
+    keyboard.inert = true;
+    toggle.hidden = fromStart.hidden = true;
+    reset.disabled = false;
+    reset.textContent = "Reintentar";
+    message.textContent = "No se ha podido cargar la canción.";
+  }
+
+  async function loadSong() {
+    keyboard.inert = true;
+    toggle.hidden = fromStart.hidden = true;
+    reset.disabled = true;
+    reset.textContent = "Cargando…";
+    cue.textContent = message.textContent = "";
+    try {
+      // Algunos servidores no permiten buscar por segundos. Usar el archivo
+      // local completo también permite pausar y seguir sin pedirlo otra vez.
+      const response = await fetch(track.file, { signal });
+      if (!response.ok) throw new Error("Audio " + response.status);
+      const data = await response.blob();
+      if (signal.aborted) return;
+      if (url) URL.revokeObjectURL(url);
+      url = URL.createObjectURL(data.slice(0, data.size, "audio/mpeg"));
+      song.src = url;
+      restart();
+      keyboard.inert = false;
+      reset.textContent = "Reiniciar";
+      reset.disabled = false;
+    } catch {
+      if (!signal.aborted) failed();
     }
+  }
+
+  toggle.addEventListener("click", () => {
+    if (song.paused) resume();
+    else song.pause();
+  }, { signal });
+  fromStart.addEventListener("click", () => {
+    song.currentTime = 0;
+    resume();
+  }, { signal });
+  reset.addEventListener("click", () => {
+    if (keyboard.inert) loadSong();
+    else restart();
+  }, { signal });
+  song.addEventListener("playing", () => {
+    controls();
+    checkLimit();
+  }, { signal });
+  song.addEventListener("pause", () => {
+    clearTimeout(timer);
+    controls();
+  }, { signal });
+  song.addEventListener("ended", controls, { signal });
+  song.addEventListener("error", failed, { signal });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) song.pause();
   }, { signal });
   signal.addEventListener("abort", () => {
-    cancelAnimationFrame(frame);
+    clearTimeout(timer);
     song.pause();
     song.removeAttribute("src");
     song.load();
-    audio?.close().catch(() => {});
+    if (url) URL.revokeObjectURL(url);
   });
-  restart();
+  loadSong();
 }
