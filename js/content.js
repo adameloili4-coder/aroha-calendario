@@ -366,52 +366,58 @@ Dales la vuelta. Al final hay algo que quería decirte.`,
   },
   {
     icon: "cloud-snow",
-    title: "Mira el cristal",
-    body: "Se ha empañado la ventana y he aprovechado para dejarte algo escrito. Pasa el dedo por el cristal.",
+    title: "Nuestra fecha",
+    body: "Pasa el dedo por el cristal. ¿Te acuerdas de la portada de nuestra playlist?",
     photo: false,
     workshop: {
       kind: "windowPane",
-      message: "El 1 de enero nos dijimos q nos queríamos. ¿Tú te crees q ya ha pasado casi un año? A mí todavía me sale una sonrisa cuando me acuerdo."
+      message: "El 1 de enero nos dijimos que nos queríamos. Todavía me acuerdo de lo feliz que me hizo saber que tú sentías lo mismo."
     }
   },
   {
     icon: "coffee",
-    title: "Hoy invito yo",
-    body: "En mayo nos quedamos con las ganas de ir a comer algo. Hoy te he pedido chocolate con churros. Ponle lo q quieras y pide la cuenta.",
+    title: "Una mesa para dos",
+    body: `En mayo nos quedó pendiente ir a comer juntos. Si pudiera invitarte hoy, te llevaría a tomar chocolate con churros.
+
+Prepara tu taza a tu gusto y pide la cuenta.`,
     photo: false,
     workshop: {
       kind: "chocolate",
-      message: "Y el último churro te lo dejo a ti. Eso sí, voy a hacer como q lo quiero yo para picarte un poco AJAJAJAJA."
+      message: "Creo que pediría otro chocolate solo por quedarme un rato más hablando contigo."
     }
   },
   {
     icon: "music",
     title: "A cuatro manos",
-    body: "Esta vez tú tocas la melodía y yo te acompaño. Sigue las teclas q se iluminan, a tu ritmo.",
+    body: `Cuando descubro una canción que me gusta, me dan ganas de enseñártela. Esta vez he querido hacer una para ti.
+
+Toca las teclas que se iluminan y yo te acompaño.`,
     photo: false,
     workshop: {
       kind: "piano",
-      message: "Ya tenemos una canción hecha entre los dos. A ver dónde metemos esta en nuestra playlist, eh."
+      message: "Me hacía ilusión que la primera vez que sonara entera fueras tú quien la tocara."
     }
   },
   {
     icon: "compass",
     title: "Te guardé la ventanilla",
-    body: "Tengo muchas ganas de hacer un viaje en tren contigo. Te he cogido el sitio de la ventana y yo voy al lado.",
+    body: "Me encantaría hacer un viaje en tren contigo, de esos en los que sales de día y llegas cuando ya se han encendido las luces.",
     photo: false,
     workshop: {
       kind: "train",
-      message: "Me imagino a los dos con un auricular cada uno, cantando Committed bajito para q no nos echen del vagón."
+      message: "Te pasaría un auricular y pondría «Committed». Tú ya sabes en qué parte te miraría."
     }
   },
   {
     icon: "sparkles",
-    title: "En primera fila",
-    body: "Toca el cielo para lanzar tres fuegos artificiales. Cuando salga el tercero, espera un poquito, q ahí viene lo bueno.",
+    title: "Una noche frente al mar",
+    body: `Imagina que estamos sentados en la playa, de la mano, viendo los fuegos artificiales.
+
+Toca el cielo tres veces y espera unos segundos.`,
     photo: false,
     workshop: {
       kind: "fireworks",
-      message: "Si estuvieras aquí, te cogería de la mano y te daría un beso justo ahora. Te amooo, preciosaa."
+      message: "Me habría encantado estar a tu lado justo cuando ha aparecido tu nombre. Te quiero, Aroha."
     }
   },
   {
