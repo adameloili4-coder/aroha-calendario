@@ -23,26 +23,6 @@
 #windowPane canvas:active { cursor: grabbing; }
 #windowPane canvas.is-clear { opacity: 0; pointer-events: none; }
 
-.window-writing {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  background: radial-gradient(ellipse, #201a26ac, #0c193124 74%);
-  color: #fff7da;
-  text-shadow: 0 1px 7px #3e1408, 0 0 14px #ffcd71;
-  font: 400 clamp(3.4rem, 14vw, 5.5rem)/1 var(--font-script);
-}
-
-.window-writing span { transform: rotate(-6deg); }
-
-.window-writing small {
-  margin-top: .55rem;
-  letter-spacing: .14em;
-  font: 600 clamp(.85rem, 3vw, 1.08rem) var(--font-sans);
-}
-
 #chocolate .workshop__art {
   background-color: #612b19;
   background-image: url("../assets/regalos/invierno/cocoa.jpg");
@@ -195,7 +175,6 @@
 
 @media (prefers-reduced-motion: no-preference) {
   #windowPane canvas.is-clear { transition: opacity .68s; }
-  .window-writing:not([hidden]) { animation: workshop-show .9s ease-out both; }
   .cafe-receipt:not([hidden]) { animation: serve-bill .5s ease-out both; }
 }
 @keyframes serve-bill {

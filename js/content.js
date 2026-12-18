@@ -366,58 +366,51 @@ Dales la vuelta. Al final hay algo que quería decirte.`,
   },
   {
     icon: "cloud-snow",
-    title: "Nuestra fecha",
-    body: "Pasa el dedo por el cristal. ¿Te acuerdas de la portada de nuestra playlist?",
+    title: "Al fondo de la calle",
+    body: "Limpia el vaho con el dedo y fíjate en quién pasa por debajo de las luces.",
     photo: false,
     workshop: {
       kind: "windowPane",
-      message: "El 1 de enero nos dijimos que nos queríamos. Todavía me acuerdo de lo feliz que me hizo saber que tú sentías lo mismo."
+      message: "¿Ves a los dos del paraguas rojo? Me he imaginado que éramos tú y yo."
     }
   },
   {
     icon: "coffee",
-    title: "Una mesa para dos",
-    body: `En mayo nos quedó pendiente ir a comer juntos. Si pudiera invitarte hoy, te llevaría a tomar chocolate con churros.
-
-Prepara tu taza a tu gusto y pide la cuenta.`,
+    title: "La mesa del rincón",
+    body: "Elige qué le pondrías a tu chocolate y pide la cuenta.",
     photo: false,
     workshop: {
       kind: "chocolate",
-      message: "Creo que pediría otro chocolate solo por quedarme un rato más hablando contigo."
+      message: "Qué bonito sería entrar un día, pedir «lo de siempre» y que nos trajeran esto."
     }
   },
   {
     icon: "music",
-    title: "A cuatro manos",
-    body: `Cuando descubro una canción que me gusta, me dan ganas de enseñártela. Esta vez he querido hacer una para ti.
-
-Toca las teclas que se iluminan y yo te acompaño.`,
+    title: "Al piano",
+    body: "Yo pongo los acordes. Tú sigue las teclas que se encienden.",
     photo: false,
     workshop: {
       kind: "piano",
-      message: "Me hacía ilusión que la primera vez que sonara entera fueras tú quien la tocara."
+      message: "Me gusta cómo sonamos juntos."
     }
   },
   {
     icon: "compass",
-    title: "Te guardé la ventanilla",
-    body: "Me encantaría hacer un viaje en tren contigo, de esos en los que sales de día y llegas cuando ya se han encendido las luces.",
+    title: "El último tren",
+    body: "Cuando llegues, mira el cartel del andén.",
     photo: false,
     workshop: {
       kind: "train",
-      message: "Te pasaría un auricular y pondría «Committed». Tú ya sabes en qué parte te miraría."
+      message: "Yo ya llevaría media hora sentado en ese banco, nervioso por verte llegar."
     }
   },
   {
     icon: "sparkles",
-    title: "Una noche frente al mar",
-    body: `Imagina que estamos sentados en la playa, de la mano, viendo los fuegos artificiales.
-
-Toca el cielo tres veces y espera unos segundos.`,
+    title: "Sobre la bahía",
+    body: "Toca tres puntos del cielo y mira cómo termina.",
     photo: false,
     workshop: {
-      kind: "fireworks",
-      message: "Me habría encantado estar a tu lado justo cuando ha aparecido tu nombre. Te quiero, Aroha."
+      kind: "fireworks"
     }
   },
   {

@@ -424,10 +424,6 @@
 
           <section class="workshop" id="windowPane" aria-label="La ventana empañada" hidden>
             <div class="workshop__art">
-              <div class="window-writing" hidden>
-                <span>A + A</span>
-                <small>01 / 01 / 26</small>
-              </div>
               <canvas width="900" height="600" aria-hidden="true"></canvas>
             </div>
             <div class="workshop__buttons">
@@ -440,8 +436,8 @@
             <div class="workshop__art">
               <canvas width="900" height="600" role="img" aria-label="Taza de chocolate caliente con churros"></canvas>
               <div class="cafe-receipt" hidden>
-                <strong>Chocolatería A + A</strong>
-                <span>18 dic · Mesa para dos</span>
+                <strong>Reserva de Aroha</strong>
+                <span>18 dic · Dos personas</span>
                 <p id="cafeOrder"></p>
                 <b>Total &nbsp; Invito yo</b>
               </div>
@@ -462,6 +458,7 @@
               <div class="duet__name">Aroha</div>
               <div class="duet__lights" aria-hidden="true"></div>
               <div class="duet__keys" role="group" aria-label="Teclas del piano"></div>
+              <span class="sr-only" id="pianoCue" role="status"></span>
             </div>
             <div class="workshop__buttons">
               <button type="button" id="pianoPlay">Escuchar el dúo</button>
@@ -474,7 +471,7 @@
             <div class="train-window workshop__art">
               <canvas width="900" height="540" role="img" aria-label="Paisaje de montañas visto desde el tren"></canvas>
             </div>
-            <div class="train-seat"><span>Aroha · 20 A</span><span>Yo · 20 B</span></div>
+            <div class="train-seat"><span>Aroha · 20 A</span><span>Ventanilla</span></div>
             <input type="range" min="0" max="1000" value="0" aria-label="Recorrido del tren" id="trainTrack">
             <div class="workshop__buttons"><button type="button" id="trainGo">Salir de viaje</button></div>
             <p class="workshop__message" role="status"></p>
@@ -485,7 +482,7 @@
               <canvas width="900" height="600" role="img" aria-label="Una bahía de noche"></canvas>
             </div>
             <div class="workshop__buttons"><button type="button">Lanzar el primero</button></div>
-            <p class="workshop__message" role="status"></p>
+            <p class="sr-only" role="status"></p>
           </section>
 
           <footer class="letter__footer">

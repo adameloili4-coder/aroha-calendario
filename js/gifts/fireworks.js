@@ -95,7 +95,7 @@ function finale(ctx, points, time) {
   ctx.globalAlpha = 1;
 }
 
-export function launchFireworks(section, gift, { signal, sound }) {
+export function launchFireworks(section, _gift, { signal, sound }) {
   const canvas = section.querySelector("canvas");
   const ctx = surface(canvas);
   const message = section.querySelector('[role="status"]');
@@ -132,8 +132,8 @@ export function launchFireworks(section, gift, { signal, sound }) {
       finale(ctx, points, age - 1.9);
       if (age >= 3.2 && !finished) {
         finished = true;
-        canvas.setAttribute("aria-label", "El nombre de Aroha escrito con luces sobre el mar");
-        message.textContent = gift.message;
+        message.textContent = "El nombre de Aroha se ilumina sobre el mar.";
+        canvas.setAttribute("aria-label", message.textContent);
         button.disabled = false;
         button.textContent = "Volver a lanzarlos";
         sound.chime();

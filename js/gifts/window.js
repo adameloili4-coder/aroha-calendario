@@ -29,7 +29,6 @@ function mist(ctx) {
 export function clearWindow(section, gift, { signal, sound }) {
   const canvas = section.querySelector("canvas");
   const ctx = surface(canvas);
-  const writing = section.querySelector(".window-writing");
   const message = section.querySelector('[role="status"]');
   const button = section.querySelector("button");
   const cleared = new Set();
@@ -40,7 +39,6 @@ export function clearWindow(section, gift, { signal, sound }) {
     cleared.clear();
     previous = null;
     done = false;
-    writing.hidden = true;
     canvas.classList.remove("is-clear");
     button.textContent = "Pasar la manga";
     message.textContent = "";
@@ -50,7 +48,6 @@ export function clearWindow(section, gift, { signal, sound }) {
   function reveal() {
     done = true;
     canvas.classList.add("is-clear");
-    writing.hidden = false;
     button.textContent = "Volver a empañar";
     message.textContent = gift.message;
     sound.paper();

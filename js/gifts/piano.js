@@ -31,7 +31,8 @@ function strike(ctx, step, volume) {
 export function playPiano(section, gift, { signal }) {
   const keyboard = section.querySelector(".duet__keys");
   const lamps = section.querySelector(".duet__lights");
-  const message = section.querySelector('[role="status"]');
+  const cue = section.querySelector("#pianoCue");
+  const message = section.querySelector(".workshop__message");
   const play = section.querySelector("#pianoPlay");
   const reset = section.querySelector("#pianoReset");
   const keys = [];
@@ -82,12 +83,11 @@ export function playPiano(section, gift, { signal }) {
     if (!correct) return;
     position++;
     guide();
+    cue.textContent = naturals[melody[position]] || "";
     if (position === melody.length) {
       message.textContent = gift.message;
       play.hidden = false;
       section.scrollIntoView({ block: "nearest" });
-    } else {
-      message.textContent = "Ahora, " + naturals[melody[position]].toLowerCase() + ".";
     }
   }
 
@@ -146,6 +146,7 @@ export function playPiano(section, gift, { signal }) {
     position = 0;
     stopReplay();
     play.hidden = true;
+    cue.textContent = "";
     message.textContent = "";
   }
 
