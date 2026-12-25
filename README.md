@@ -158,6 +158,23 @@ al cambiar de emisora o cerrar la radio.
 Guarda los tres mensajes en cualquier orden para revelar la foto y la dedicatoria.
 El progreso se guarda localmente en `aroha.radio.v1`.
 
+### Días 22 a 24 · El número 24
+
+El 22 se eligen los seis cristales de la estrella y el 23 se dibuja en el llavero.
+El 24 se pueden girar el salón y encender sus luces. Al colocar la estrella, mirar los
+cuadros y completar el juego de la tele, se puede abrir el paquete de la mesa.
+El fotomatón y el fondo de pantalla se generan en el navegador.
+
+En el mismo dispositivo se conservan las elecciones y el progreso en el almacenamiento
+local. En la vista de creador solo duran hasta recargar la página. El día 24 también
+funciona por separado. Sin WebGL se muestra una imagen de la maqueta con los mismos
+controles de exploración y el juego en 2D.
+
+El campo `workshop` del día 24 en `js/content.js` admite una lista de rutas locales
+en `photos` para los marcos y el álbum, y una ruta MP4 en `video` para el segundo canal.
+Al dejar ambos campos vacíos aparecen los dibujos y el juego. Cualquier archivo que se
+añada a `assets/` se publica con el sitio y puede abrirse mediante su URL.
+
 ## Modo creador
 
 ```
@@ -194,9 +211,9 @@ El sitio se puede publicar en cualquier hosting estático. Para Netlify ya está
 - Node: 20
 - Cabeceras de seguridad y CSP con `connect-src` para Discord y Cloudflare.
 
-`dist/` contiene solo `index.html`, `css/`, `js/`, `assets/`, `fotos/`, `cartas/` (si hay
-PDFs), `robots.txt` y `_headers` (cabeceras y CSP para Netlify Drop). Los documentos, scripts y
-dependencias no se publican.
+`dist/` incluye `index.html`, `css/`, `js/`, `assets/`, `fotos/`, `cartas/`, `robots.txt` y
+`_headers`. En `vendor/three/` se copian los dos módulos de Three.js y su licencia.
+Estos módulos se cargan al entrar en el salón del día 24.
 
 Si no conectas un repositorio, ejecuta `npm run build` y arrastra la carpeta `dist/` a
 [Netlify Drop](https://app.netlify.com/drop). También puedes subir un zip con el contenido de

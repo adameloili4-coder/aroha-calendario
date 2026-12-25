@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="css/keepsakes.css">
   <link rel="stylesheet" href="css/workshop.css">
   <link rel="stylesheet" href="css/winter.css">
+  <link rel="stylesheet" href="css/christmas.css">
 
   <script src="js/icons.js" defer></script>
   <script src="js/config.js" defer></script>
@@ -229,6 +230,56 @@
     <button class="creator__button creator__button--danger" id="resetProgress" type="button">Reiniciar</button>
     <a class="creator__link" href="./">Salir</a>
   </aside>
+
+  <dialog class="apartment" id="apartment" aria-labelledby="apartmentTitle">
+    <div class="apt-shell">
+      <header class="apt-head">
+        <button type="button" class="apt-round" data-exit aria-label="Volver a la carta">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 18 18 M6 18 18 6"/></svg>
+        </button>
+        <div>
+          <p>24 · Diciembre · 2026</p>
+          <h2 id="apartmentTitle">Nuestra Nochebuena</h2>
+        </div>
+        <button type="button" class="apt-round" data-lights aria-label="Luces del salón" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17C9 14 5.5 13 5.5 9a6.5 6.5 0 0 1 13 0c0 4-3.5 5-3.5 8ZM10 20h4M11 22h2"/></svg>
+        </button>
+      </header>
+      <div class="apt-stage">
+        <div class="apt-pins">
+          <button type="button" data-pin="star" aria-label="Ver el árbol"></button>
+          <button type="button" data-pin="frames" aria-label="Mirar los cuadros"></button>
+          <button type="button" data-pin="tv" aria-label="Encender la tele"></button>
+          <button type="button" data-pin="box" aria-label="Ver el regalo"></button>
+        </div>
+        <canvas class="apt-pixel" width="192" height="128" hidden aria-label="Dos muñecos en los tejados nevados"></canvas>
+      </div>
+      <div class="apt-console">
+        <p class="apt-status" role="status"></p>
+        <div class="apt-actions"></div>
+        <nav class="apt-places" aria-label="Objetos del salón">
+          <button type="button" data-place="star">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2-6 8h3l-5 7h16l-5-7h3ZM12 17v5"/></svg>Árbol
+          </button>
+          <button type="button" data-place="frames">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 17 6-7 5 6 3-3 4 4"/><circle cx="16" cy="8" r="1.5"/></svg>Cuadros
+          </button>
+          <button type="button" data-place="tv">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 2 4 5 5-5M8 20v2m8-2v2"/><rect x="2" y="7" width="20" height="13" rx="3"/><path d="M17 11h1m-1 4h1"/></svg>Tele
+          </button>
+          <button type="button" data-place="box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v4H3ZM5 13v8h14v-8M12 9v12M12 9C-2 9 8-5 12 9c4-14 14 0 0 0Z"/></svg>Regalo
+          </button>
+        </nav>
+      </div>
+      <div class="apt-view" hidden>
+        <article class="apt-paper" hidden></article>
+        <figure class="apt-photo" hidden><img alt=""><figcaption></figcaption></figure>
+        <video playsinline controls preload="none" hidden></video>
+        <div class="apt-view-buttons"></div>
+      </div>
+    </div>
+  </dialog>
 
   <dialog class="letter-dialog" id="letterDialog" aria-labelledby="letterTitle" aria-describedby="letterDay" aria-modal="true">
     <div class="letter-stage" id="letterStage">
@@ -485,6 +536,32 @@
             <p class="sr-only" role="status"></p>
           </section>
 
+          <section class="workshop" id="glass" aria-label="Estrella de cristal" hidden>
+            <div class="craft">
+              <canvas width="900" height="760" aria-hidden="true"></canvas>
+              <div class="facets" role="group" aria-label="Colores de la estrella"></div>
+            </div>
+            <div class="workshop__buttons"><button type="button">Guardar mi estrella</button></div>
+            <p class="workshop__message" role="status"></p>
+          </section>
+          <section class="workshop" id="brass" aria-label="Grabar la llave" hidden>
+            <div class="craft">
+              <canvas width="900" height="710" aria-hidden="true"></canvas>
+              <canvas class="etch" width="510" height="224" aria-label="Dibuja aquí o usa el botón Poner inicial"></canvas>
+            </div>
+            <div class="workshop__buttons">
+              <button type="button" class="light-btn" data-initial>Poner inicial</button>
+              <button type="button" class="light-btn" data-clear>Borrar</button>
+              <button type="button" data-engrave>Grabar</button>
+            </div>
+            <p class="workshop__message" role="status"></p>
+          </section>
+          <section class="workshop" id="home" aria-label="La puerta 24" hidden>
+            <button type="button" class="front-door" aria-label="Abrir la puerta">
+              <canvas width="900" height="550" aria-hidden="true"></canvas>
+              <span>Abrir la puerta <span aria-hidden="true">→</span></span>
+            </button>
+          </section>
           <footer class="letter__footer">
             <div class="letter__signature">
               <p class="letter__sign-script" id="letterSignature">Con cariño</p>

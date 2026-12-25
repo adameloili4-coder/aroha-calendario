@@ -6,6 +6,8 @@ import { serveChocolate } from "./chocolate.js";
 import { playPiano } from "./piano.js";
 import { takeTrain } from "./train.js";
 import { launchFireworks } from "./fireworks.js";
+import { makeStar, engraveKey } from "./craft.js";
+import { openHome } from "./home.js";
 
 const gifts = {
   garden: plantGarden,
@@ -15,7 +17,10 @@ const gifts = {
   chocolate: serveChocolate,
   piano: playPiano,
   train: takeTrain,
-  fireworks: launchFireworks
+  fireworks: launchFireworks,
+  glass: makeStar,
+  brass: engraveKey,
+  home: openHome
 };
 let current = null;
 

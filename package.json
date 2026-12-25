@@ -23,5 +23,8 @@
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
     "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "three": "0.180.0"
   }
 }

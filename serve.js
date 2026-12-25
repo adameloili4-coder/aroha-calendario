@@ -16,6 +16,7 @@ const TYPES = {
   ".pdf": "application/pdf",
   ".m4a": "audio/mp4",
   ".mp3": "audio/mpeg",
+  ".mp4": "video/mp4",
   ".ogg": "audio/ogg",
   ".wav": "audio/wav",
   ".svg": "image/svg+xml",
@@ -50,7 +51,9 @@ const server = http.createServer((request, response) => {
     return;
   }
 
-  let filePath = path.normalize(path.join(ROOT, pathname === "/" ? "index.html" : pathname));
+  const modulePath = process.env.SERVE_DIR ? pathname :
+    pathname.replace(/^\/vendor\/three\/(build\/three\.(?:core|module)\.min\.js)$/, "/node_modules/three/$1");
+  let filePath = path.normalize(path.join(ROOT, pathname === "/" ? "index.html" : modulePath));
 
   if (filePath !== ROOT && !filePath.startsWith(ROOT + path.sep)) {
     send(response, 403, "Prohibido");

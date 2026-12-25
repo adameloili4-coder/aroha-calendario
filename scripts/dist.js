@@ -19,6 +19,12 @@ copy("css", "css");
 copy("js", "js");
 copy("assets", "assets");
 
+// Módulos ES locales. Solo el día 24 solicita el motor 3D.
+const three = "node_modules/three";
+for (const name of ["LICENSE", "build/three.module.min.js", "build/three.core.min.js"]) {
+  copy(three + "/" + name, "vendor/three/" + name);
+}
+
 fs.mkdirSync(path.join(out, "fotos"), { recursive: true });
 const manifest = path.join(root, "fotos", "manifest.json");
 if (fs.existsSync(manifest)) {

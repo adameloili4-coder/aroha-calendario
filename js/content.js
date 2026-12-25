@@ -420,28 +420,34 @@ Dales la vuelta. Al final hay algo que quería decirte.`,
     }
   },
   {
-    icon: "send",
-    title: "La distancia",
-    body: `La distancia no siempre se mide en kilómetros. A veces es una conversación pendiente, un abrazo que llega tarde.
-
-No sé si nuestro tiempo es ahora o más adelante; pero hoy quería acortar un poco la distancia con esta carta.`
+    icon: "star",
+    title: "La estrella la eliges tú",
+    body: "Yo ya le he puesto los cristales. Toca cada punta hasta que te guste cómo queda.",
+    photo: false,
+    workshop: { kind: "glass", message: "Te la guardo. Ya sé dónde ponerla." }
   },
   {
-    icon: "award",
-    title: "Orgullo",
-    body: `Mañana es Nochebuena y por eso hoy no voy a hacer un discurso. Solo decirte que estoy orgulloso de la persona que eres, de cómo sigues adelante y de la manera en que cuidas a los tuyos.
-
-Si el mundo supiera, te aplaudiría.`
+    icon: "home",
+    title: "Te hice una copia",
+    body: "Dibuja algo en el llavero con el dedo. Mañana te enseño qué abre.",
+    photo: false,
+    workshop: { kind: "brass", message: "Ahora sí, esta es la tuya." }
   },
   {
     icon: "trees",
-    title: "Feliz Navidad, Aroha",
-    body: `24 ventanas y una sola verdad: me alegra muchísimo que estés en el mundo.
-
-No sé qué nos traerá el próximo año, y no quiero que este calendario te pida nada. Solo quería regalarte 24 razones para sentirte querida.
-
-Abre la última ventana y quédate un rato aquí, al calor de todo lo bueno que fuimos y de todo lo bonito que aún puede ser.
-
-Feliz Navidad, Aroha. Con cariño, yo.`
+    title: "El número 24",
+    body: "Aroha, llevo días queriendo enseñarte lo que hay detrás de esta puerta.",
+    photo: false,
+    workshop: {
+      kind: "home",
+      photos: [],
+      video: "",
+      letter: [
+        "Me he imaginado una Nochebuena contigo. Tú poniendo la estrella y yo subido a una silla porque he comprado un árbol demasiado alto.",
+        "Me habría encantado darte la llave en la mano y entrar contigo para ver qué era lo primero que mirabas.",
+        "Ojalá algún día podamos pasar una Navidad juntos. Esta me ha hecho mucha ilusión preparártela.",
+        "Feliz Navidad, Aroha. Te quiero."
+      ]
+    }
   }
 ];

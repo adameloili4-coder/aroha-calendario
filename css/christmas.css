@@ -1,0 +1,215 @@
+#glass, #brass, #home { --accent: #214841; }
+.craft, .front-door {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: .65rem;
+  outline: 1px solid #97652b;
+  outline-offset: -5px;
+  box-shadow: 0 6px 15px #47260533;
+}
+.craft canvas:first-child,.front-door canvas { width:100%;height:auto;display:block; }
+.craft.polished::after {
+  content:"";
+  pointer-events:none;
+  position:absolute;
+  inset:0;
+  background:linear-gradient(112deg,transparent 37%,#fff5cd70,transparent 63%);
+  animation: glint-pass .9s ease-out both;
+}
+@keyframes glint-pass {from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.facets button {
+  position:absolute;
+  transform:translate(-50%,-50%);
+  width:21%; aspect-ratio:1;
+  cursor:pointer;
+  border-radius:50%;
+  -webkit-tap-highlight-color:transparent;
+}
+.facets button:hover {box-shadow:inset 0 0 1.4rem #fff5cc66;}
+.facets button:focus-visible {outline:2px solid white;}
+.etch {
+  position:absolute;
+  width:56.6667%;height:31.5493%;left:21.6667%;top:20.2817%;
+  touch-action:none;
+  cursor:crosshair;
+}
+#brass .light-btn { color:var(--accent); background:#fff9eb; }
+#brass button:disabled {opacity:.55;}
+.front-door { display:block;width:100%;cursor:pointer;color:#fce0a7;background:#371f17; }
+.front-door > span {
+  display:block;
+  padding:.8rem 1rem 1rem;
+  font:500 1rem/1.2 var(--font-sans);
+  letter-spacing:.04em;
+}
+.front-door > span span { margin-left:.45rem; }
+.front-door:focus-visible {outline:3px solid #ffe7b0;}
+.front-door canvas {transition:transform .65s;}
+.front-door:hover canvas {transform:scale(1.025);}
+
+.apartment {
+  --champagne:#ffdda0;
+  --milk:#fff3dc;
+  --hair:#dcc69855;
+  width:100%;height:100dvh;
+  max-width:none;max-height:none;
+  overflow:hidden;
+  margin:0;padding:0;border:0;
+  overscroll-behavior:contain;
+  color:var(--milk);
+  background:radial-gradient(ellipse at 50% 46%,#344b62 0%,#13263a 49%,#081421 88%);
+  font-family:var(--font-sans);
+  text-align:center;
+}
+.apartment::backdrop {background:#081421;}
+.apartment button {cursor:pointer; touch-action:manipulation;}
+.apartment button:focus-visible {outline:2px solid #ffe7b0;outline-offset:3px;}
+.apartment [hidden] {display:none!important;}
+.apartment svg {
+  display:block;width:1.35rem;height:1.35rem;
+  fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;
+}
+.apt-shell {
+  width:100%;height:100%;
+  position:relative;isolation:isolate;
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  padding:max(env(safe-area-inset-top),1.25rem) 0 max(env(safe-area-inset-bottom),1.1rem);
+}
+.apt-shell::before,.apt-shell::after {
+  content:""; position:absolute; inset:0; z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 7% 15%,#fffbdd 1px,transparent 1.6px) 2px 3px/211px 139px,
+    radial-gradient(circle at 35% 36%,#fffbdd 1.45px,transparent 2px) 17px 5px/134px 283px,
+    radial-gradient(circle at 72% 54%,#fffddd 1px,transparent 1.6px) 65px 74px/233px 177px;
+  opacity:.5;
+  mask-image:linear-gradient(transparent,#000 22%,#000 82%,transparent);
+  animation:apt-flurry 28s linear infinite;
+}
+.apt-shell::after {animation-duration:46s;opacity:.34;transform:scaleX(-1);background-size:108px 190px,190px 147px,93px 160px;}
+@keyframes apt-flurry {to {background-position:22px 560px,66px 489px,95px 392px;}}
+.apt-head {
+  width:min(100%,65rem);padding:0 clamp(.85rem,3vw,2.4rem);margin:auto;
+  display:grid;grid-template-columns:2.75rem minmax(0,1fr) 2.75rem;align-items:center;
+}
+.apt-head p,.apt-paper small {
+  font:500 clamp(.62rem,2.35vw,.75rem)/1.2 var(--font-sans);
+  letter-spacing:.2em;text-transform:uppercase;color:var(--champagne);
+}
+.apt-head h2 {
+  margin:.28rem 0 0;
+  font:500 clamp(1.44rem,6.3vw,2.74rem)/1.12 var(--font-display);
+  text-wrap:balance;
+}
+.apt-round {
+  display:grid;place-items:center;
+  border:1px solid var(--hair);
+  border-radius:50%;width:2.75rem;height:2.75rem;
+  background:#0d192776;
+}
+.apt-round[aria-pressed=true] {
+  box-shadow:0 0 23px #ffc56530;background:#ffc5651a;color:var(--champagne);
+}
+.apt-stage {position:relative;isolation:isolate;overflow:hidden;touch-action:none;}
+.apt-stage:has(.apt-pins[hidden]) {
+  mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent);
+}
+.apt-model {
+  display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;cursor:grab;
+}
+.apt-model:active {cursor:grabbing;}
+.apt-flat {transition:transform .5s ease;cursor:default;}
+.apt-pins {position:absolute;inset:0;pointer-events:none;}
+.apt-pins button {
+  width:46px;height:46px;
+  display:grid;place-items:center;
+  position:absolute;transform:translate(-50%,-50%);
+  pointer-events:auto;border-radius:50%;
+}
+.apt-pins button::before,.apt-pins button::after {
+  content:"";position:absolute;width:18px;height:18px;
+  border:1px solid #fff3cf;border-radius:50%;background:#10233299;
+  box-shadow:0 2px 10px #0504039c;
+}
+.apt-pins button::before {animation:apt-ring 2.4s ease-out infinite;}
+.apt-pins button::after {background:radial-gradient(circle,#fffbe9 3px,#19161299 4px);}
+.apt-pins button.seen::before,.apt-pins button.seen::after {display:none;}
+.apt-pins button.seen:focus-visible::after {display:block;}
+@keyframes apt-ring {0%{transform:scale(.9);opacity:1}90%,100%{transform:scale(2);opacity:0}}
+.apt-console {width:min(96%,35rem);margin:0 auto;z-index:2;}
+.apt-status {font:400 clamp(.87rem,2.7vw,1.04rem)/1.4 var(--font-sans);text-wrap:balance;margin:.25rem .4rem .8rem;color:#f3e5cf;}
+.apt-actions,.apt-view-buttons {display:flex;justify-content:center;gap:.62rem;flex-wrap:wrap;}
+.apt-actions:not(:empty) {margin:0 0 .58rem;}
+.apt-button {
+  background:#0b192bdd;border:1px solid var(--hair);color:var(--milk);border-radius:1.8rem;
+  padding:.65rem 1.04rem;min-height:44px;font-size:.95rem;font-weight:450;
+}
+.apt-button.main-btn {color:#302117;background:linear-gradient(145deg,#fff1ce,#ecc483);font-weight:550;}
+.apt-places {
+  display:grid;grid-template-columns:repeat(4,1fr);
+  width:100%;max-width:28rem;
+  margin:auto;border-block:1px solid var(--hair);padding:.42rem 0;
+}
+.apt-places button {
+  position:relative;
+  display:grid;justify-items:center;gap:.25rem;min-height:54px;padding:.3rem;
+  font-size:.86rem;
+}
+.apt-places button svg {color:var(--champagne);}
+.apt-places button.seen::after {
+  content:"✓";position:absolute;top:2%;left:calc(50% + 13px);color:#abdbc2;font-size:.82rem;
+}
+.apt-places button.available {border-radius:.5rem;background:#efb65829;color:var(--champagne);}
+.apt-button:hover,.apt-round:hover,.apt-places button:hover {filter:brightness(1.18);box-shadow:inset 0 0 0 1px #ffe2aa99;}
+.apt-pixel {
+  width:min(90%,66dvh);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  image-rendering:pixelated;box-shadow:0 0 0 9px #241919,0 0 0 14px #9f6136;
+}
+.apt-view {
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:1.15rem;z-index:3;isolation:isolate;
+  padding:max(1rem,env(safe-area-inset-top)) .9rem max(1rem,env(safe-area-inset-bottom));
+  background:#080e1adf;backdrop-filter:blur(8px);
+}
+.apt-view-buttons {flex-shrink:0;}
+.apt-paper {
+  width:min(100%,26rem);max-height:76dvh;
+  padding:clamp(1.35rem,6vw,2.5rem);text-align:left;
+  color:#45251c;
+  box-shadow:0 .7rem 3rem #03061280;
+  background:var(--paper-grain),linear-gradient(130deg,#fff8e9,#f3e0bb);
+  border-radius:3px;outline:1px solid #bf9665;outline-offset:-9px;
+  font:550 clamp(1.18rem,2.68dvh,1.42rem)/1.29 var(--font-display);
+  overflow:auto;overscroll-behavior:contain;
+  animation:apt-letter .6s cubic-bezier(.17,.9,.42,1) both;
+}
+@keyframes apt-letter { from {opacity:0;transform:translateY(60px) rotate(4deg) scale(.8);} }
+.apt-paper h3 {font:400 2.45rem/1.25 var(--font-script);margin:.6rem 0 .9rem;}
+.apt-paper p+p {margin-top:.7em;}
+.apt-paper small {color:#964329;}
+@media (max-height:680px) and (orientation:portrait){
+  .apt-paper {font-size:1.04rem;line-height:1.19;padding:1.15rem 1.28rem;max-height:81dvh;}
+  .apt-paper h3 {font-size:2rem;margin:.5rem 0;}
+  .apt-paper p+p {margin-top:.55em;}
+}
+.apt-view video,.apt-photo {max-width:min(100%,55rem);max-height:74dvh;min-height:0;}
+.apt-photo {display:grid;grid-template-rows:minmax(0,1fr) auto;padding:.6rem;background:#fff8e8;box-shadow:0 1.4rem 5rem #0009;}
+.apt-photo img {object-fit:contain;max-height:67dvh;width:100%;}
+.apt-photo figcaption {color:#614535;padding-top:.45rem;}
+@media (max-height:560px) and (orientation:landscape) {
+  .apt-shell {padding:.6rem 0 .5rem;grid-template-columns:minmax(0,1fr) min(39vw,20rem);grid-template-rows:auto minmax(0,1fr);}
+  .apt-head {grid-column:1/-1;}
+  .apt-head p {display:none;}
+  .apt-head h2 {font-size:1.5rem;margin:0;}
+  .apt-console {align-self:center;padding-right:.8rem;}
+  .apt-places {grid-template-columns:repeat(2,1fr);}
+  .apt-button {font-size:.87rem;padding:.5rem .85rem;}
+}
+@media (prefers-reduced-motion: reduce){
+  .apt-shell::before,.apt-shell::after,.apt-pins button::before,.apt-paper,.craft.polished::after {animation:none;}
+  .craft.polished::after {display:none;}
+  .front-door canvas,.apt-flat {transition:none;}
+}
