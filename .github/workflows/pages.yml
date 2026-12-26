@@ -1,0 +1,54 @@
+name: Publicar calendario en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Preparar la copia pública
+        run: |
+          # Pages solo sirve archivos estáticos. No publicar credenciales del navegador.
+          sed -E -i 's/^([[:space:]]*(discordWebhook|previewKey):).*/\1 "",/' dist/js/config.js
+          test "$(grep -Ec '^[[:space:]]*(discordWebhook|previewKey): "",$' dist/js/config.js)" -eq 2
+          node --check dist/js/config.js
+          test -s dist/index.html
+          test -s dist/vendor/three/build/three.module.min.js
+          test -s dist/js/gifts/television.js
+          cmp assets/regalos/24/nosotros.mp4 dist/assets/regalos/24/nosotros.mp4
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
