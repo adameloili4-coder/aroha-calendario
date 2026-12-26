@@ -1,9 +1,7 @@
 import { decorations, frontDoor, drawStar } from "./craft.js";
-import { roofs } from "./rooftops.js";
 import { reduced } from "./art.js";
 import { printStrip } from "./portraits.js";
 
-const parts = ["star","frames","tv"];
 const visited = new Map();
 
 // La alternativa para móviles sin WebGL usa un render de la misma maqueta.
@@ -71,6 +69,7 @@ function wallpaper(image) {
 }
 
 export function openHome(section,gift,options) {
+  const parts=gift.video ? ["star","frames","tv"] : ["star","frames"];
   const {signal,store,preview}=options;
   const {colors,lines}=decorations(options);
   const dialog=document.getElementById("apartment");
@@ -78,14 +77,15 @@ export function openHome(section,gift,options) {
   const stage=get(".apt-stage"), consoleBar=get(".apt-console"), nav=get(".apt-places");
   const status=get(".apt-status"), buttons=get(".apt-actions"), pins=get(".apt-pins");
   const view=get(".apt-view"), commands=get(".apt-view-buttons"), paper=get(".apt-paper");
-  const photo=get(".apt-photo"), video=get("video"), pixel=get(".apt-pixel");
+  const photo=get(".apt-photo"), tv=get(".apt-tv"), video=get("video");
   const exit=get("[data-exit]"), light=get("[data-lights]");
   const key="aroha.dec26.room."+(preview?"preview":"live");
   const saved=visited.get(key) || store.get(key,[]);
   const done=new Set(parts.filter(name=>Array.isArray(saved)&&saved.includes(name)));
   const places=[...dialog.querySelectorAll("[data-place]")];
   const enter=section.querySelector("button");
-  let session, room, game, mode="", drag, rotate, reveal, currentPhoto=0;
+  let session, room, mode="", drag, rotate, reveal, currentPhoto=0;
+  let television;
   const ready=()=>parts.every(name=>done.has(name));
   frontDoor(section.querySelector("canvas"),lines);
 
@@ -118,10 +118,7 @@ export function openHome(section,gift,options) {
     view.onkeydown=photo.ontouchstart=photo.ontouchend=null;
     view.hidden=!show;
     for(const item of [get(".apt-head"),stage,consoleBar])item.inert=show;
-    video.pause();
-    video.removeAttribute("src");
-    video.load();
-    video.hidden=photo.hidden=paper.hidden=true;
+    photo.hidden=paper.hidden=true;
     commands.replaceChildren();
     photo.querySelector("img").removeAttribute("src");
     if(!show&&dialog.open)buttons.lastChild?.focus({preventScroll:true});
@@ -172,13 +169,6 @@ export function openHome(section,gift,options) {
       link.href=img.src;link.download="Fotomaton-Aroha.png";link.click();
     },true);
   }
-  function film(){
-    overlay(true);
-    video.hidden=false;
-    video.src=gift.video;
-    video.play().catch(()=>{ /* El control nativo permite iniciarlo manualmente. */ });
-    button(commands,"Apagar la tele",()=>overlay(false),true).focus();
-  }
   function letter(){
     overlay(true);
     paper.hidden=false;
@@ -193,33 +183,87 @@ export function openHome(section,gift,options) {
     button(commands,"Volver al salón",()=>{overlay(false);visit("");}).focus({preventScroll:true});
     button(commands,"Guardar fondo",()=>wallpaper(room.capture()),true);
   }
-  function cleanupGame(){
-    if(!game)return;
-    game.stop();game=null;
-    pixel.hidden=true;
+  function turnOff(){
+    if(!television)return;
+    television.abort();
+    television=null;
+    video.pause();
     room.screen(null);
+    video.removeAttribute("src");
+    video.load();
+    tv.hidden=true;
+    tv.classList.remove("apt-tv-flat");
+    get(".apt-playback").hidden=true;
   }
   function turnOn(){
-    cleanupGame();
-    buttons.replaceChildren();
-    button(buttons,"Volver",()=>visit(""));
-    status.textContent="Tú eres la del abrigo rojo. Ven a buscarme.";
-    pixel.hidden=!room.flat;
-    const jump=button(buttons,"Saltar",()=>game?.jump(),true);
-    jump.focus({preventScroll:true});
-    game=roofs(pixel,frame=>room.screen(frame),()=>{
-      collect("tv");
-      status.textContent="Te he guardado el sitio con las mejores vistas.";
-      buttons.replaceChildren();
-      button(buttons,"Volver al salón",()=>visit(""),true).focus({preventScroll:true});
-      if(gift.video)button(buttons,"Ver el vídeo",film);
-      else button(buttons,"Otra vez",turnOn);
-    });
+    status.textContent="";
+    if(!gift.video)return;
+    television=new AbortController();
+    const watch={signal:television.signal};
+    const bar=get(".apt-playback"),seek=bar.querySelector("input");
+    const time=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+    let frame;
+    function sync(){
+      if(!Number.isFinite(video.duration))return;
+      seek.max=video.duration;
+      seek.value=video.currentTime;
+      bar.firstElementChild.textContent=time(video.currentTime);
+      bar.lastElementChild.textContent=time(video.duration);
+      seek.setAttribute("aria-valuetext",time(video.currentTime)+" de "+time(video.duration));
+      bar.hidden=false;
+    }
+    function showFrame(){
+      if(video.readyState>=2 && !room.flat)room.screen(video);
+    }
+    function tick(){
+      frame=null;
+      if(video.paused || watch.signal.aborted)return;
+      showFrame();
+      frame=video.requestVideoFrameCallback?.(tick) ?? requestAnimationFrame(tick);
+    }
+    function stopTick(){
+      if(frame==null)return;
+      if(video.cancelVideoFrameCallback)video.cancelVideoFrameCallback(frame);
+      else cancelAnimationFrame(frame);
+      frame=null;
+    }
+    function toggle(){
+      if(!video.paused){video.pause();return;}
+      if(!done.has("tv"))collect("tv");
+      status.textContent="";
+      if(!video.hasAttribute("src") || video.error)video.src=gift.video;
+      video.play().catch(error=>{
+        if(watch.signal.aborted || error.name==="AbortError")return;
+        status.textContent="No se ha podido reproducir el vídeo.";
+        play.textContent="Reintentar";
+      });
+    }
+    tv.hidden=false;
+    tv.classList.toggle("apt-tv-flat",!!room.flat);
+    const play=button(buttons,"Ver el vídeo",toggle,true);
+    stage.addEventListener("click",event=>{
+      if(event.target===room.canvas || (room.flat && event.target===stage))toggle();
+    },watch);
+    seek.addEventListener("input",()=>{video.currentTime=Number(seek.value);},watch);
+    video.addEventListener("timeupdate",sync,watch);
+    video.addEventListener("loadedmetadata",sync,watch);
+    video.addEventListener("seeked",showFrame,watch);
+    video.addEventListener("play",()=>{play.textContent="Pausar";},watch);
+    video.addEventListener("playing",()=>{
+      stopTick();
+      if(!room.flat)tick();
+    },watch);
+    video.addEventListener("pause",()=>{
+      stopTick();
+      play.textContent=video.ended?"Volver a ver":"Seguir";
+    },watch);
+    video.addEventListener("ended",()=>{play.textContent="Volver a ver";},watch);
+    watch.signal.addEventListener("abort",stopTick,{once:true});
   }
   function visit(place){
     if(!room)return;
     clearTimeout(reveal);
-    cleanupGame();
+    turnOff();
     mode=place;
     nav.hidden=pins.hidden=!!place;
     buttons.replaceChildren();
@@ -247,13 +291,7 @@ export function openHome(section,gift,options) {
       button(buttons,"Fotomatón",booth,!gift.photos.length);
       if(gift.photos.length)button(buttons,"Ver las fotos",album,true);
     }
-    if(place==="tv"){
-      if(gift.video){
-        status.textContent="Aquí puedes ver nuestro vídeo o jugar una partida.";
-        button(buttons,"Jugar",turnOn);
-        button(buttons,"Ver el vídeo",()=>{collect("tv");film();},true);
-      }else turnOn();
-    }
+    if(place==="tv")turnOn();
     if(place==="box"){
       if(ready()){
         status.textContent="Este sí es el último.";
@@ -277,7 +315,7 @@ export function openHome(section,gift,options) {
   }
   function dispose() {
     session?.abort();session=null;
-    cleanupGame();
+    turnOff();
     clearTimeout(reveal);
     cancelAnimationFrame(rotate);drag=null;
     overlay(false);

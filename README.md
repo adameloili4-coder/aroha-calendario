@@ -162,17 +162,17 @@ El progreso se guarda localmente en `aroha.radio.v1`.
 
 El 22 se eligen los seis cristales de la estrella y el 23 se dibuja en el llavero.
 El 24 se pueden girar el salón y encender sus luces. Al colocar la estrella, mirar los
-cuadros y completar el juego de la tele, se puede abrir el paquete de la mesa.
+cuadros y encender la tele, se puede abrir el paquete de la mesa.
 El fotomatón y el fondo de pantalla se generan en el navegador.
 
 En el mismo dispositivo se conservan las elecciones y el progreso en el almacenamiento
 local. En la vista de creador solo duran hasta recargar la página. El día 24 también
 funciona por separado. Sin WebGL se muestra una imagen de la maqueta con los mismos
-controles de exploración y el juego en 2D.
+controles de exploración y una vista frontal del televisor.
 
 El campo `workshop` del día 24 en `js/content.js` admite una lista de rutas locales
-en `photos` para los marcos y el álbum, y una ruta MP4 en `video` para el segundo canal.
-Al dejar ambos campos vacíos aparecen los dibujos y el juego. Cualquier archivo que se
+en `photos` para los marcos y el álbum, y una ruta MP4 en `video` para la pantalla de la tele.
+El vídeo conserva sus proporciones originales y se detiene al volver al salón. Cualquier archivo que se
 añada a `assets/` se publica con el sitio y puede abrirse mediante su URL.
 
 ## Modo creador

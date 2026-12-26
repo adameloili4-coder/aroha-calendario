@@ -252,10 +252,17 @@
           <button type="button" data-pin="tv" aria-label="Encender la tele"></button>
           <button type="button" data-pin="box" aria-label="Ver el regalo"></button>
         </div>
-        <canvas class="apt-pixel" width="192" height="128" hidden aria-label="Dos muñecos en los tejados nevados"></canvas>
+        <div class="apt-tv" hidden>
+          <video aria-label="Nuestro vídeo" playsinline disablepictureinpicture preload="none"></video>
+        </div>
       </div>
       <div class="apt-console">
         <p class="apt-status" role="status"></p>
+        <div class="apt-playback" hidden>
+          <span>0:00</span>
+          <input type="range" min="0" max="1" value="0" step="0.1" aria-label="Posición del vídeo">
+          <span></span>
+        </div>
         <div class="apt-actions"></div>
         <nav class="apt-places" aria-label="Objetos del salón">
           <button type="button" data-place="star">
@@ -275,7 +282,6 @@
       <div class="apt-view" hidden>
         <article class="apt-paper" hidden></article>
         <figure class="apt-photo" hidden><img alt=""><figcaption aria-live="polite"></figcaption></figure>
-        <video aria-label="Nuestro vídeo" playsinline controls preload="none" hidden></video>
         <div class="apt-view-buttons"></div>
       </div>
     </div>

@@ -12,7 +12,7 @@ const spots = {
 const views = {
   star: [[2.03,2.65,-1.78],[.26,.19,1],4.7],
   frames: [[-3.42,2.64,.8],[1,.035,-.09],4.25],
-  tv: [[-.67,1.8,-1.71],[.006,.025,1],2.42],
+  tv: [[-.54,1.83,-1.646],[0,0,1],2.54],
   box: [[-.05,1.1,.37],[.35,.67,1],2.65]
 };
 const corners=[];
@@ -68,7 +68,8 @@ export function makeRoom(stage, colors, photos) {
     if(mode){
       const [center,dir,width]=views[mode];
       const target=point(...center);
-      const distance=width/(2*field*Math.min(1,camera.aspect));
+      const height=mode==="tv" ? 1.84 : width;
+      const distance=Math.max(width/camera.aspect,height)/(2*field);
       return [target,target.clone().add(point(...dir).setLength(distance))];
     }
     const direction=point(Math.sin(angle),Math.tan(height),Math.cos(angle)).normalize();
@@ -89,6 +90,8 @@ export function makeRoom(stage, colors, photos) {
   }
   function focus(name="",animate=true) {
     mode=name;
+    // La lámpara está delante del televisor. Su halo no debe teñir el vídeo.
+    model.lampHalo.visible=mode!=="tv";
     cancelAnimationFrame(frame);
     cancelAnimationFrame(opening);
     model.unwrap(0);
@@ -110,18 +113,26 @@ export function makeRoom(stage, colors, photos) {
     height=Math.max(.17,Math.min(.93,height+dy*1.35));
     focus("",false);
   }
-  function screen(source) {
-    if(!source){
-      model.tv.material.map=poster;
-      tvMap?.dispose();tvMap=null;
-    }else if(!tvMap || tvMap.image!==source){
+  function screen(video) {
+    const panel=model.tv;
+    if(!video){
+      panel.material.map=poster;
+      panel.scale.set(1,1,1);
       tvMap?.dispose();
-      tvMap=source instanceof HTMLVideoElement ? new T.VideoTexture(source):new T.CanvasTexture(source);
-      tvMap.colorSpace=T.SRGBColorSpace;
-      tvMap.magFilter=T.NearestFilter;
-      model.tv.material.map=tvMap;
+      tvMap=null;
+      return;
     }
-    if(tvMap)tvMap.needsUpdate=true;
+    if(!tvMap){
+      tvMap=new T.VideoTexture(video);
+      tvMap.colorSpace=T.SRGBColorSpace;
+      panel.material.map=tvMap;
+      // Ajuste proporcional sobre el cristal. El fondo oscuro queda visible
+      // donde termina el fotograma, sin cortar ni estirar la imagen.
+      const {width,height}=panel.geometry.parameters;
+      const aspect=(video.videoWidth/video.videoHeight)/(width/height);
+      panel.scale.set(Math.min(1,aspect),Math.min(1,1/aspect),1);
+    }
+    tvMap.needsUpdate=true;
     if(!transition)paint();
   }
   function capture() {
@@ -143,6 +154,7 @@ export function makeRoom(stage, colors, photos) {
   }
   const watcher=new ResizeObserver(resize);watcher.observe(stage);
   function clean() {
+    screen(null);
     disposed=true;watcher.disconnect();cancelAnimationFrame(frame);cancelAnimationFrame(sparkle);cancelAnimationFrame(opening);
     const resources=new Set([poster,firstStar]);
     scene.traverse(node=>{

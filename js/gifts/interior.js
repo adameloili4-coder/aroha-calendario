@@ -159,6 +159,7 @@ export function buildInterior(scene, colors, photos, refresh) {
   const lightMaterial=new T.SpriteMaterial({map:glint,blending:T.AdditiveBlending,depthWrite:false,transparent:true});
   function halo(x,y,z,r){
     const s=new T.Sprite(lightMaterial);s.position.set(x,y,z);s.scale.setScalar(r);root.add(s);
+    return s;
   }
 
   // Zócalo de nogal, suelo de tablas y molduras.
@@ -409,7 +410,7 @@ export function buildInterior(scene, colors, photos, refresh) {
     const a=tau*i/24;
     tin(-1.47+.423*Math.cos(a),2.57,2.53+.423*Math.sin(a),.009,.678,oak,gold,-.289*Math.sin(a),.289*Math.cos(a));
   }
-  halo(-1.47,2.54,2.53,2.28);
+  const lampHalo=halo(-1.47,2.54,2.53,2.28);
   for(const {geo,material,items} of batches.values()){
     const inst=new T.InstancedMesh(geo,material,items.length);
     items.forEach(([matrix,col],i)=>{inst.setMatrixAt(i,matrix);inst.setColorAt(i,col);});
@@ -426,7 +427,7 @@ export function buildInterior(scene, colors, photos, refresh) {
   const treeGlow=new T.PointLight("#ffbb52",5.5,5,1.7);treeGlow.position.set(2.28,2.28,-.48);
   const moon=new T.PointLight("#8dd6ff",4.4,4);moon.position.set(-3,2.75,-1.97);
   scene.add(lamp,treeGlow,moon);
-  return {tv,star,frameViews,unwrap(t){
+  return {tv,star,lampHalo,frameViews,unwrap(t){
     lid.rotation.x=-1.98*Math.min(1,t*1.9);
     note.position.y=.2+.72*Math.max(0,(t-.32)/.68);
     note.rotation.y=-.18*t;
