@@ -1,6 +1,7 @@
 import { decorations, frontDoor, drawStar } from "./craft.js";
 import { reduced } from "./art.js";
 import { printStrip } from "./portraits.js";
+import { tvFrame } from "./television.js";
 
 const visited = new Map();
 
@@ -38,7 +39,12 @@ function flatRoom(stage, colors) {
     place(value){placed=value;paint();},
     lamps(on){bright=on;paint();},
     clean(){watcher.disconnect();canvas.remove();source.onload=null;},
-    capture:()=>canvas,screen(){},focus(name){
+    capture:()=>canvas,
+    screen(video,frame){
+      if(!video)return;
+      video.style.transform=`rotate(${frame.angle}rad) scale(${frame.zoom}) translate(${-100*frame.x}%,${-100*frame.y}%)`;
+    },
+    focus(name){
       const xy=positions[name];
       canvas.style.transformOrigin=xy?xy[0]*100+"% "+xy[1]*100+"%":"";
       canvas.style.transform=xy?"scale(1.33)":"";
@@ -189,6 +195,7 @@ export function openHome(section,gift,options) {
     television=null;
     video.pause();
     room.screen(null);
+    video.style.removeProperty("transform");
     video.removeAttribute("src");
     video.load();
     tv.hidden=true;
@@ -212,13 +219,14 @@ export function openHome(section,gift,options) {
       seek.setAttribute("aria-valuetext",time(video.currentTime)+" de "+time(video.duration));
       bar.hidden=false;
     }
-    function showFrame(){
-      if(video.readyState>=2 && !room.flat)room.screen(video);
+    function showFrame(time=video.currentTime){
+      if(video.readyState<2 || watch.signal.aborted)return;
+      room.screen(video,tvFrame(gift.videoFraming,time,video.videoWidth/video.videoHeight));
     }
-    function tick(){
+    function tick(now,metadata){
       frame=null;
       if(video.paused || watch.signal.aborted)return;
-      showFrame();
+      showFrame(metadata?.mediaTime);
       frame=video.requestVideoFrameCallback?.(tick) ?? requestAnimationFrame(tick);
     }
     function stopTick(){
@@ -247,11 +255,12 @@ export function openHome(section,gift,options) {
     seek.addEventListener("input",()=>{video.currentTime=Number(seek.value);},watch);
     video.addEventListener("timeupdate",sync,watch);
     video.addEventListener("loadedmetadata",sync,watch);
-    video.addEventListener("seeked",showFrame,watch);
+    video.addEventListener("loadeddata",()=>showFrame(),watch);
+    video.addEventListener("seeked",()=>showFrame(),watch);
     video.addEventListener("play",()=>{play.textContent="Pausar";},watch);
     video.addEventListener("playing",()=>{
       stopTick();
-      if(!room.flat)tick();
+      tick();
     },watch);
     video.addEventListener("pause",()=>{
       stopTick();

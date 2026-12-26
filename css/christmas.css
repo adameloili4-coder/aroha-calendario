@@ -164,7 +164,7 @@
 .apt-places button.available {border-radius:.5rem;background:#efb65829;color:var(--champagne);}
 .apt-button:hover,.apt-round:hover,.apt-places button:hover {filter:brightness(1.18);box-shadow:inset 0 0 0 1px #ffe2aa99;}
 .apt-tv { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
-.apt-tv video {display:block;width:100%;height:100%;object-fit:contain;background:#19161c;}
+.apt-tv video {display:block;width:100%;height:auto;}
 .apt-stage:has(.apt-tv:not([hidden])) .apt-model {cursor:pointer;}
 .apt-stage:has(.apt-tv-flat) {container-type:size;}
 .apt-stage:has(.apt-tv-flat) .apt-model {visibility:hidden;}
@@ -173,7 +173,8 @@
   left:50%;top:50%;transform:translate(-50%,-50%);
   opacity:1;background:url("../assets/regalos/24/tele.webp") center / contain no-repeat;
 }
-.apt-tv-flat video {position:absolute;left:10.83%;top:28.64%;width:63.39%;height:42.72%;}
+.apt-tv-flat .apt-glass {position:absolute;overflow:hidden;left:10.83%;top:28.64%;width:63.39%;height:42.72%;}
+.apt-tv-flat video {position:absolute;left:50%;top:50%;transform-origin:0 0;transform:translate(-50%,-50%);}
 .apt-tv-flat video:not([src]) {visibility:hidden;}
 .apt-playback {display:flex;align-items:center;gap:.8rem;margin:0 auto .4rem;width:min(90%,24rem);font-size:.85rem;font-variant-numeric:tabular-nums;}
 .apt-playback input {min-width:0;flex:1;height:2rem;accent-color:var(--champagne);cursor:pointer;}

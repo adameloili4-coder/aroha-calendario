@@ -113,11 +113,10 @@ export function makeRoom(stage, colors, photos) {
     height=Math.max(.17,Math.min(.93,height+dy*1.35));
     focus("",false);
   }
-  function screen(video) {
+  function screen(video,framing) {
     const panel=model.tv;
     if(!video){
       panel.material.map=poster;
-      panel.scale.set(1,1,1);
       tvMap?.dispose();
       tvMap=null;
       return;
@@ -125,13 +124,10 @@ export function makeRoom(stage, colors, photos) {
     if(!tvMap){
       tvMap=new T.VideoTexture(video);
       tvMap.colorSpace=T.SRGBColorSpace;
+      tvMap.matrixAutoUpdate=false;
       panel.material.map=tvMap;
-      // Ajuste proporcional sobre el cristal. El fondo oscuro queda visible
-      // donde termina el fotograma, sin cortar ni estirar la imagen.
-      const {width,height}=panel.geometry.parameters;
-      const aspect=(video.videoWidth/video.videoHeight)/(width/height);
-      panel.scale.set(Math.min(1,aspect),Math.min(1,1/aspect),1);
     }
+    tvMap.matrix.set(...framing.uv);
     tvMap.needsUpdate=true;
     if(!transition)paint();
   }

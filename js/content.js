@@ -446,6 +446,16 @@ Dales la vuelta. Al final hay algo que quería decirte.`,
         "Los dos en el parque. Aroha sonríe y hace la V con el anillo puesto."
       ],
       video: "assets/regalos/24/nosotros.mp4",
+      // Instante del MP4, giro horario y altura del centro del encuadre.
+      videoFraming: [
+        [0,0,.60], [.43,0,.60], [.82,90],
+        [8.52,90], [8.92,0], [10.47,0], [11.29,90],
+        [38.74,90], [39.54,0,.41], [39.92,0,.41], [40.58,90],
+        [41.98,90], [42.37,0,.40], [42.68,0,.40], [43.38,90],
+        [60.40,90], [60.86,0,.43], [61.45,0],
+        [64.36,0], [64.68,0,.37], [66.1,0,.39], [66.9,0,.42],
+        [67.86,0,.40], [68.32,0,.52], [70.1,0,.50]
+      ],
       letter: [
         "Me gusta ver esas dos fotos juntas. En una el anillo azul sigue en la cajita y en la otra ya lo llevas puesto. Me encanta cómo sonríes en la segunda.",
         "Me habría encantado sentarme a tu lado mientras abrías los regalos. Seguro que habría acabado dándote pistas sin que me las pidieras.",

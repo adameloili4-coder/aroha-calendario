@@ -172,7 +172,10 @@ controles de exploración y una vista frontal del televisor.
 
 El campo `workshop` del día 24 en `js/content.js` admite una lista de rutas locales
 en `photos` para los marcos y el álbum, y una ruta MP4 en `video` para la pantalla de la tele.
-El vídeo conserva sus proporciones originales y se detiene al volver al salón. Cualquier archivo que se
+El vídeo llena la pantalla de la tele sin deformarse y se detiene al volver al salón.
+`videoFraming` ajusta los giros del móvil durante la reproducción. Cada entrada contiene
+el segundo, los grados en sentido horario y, opcionalmente, la posición vertical del centro
+de la imagen entre 0 y 1. Al cambiar de vídeo, quita o adapta esos puntos. Cualquier archivo que se
 añada a `assets/` se publica con el sitio y puede abrirse mediante su URL.
 
 ## Modo creador

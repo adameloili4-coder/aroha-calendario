@@ -1,6 +1,7 @@
 import * as T from "../../vendor/three/build/three.module.min.js";
 import { drawStar } from "./craft.js";
 import { portrait } from "./portraits.js";
+import { glassWidth, glassHeight } from "./television.js";
 
 // La maqueta está en metros. Las dos paredes se encuentran en (-3.6, 0, -3).
 export const point = (x,y,z) => new T.Vector3(x,y,z);
@@ -273,7 +274,7 @@ export function buildInterior(scene, colors, photos, refresh) {
   box(-.54,1.83,-2.32,2.42,1.55,1.04,"#5a2a1c",.14);
   box(-.54,1.83,-1.807,2.3,1.45,.12,oak,.055);
   box(-.73,1.83,-1.73,1.78,1.26,.15,"#221d24",.075);
-  const tv=sheet(card("A + A", "#19283e","#ffe3af",204,true),-.73,1.83,-1.646,1.61,1.085,0,0,true);
+  const tv=sheet(card("A + A", "#19283e","#ffe3af",204,true),-.73,1.83,-1.646,glassWidth,glassHeight,0,0,true);
   for(const y of [2.26,1.92]){
     tin(.384,y,-1.695,.134,.12,dark,gold,Math.PI/2);
     tin(.384,y,-1.62,.105,.052,brass,gold,Math.PI/2);
