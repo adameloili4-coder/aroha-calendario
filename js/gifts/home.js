@@ -115,6 +115,7 @@ export function openHome(section,gift,options) {
     update();
   }
   function overlay(show) {
+    view.onkeydown=photo.ontouchstart=photo.ontouchend=null;
     view.hidden=!show;
     for(const item of [get(".apt-head"),stage,consoleBar])item.inert=show;
     video.pause();
@@ -133,14 +134,30 @@ export function openHome(section,gift,options) {
     caption.hidden=false;
     function swap(offset){
       currentPhoto=(currentPhoto+offset+all.length)%all.length;
-      img.alt="Los dos · "+(currentPhoto+1);
+      img.alt=gift.photoAlt?.[currentPhoto] || "Los dos · "+(currentPhoto+1);
       img.src=all[currentPhoto];
       caption.textContent=(currentPhoto+1)+" / "+all.length;
     }
+    currentPhoto=0;
     swap(0);
     if(all.length>1)button(commands,"Anterior",()=>swap(-1));
     button(commands,"Cerrar",()=>overlay(false),true).focus();
-    if(all.length>1)button(commands,"Siguiente",()=>swap(1));
+    if(all.length>1){
+      button(commands,"Siguiente",()=>swap(1));
+      let start;
+      photo.ontouchstart=e=>{start=e.touches.length===1 ? e.touches[0].clientX : null;};
+      photo.ontouchend=e=>{
+        if(start===null || e.touches.length)return;
+        const distance=e.changedTouches[0].clientX-start;
+        if(Math.abs(distance)>44)swap(distance<0 ? 1 : -1);
+      };
+      view.onkeydown=e=>{
+        if(e.key==="ArrowLeft" || e.key==="ArrowRight"){
+          e.preventDefault();
+          swap(e.key==="ArrowLeft" ? -1 : 1);
+        }
+      };
+    }
   }
   function booth(){
     overlay(true);
@@ -226,13 +243,13 @@ export function openHome(section,gift,options) {
     }
     if(place==="frames"){
       collect("frames");
-      status.textContent=gift.photos.length?"Estas son las que pondría en el salón.":"A ver si reconoces la pose que hacemos en la última.";
+      status.textContent=gift.photos.length?"Las quería tener aquí, una a cada lado.":"A ver si reconoces la pose que hacemos en la última.";
       button(buttons,"Fotomatón",booth,!gift.photos.length);
       if(gift.photos.length)button(buttons,"Ver las fotos",album,true);
     }
     if(place==="tv"){
       if(gift.video){
-        status.textContent="Te he dejado dos canales.";
+        status.textContent="Aquí puedes ver nuestro vídeo o jugar una partida.";
         button(buttons,"Jugar",turnOn);
         button(buttons,"Ver el vídeo",()=>{collect("tv");film();},true);
       }else turnOn();

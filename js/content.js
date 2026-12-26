@@ -436,17 +436,21 @@ Dales la vuelta. Al final hay algo que quería decirte.`,
   {
     icon: "trees",
     title: "El número 24",
-    body: "Aroha, llevo días queriendo enseñarte lo que hay detrás de esta puerta.",
+    body: "Aroha, pasa. Empieza por los cuadros de encima del sofá.",
     photo: false,
     workshop: {
       kind: "home",
-      photos: [],
-      video: "",
+      photos: ["assets/regalos/24/anillo.jpg", "assets/regalos/24/sonrisa.jpg"],
+      photoAlt: [
+        "Nuestras manos alrededor de la cajita con el anillo azul.",
+        "Los dos en el parque. Aroha sonríe y hace la V con el anillo puesto."
+      ],
+      video: "assets/regalos/24/nosotros.mp4",
       letter: [
-        "Me he imaginado una Nochebuena contigo. Tú poniendo la estrella y yo subido a una silla porque he comprado un árbol demasiado alto.",
-        "Me habría encantado darte la llave en la mano y entrar contigo para ver qué era lo primero que mirabas.",
-        "Ojalá algún día podamos pasar una Navidad juntos. Esta me ha hecho mucha ilusión preparártela.",
-        "Feliz Navidad, Aroha. Te quiero."
+        "Me gusta ver esas dos fotos juntas. En una el anillo azul sigue en la cajita y en la otra ya lo llevas puesto. Me encanta cómo sonríes en la segunda.",
+        "Me habría encantado sentarme a tu lado mientras abrías los regalos. Seguro que habría acabado dándote pistas sin que me las pidieras.",
+        "Te echo de menos. Me gustaría volver a verte, ponernos al día y reírnos un rato como antes.",
+        "Feliz Navidad. Te quiero."
       ]
     }
   }

@@ -230,7 +230,9 @@ export function buildInterior(scene, colors, photos, refresh) {
     tin(-1.59,.29,.17+i*.035,.011,.11,cream);
   }
   // Marcos y paspartú sobre el sofá.
-  const layouts=[[-.36,2.83,1.04,1.34],[.83,3.12,.97,.85],[.83,2.16,.97,.78],[2,2.77,.91,1.42]];
+  const layouts=[[-.36,2.79,.94,1.48],[.83,3.12,.97,.85],[.83,2.16,.97,.78],[2,2.79,.94,1.48]];
+  // Las dos fotos verticales van en los extremos y se ven de izquierda a derecha.
+  const framed=[photos[1],photos[2],photos[3],photos[0]];
   const picture=new T.CanvasTexture(portrait(2));
   picture.colorSpace=T.SRGBColorSpace;
   picture.magFilter=T.NearestFilter;
@@ -241,16 +243,17 @@ export function buildInterior(scene, colors, photos, refresh) {
     box(-3.407,y,z,.025,h-.155,w-.155,"#ffeace");
     const plane=sheet(prints[i],-3.387,y,z,w-.25,h-.25,Math.PI/2,0,true);
     frameViews.push(plane);
-    if(!photos.length)return;
-    const file=photos[i%photos.length];
+    const file=framed[i];
+    if(!file)return;
     const map=new T.TextureLoader().load(file,()=>{
       const aspect=(w-.25)/(h-.25)/(map.image.width/map.image.height);
       map.repeat.set(Math.min(1,aspect),Math.min(1,1/aspect));
       map.offset.set((1-map.repeat.x)/2,(1-map.repeat.y)/2);
+      plane.material.map.dispose();
+      plane.material.map=map;
       refresh();
     });
     map.colorSpace=T.SRGBColorSpace;
-    plane.material.map.dispose();plane.material.map=map;
   });
 
   // Aparador de madera y televisor de tubo.
